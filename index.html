@@ -1,360 +1,644 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
 <title>minedex</title>
-<meta name="description" content="Discover and track Iranian Minecraft Java Edition servers.">
+
 <style>
-:root{
-  --bg:#f6f8fb;--card:#fff;--text:#182230;--muted:#758195;
-  --line:#e8edf3;--green:#16a36a;--red:#e34c4c;--blue:#4779ed;
-}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);
-font-family:Inter,Arial,sans-serif}
-header{background:#fff;border-bottom:1px solid var(--line);
-position:sticky;top:0;z-index:10}
-.nav{max-width:1180px;margin:auto;padding:17px 22px;
-display:flex;align-items:center;justify-content:space-between}
-.brand{font-size:23px;font-weight:900;letter-spacing:-1px}
-.brand span{color:var(--green)}
-.nav small{color:var(--muted)}
-main{max-width:1180px;margin:35px auto;padding:0 20px}
-.hero{padding:30px 0}
-.hero h1{font-size:36px;margin:0 0 10px}
-.hero p{color:var(--muted);margin:0}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);
-gap:14px;margin:25px 0}
-.stat{background:white;border:1px solid var(--line);
-border-radius:14px;padding:18px}
-.stat strong{font-size:25px;display:block}
-.stat span{font-size:13px;color:var(--muted)}
-.toolbar{display:flex;gap:12px;margin:25px 0;flex-wrap:wrap}
-input{flex:1;min-width:220px;padding:14px 16px;border:1px solid var(--line);
-border-radius:10px;font-size:15px;outline:none}
-input:focus{border-color:var(--blue)}
-button{cursor:pointer;border:0;border-radius:9px;padding:11px 15px;
-font-weight:700}
-.refresh{background:#edf3ff;color:var(--blue)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
-.server{background:white;border:1px solid var(--line);
-border-radius:15px;padding:18px;min-width:0}
-.top{display:flex;align-items:center;gap:13px}
-.logo{width:55px;height:55px;border-radius:12px;
-object-fit:cover;background:#edf1f6;flex-shrink:0}
-.name{font-size:17px;font-weight:800;overflow-wrap:anywhere}
-.ip{font-size:12px;color:var(--muted);margin-top:5px;overflow-wrap:anywhere}
-.status{margin-left:auto;font-size:12px;font-weight:800;
-white-space:nowrap}
-.online{color:var(--green)}.offline{color:var(--red)}
-.unknown{color:#a0a8b5}
-.players{display:flex;justify-content:space-between;align-items:center;
-background:#f7f9fc;padding:13px;border-radius:10px;margin:16px 0}
-.players strong{font-size:19px}
-.players span{font-size:12px;color:var(--muted)}
-.details{display:none;border-top:1px solid var(--line);
-padding-top:13px;margin-top:12px;font-size:13px;color:#596579}
-.details.show{display:block}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-.copy{background:#edf3ff;color:#3868d9}
-.more{background:#edf8f2;color:#138451}
-.pager{display:flex;justify-content:center;gap:8px;margin:28px 0}
-.pager button{background:white;border:1px solid var(--line)}
-.pager button.active{background:var(--green);color:white}
-footer{text-align:center;padding:35px 15px;color:var(--muted);
-border-top:1px solid var(--line);font-size:13px}
-footer b{color:var(--text)}
-.loading{text-align:center;padding:30px;color:var(--muted)}
-@media(max-width:650px){
- .grid{grid-template-columns:1fr}
- .stats{gap:8px}
- .stat{padding:12px}
- .stat strong{font-size:20px}
- .hero h1{font-size:29px}
- .status{font-size:11px}
+body{margin:0;background:#f7f8fa;color:#20242c;font-family:Arial,Helvetica,sans-serif}
+a{text-decoration:none;color:inherit}
+button,input{font:inherit}
+button{cursor:pointer}
+.container{width:min(1120px,92%);margin:auto}
+header{background:#fff;border-bottom:1px solid #e8eaf0;position:sticky;top:0;z-index:5}
+.nav{height:70px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:25px;font-weight:900;letter-spacing:1px}
+.brand span{color:#39a96b}
+.navlinks{display:flex;gap:22px;font-size:14px;color:#68717e}
+.navlinks a:hover{color:#39a96b}
+.hero{text-align:center;padding:55px 0 35px}
+.hero h1{font-size:clamp(30px,5vw,46px);margin:0 0 14px}
+.hero h1 span{color:#39a96b}
+.hero p{color:#77808d;line-height:1.7;max-width:650px;margin:auto}
+.stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:25px}
+.stat{background:white;border:1px solid #e8eaf0;border-radius:12px;padding:13px 22px;min-width:125px}
+.stat strong{display:block;font-size:21px}
+.stat small{color:#858d99}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:28px 0 15px}
+.section-title h2{margin:0;font-size:22px}
+.muted{color:#858d99;font-size:13px}
+.toolbar{display:flex;gap:10px;margin-bottom:18px}
+.search{flex:1;min-width:0;padding:13px 15px;border:1px solid #e0e4ea;border-radius:10px;background:white;outline:none}
+.search:focus{border-color:#39a96b}
+.refresh{border:0;background:#20242c;color:white;border-radius:10px;padding:12px 18px}
+.refresh:disabled{opacity:.5}
+.server-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.server-card{background:white;border:1px solid #e8eaf0;border-radius:14px;padding:17px;transition:.2s}
+.server-card:hover{border-color:#b9dfc9;transform:translateY(-2px)}
+.card-top{display:flex;align-items:center;gap:13px}
+.server-logo{width:53px;height:53px;flex-shrink:0;border-radius:12px;background:#edf8f1;display:flex;align-items:center;justify-content:center;overflow:hidden;font-weight:bold;color:#29965d}
+.server-logo img{width:100%;height:100%;object-fit:cover}
+.server-name{font-weight:800;font-size:17px;margin-bottom:5px}
+.server-ip{font-size:12px;color:#7a8290;overflow-wrap:anywhere}
+.rank{margin-left:auto;background:#f1f3f6;color:#687181;border-radius:7px;padding:6px 9px;font-size:12px}
+.card-info{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:17px 0 13px;flex-wrap:wrap}
+.status{font-size:12px;color:#747d89;display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;background:#aab0ba}
+.dot.online{background:#2dbb70}
+.dot.offline{background:#e45d5d}
+.players{font-size:13px;color:#596170}
+.card-actions{display:flex;gap:8px}
+.card-actions button{border:1px solid #e2e6eb;background:white;border-radius:8px;padding:9px 12px;font-size:12px}
+.card-actions button:hover{border-color:#39a96b;color:#26965a}
+.card-actions .details{background:#39a96b;color:white;border-color:#39a96b;flex:1}
+.card-actions .details:hover{background:#2b965b;color:white}
+.pagination{display:flex;justify-content:center;align-items:center;gap:12px;margin:28px 0 45px}
+.pagination button{border:1px solid #e0e4ea;background:white;border-radius:8px;padding:10px 16px}
+.pagination button:disabled{opacity:.4;cursor:not-allowed}
+#pageLabel{font-size:13px;color:#707887}
+.empty{background:white;border:1px solid #e8eaf0;border-radius:12px;padding:35px;text-align:center;color:#7b8491;grid-column:1/-1}
+.loading{display:flex;align-items:center;justify-content:center;gap:12px;padding:35px;color:#77808d;grid-column:1/-1}
+.spinner{width:22px;height:22px;border:3px solid #e5eee8;border-top-color:#39a96b;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.content-section{padding:25px 0}
+.content-box{background:white;border:1px solid #e8eaf0;border-radius:14px;padding:23px;margin-bottom:15px}
+.content-box h3{margin:0 0 12px}
+.content-box p{color:#727b89;line-height:1.8;font-size:14px}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tag{background:#f0f7f2;color:#39845a;padding:8px 11px;border-radius:8px;font-size:13px}
+.coming{display:inline-block;background:#fff4df;color:#a56a13;border-radius:20px;padding:6px 11px;font-size:12px}
+footer{margin-top:35px;background:#20242c;color:#c7ccd4;padding:35px 0}
+.footer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+footer h3{color:white;font-size:15px}
+footer p,footer a{font-size:13px;color:#aeb5c0;line-height:1.9}
+footer a:hover{color:white}
+.copyright{border-top:1px solid #3a404b;margin-top:25px;padding-top:18px;font-size:12px;color:#9da5b1;text-align:center}
+.modal-bg{display:none;position:fixed;inset:0;background:#11182799;z-index:20;padding:20px;align-items:center;justify-content:center}
+.modal-bg.show{display:flex}
+.modal{background:white;border-radius:16px;width:min(580px,100%);max-height:85vh;overflow:auto;padding:23px;position:relative}
+.modal-close{position:absolute;right:17px;top:14px;border:0;background:#f0f1f3;border-radius:8px;padding:7px 11px}
+.modal h2{margin:0 40px 8px}
+.modal p{color:#737c89;font-size:14px;line-height:1.7}
+.modal-ip{background:#f4f6f8;padding:12px;border-radius:9px;overflow-wrap:anywhere}
+.modal-copy{border:0;background:#39a96b;color:white;border-radius:8px;padding:10px 14px;margin-top:10px}
+.info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:18px 0}
+.info-box{background:#f7f8fa;border-radius:10px;padding:13px;min-width:0}
+.info-box small{display:block;color:#828a96;margin-bottom:6px}
+.info-box strong{font-size:14px;overflow-wrap:anywhere}
+.mode-tags{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.mode-tag{background:#edf8f1;color:#328451;border-radius:7px;padding:7px 10px;font-size:12px}
+@media(max-width:700px){
+ .nav{height:auto;min-height:65px;flex-wrap:wrap;padding:12px 0}
+ .navlinks{gap:12px;font-size:12px;flex-wrap:wrap}
+ .server-list{grid-template-columns:1fr}
+ .footer-grid{grid-template-columns:1fr}
+ .hero{padding-top:38px}
 }
 </style>
 </head>
+
 <body>
 <header>
- <div class="nav">
-  <div class="brand">MINE<span>DEX</span></div>
-  <small>Java Edition Server Tracker</small>
+ <div class="container nav">
+  <a class="brand" href="#">MINE<span>DEX</span></a>
+  <nav class="navlinks">
+   <a href="#servers">Servers</a>
+   <a href="#modes">Game Modes</a>
+   <a href="#about">About</a>
+   <a href="#contact">Contact</a>
+  </nav>
  </div>
 </header>
 
 <main>
- <section class="hero">
-  <h1>Discover Minecraft Servers</h1>
-  <p>Explore Iranian Minecraft Java Edition servers and check their live status.</p>
+ <section class="hero container">
+  <h1>Find Your Next <span>Minecraft Server</span></h1>
+  <p>Discover Iranian Minecraft Java Edition servers, explore their information and find your next community.</p>
+  <div class="stats">
+   <div class="stat"><strong id="totalServers">—</strong><small>Java Servers</small></div>
+   <div class="stat"><strong id="onlineServers">—</strong><small>Online Servers</small></div>
+   <div class="stat"><strong id="totalPlayers">—</strong><small>Online Players</small></div>
+  </div>
  </section>
 
- <section class="stats">
-  <div class="stat"><strong id="total">30</strong><span>Total Servers</span></div>
-  <div class="stat"><strong id="onlineCount">—</strong><span>Online Servers</span></div>
-  <div class="stat"><strong id="playerTotal">—</strong><span>Players Online</span></div>
+ <section class="container" id="servers">
+  <div class="section-title">
+   <h2>Java Edition Servers</h2>
+   <span class="muted" id="resultCount">Loading...</span>
+  </div>
+
+  <div class="toolbar">
+   <input id="searchInput" class="search" type="search" placeholder="Search server name or IP...">
+   <button id="refreshButton" class="refresh">↻ Refresh</button>
+  </div>
+
+  <div id="serverList" class="server-list">
+   <div class="loading"><span class="spinner"></span> Loading servers...</div>
+  </div>
+
+  <div class="pagination">
+   <button id="prevPage">← Previous</button>
+   <span id="pageLabel">Page 1</span>
+   <button id="nextPage">Next →</button>
+  </div>
+  <p class="muted" id="lastUpdated" style="text-align:center"></p>
  </section>
 
- <div class="toolbar">
-  <input id="search" placeholder="Search servers by name or IP..." oninput="render()">
-  <button class="refresh" onclick="updateAll()">↻ Refresh</button>
- </div>
+ <section class="container content-section" id="modes">
+  <div class="content-box">
+   <h3>Game Modes</h3>
+   <div class="tags">
+    <span class="tag">Survival</span>
+    <span class="tag">SMP</span>
+    <span class="tag">RolePlay</span>
+    <span class="tag">BedWars</span>
+    <span class="tag">SkyMine</span>
+    <span class="tag">Practice PvP</span>
+    <span class="tag">SkyBlock</span>
+    <span class="tag">Parkour</span>
+    <span class="tag">Arcade</span>
+    <span class="tag">LifeSteal</span>
+   </div>
+  </div>
 
- <div id="servers" class="grid">
-  <div class="loading">Loading servers...</div>
- </div>
- <div id="pager" class="pager"></div>
+  <div class="content-box" id="about">
+   <h3>About MINEDEX</h3>
+   <p>MINEDEX is a directory for Iranian Minecraft Java Edition servers. Browse server information, copy addresses and explore available communities.</p>
+  </div>
+
+  <div class="content-box">
+   <h3>Add Your Server</h3>
+   <p>Server submissions are not available yet.</p>
+   <span class="coming">Coming Soon</span>
+  </div>
+ </section>
 </main>
 
-<footer>
- <b>MINEDEX</b> — Minecraft Java Server Directory
- <br><br>Powered by PKDEV
+<footer id="contact">
+ <div class="container">
+  <div class="footer-grid">
+   <div>
+    <h3>MINEDEX</h3>
+    <p>Discover Minecraft Java Edition servers.</p>
+   </div>
+   <div>
+    <h3>Quick Access</h3>
+    <p>
+     <a href="#servers">Java Edition Servers</a><br>
+     <a href="#modes">All Game Modes</a><br>
+     <a href="#servers">Compare Servers</a><br>
+     <a href="#servers">Add Server — Coming Soon</a>
+    </p>
+   </div>
+   <div>
+    <h3>Contact Us</h3>
+    <p>Discord: Coming Soon<br>Telegram: Coming Soon</p>
+    <h3>Creators</h3>
+    <p>Powered by PKDEV</p>
+   </div>
+  </div>
+  <div class="copyright">© <span id="year"></span> MINEDEX. All rights reserved.</div>
+ </div>
 </footer>
 
+<div class="modal-bg" id="modalBg">
+ <div class="modal">
+  <button class="modal-close" id="closeModal">✕</button>
+  <div id="modalContent"></div>
+ </div>
+</div>
+
 <script>
-const API_LIST = "https://mctracker.ir/api/servers";
-const API_DETAIL = id => `https://mctracker.ir/api/server/${id}`;
-const STATUS_API = host => `https://api.mcsrvstat.us/3/${encodeURIComponent(host)}`;
+"use strict";
 
-const servers = [
- {name:"GameUP",id:120},
- {name:"TrexMine",id:10},
- {name:"BighanoonAbad",id:466},
- {name:"GunMax",id:112},
- {name:"BitCraft",id:167},
- {name:"NoxelSMP",id:534},
- {name:"ColdGames",id:483},
- {name:"XCraft",id:56},
- {name:"MythoriaSMP",id:612},
- {name:"LunaMC",id:102},
- {name:"VantaMC",ip:"vanta-mc.com"},
- {name:"LexoGame",ip:"Play.LexoGame.iR"},
- {name:"AraxSMP",ip:"MC.AraxSMP.iR"},
- {name:"RexoCraft",ip:"Play.RexoCraft.Com"},
- {name:"PeakCraft",ip:"Play.PeakCraft.iR"},
- {name:"IRMC",ip:"Play.IranMinecraft.Com"},
- {name:"WestSide",ip:"Play.West-Side.iR"},
- {name:"IceCreamSky",ip:"MC.IceCreamSky.iR"},
- {name:"NeoCraft",ip:"Play.NeoCraft.iR"},
- {name:"NullMC",ip:"NullMC.iR"},
- {name:"HitCRAFT",ip:"HitCraft.iR"},
- {name:"EmoCrafts",ip:"Play.EmoCrafts.iR"},
- {name:"CrimsonCube",ip:"Play.CrimsonCube.iR"},
- {name:"MagicPixel",ip:"Play.MagicPixel.iR"},
- {name:"PolluxMC",ip:"PolluxMC.iR"},
- {name:"PicoMine",ip:"play.picomine.com"},
- {name:"ReflexMC",ip:"ReflexMc.iR"},
- {name:"InfernoGaming",ip:"Imt.InfernoGaming.iR"},
- {name:"RoyalCore",ip:"play.royalcore.ir"},
- {name:"StAbad",ip:""}
-];
+/*
+  Live directory data.
+  Only entries whose type is exactly "java" are displayed.
+  No manually entered player counts or server totals.
+*/
+const DATA_API = "https://mctracker.ir/api/servers";
+const REFRESH_INTERVAL = 120000;
+const PER_PAGE = 10;
 
-let page=1;
-const perPage=10;
-let listReady=false;
+let servers = [];
+let currentPage = 1;
+let searchTerm = "";
+let loading = false;
+let lastSuccessfulUpdate = null;
 
-function safe(v){
- return String(v ?? "").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
+const $ = id => document.getElementById(id);
+
+function escapeHTML(value) {
+ return String(value ?? "").replace(/[&<>"']/g, char => ({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ })[char]);
 }
 
-function normalizeList(data){
- if(Array.isArray(data)) return data;
- if(Array.isArray(data?.servers)) return data.servers;
- if(Array.isArray(data?.data)) return data.data;
+function isNumber(value) {
+ return value !== null &&
+        value !== undefined &&
+        value !== "" &&
+        Number.isFinite(Number(value));
+}
+
+function getJavaServers(payload) {
+ const list = Array.isArray(payload)
+  ? payload
+  : Array.isArray(payload?.data)
+   ? payload.data
+   : Array.isArray(payload?.servers)
+    ? payload.servers
+    : [];
+
+ // Strictly Java Edition only.
+ return list.filter(server =>
+  String(server.type || "").toLowerCase() === "java"
+ );
+}
+
+function getStatus(server) {
+ if (isNumber(server.latency)) {
+  return Number(server.latency) >= 0 ? "online" : "offline";
+ }
+
+ if (isNumber(server.up_from) && Number(server.up_from) < 0) {
+  return "offline";
+ }
+
+ return "unknown";
+}
+
+function getPlayerText(server) {
+ const players = server.players;
+
+ if (!players || !isNumber(players.online) || !isNumber(players.max)) {
+  return "—";
+ }
+
+ return `${Number(players.online).toLocaleString()} / ${Number(players.max).toLocaleString()}`;
+}
+
+function getOnlinePlayerCount(server) {
+ if (getStatus(server) !== "online") return null;
+ if (!server.players || !isNumber(server.players.online)) return null;
+ return Number(server.players.online);
+}
+
+function getModes(server) {
+ const modes = server.gamemodes;
+
+ if (Array.isArray(modes)) {
+  return modes.map(item =>
+   typeof item === "string" ? item : item?.name
+  ).filter(Boolean);
+ }
+
+ if (modes && typeof modes === "object") {
+  return Object.entries(modes)
+   .filter(([name, value]) => isNumber(value) && Number(value) > 0)
+   .map(([name]) => name);
+ }
+
  return [];
 }
 
-async function getServerList(){
- try{
-  const res=await fetch(API_LIST,{cache:"no-store"});
-  if(!res.ok) throw new Error("List API unavailable");
-  const list=normalizeList(await res.json());
-  list.forEach(item=>{
-   const found=servers.find(s=>s.name.toLowerCase()===
-    String(item.name||"").toLowerCase());
-   if(found && item.id) found.id=item.id;
-  });
-  listReady=true;
- }catch(e){
-  console.warn("Could not load server IDs:",e);
- }
+function formatMode(mode) {
+ return String(mode)
+  .replace(/[_-]/g, " ")
+  .replace(/\b\w/g, char => char.toUpperCase());
 }
 
-async function getDetails(s){
- if(!s.id) return;
- try{
-  const res=await fetch(API_DETAIL(s.id),{cache:"no-store"});
-  if(!res.ok) return;
-  const d=await res.json();
-  s.description=d.description||"";
-  s.version=d.latest_version||"";
-  s.ip=s.ip||d.address||d.ip||"";
-  if(typeof d.current_players==="number") s.players=d.current_players;
-  if(typeof d.max_players==="number") s.max=d.max_players;
-  if(typeof d.latest_latency==="number"){
-   s.status=d.latest_latency>=0?"online":"offline";
-  }
-  s.trackingSince=d.up_from||"";
- }catch(e){
-  console.warn("Details unavailable:",s.name,e);
- }
+function renderStats() {
+ const online = servers.filter(s => getStatus(s) === "online");
+
+ const knownPlayerCounts = online
+  .map(getOnlinePlayerCount)
+  .filter(value => value !== null);
+
+ $("totalServers").textContent = servers.length.toLocaleString();
+ $("onlineServers").textContent = servers.length
+  ? online.length.toLocaleString()
+  : "—";
+
+ $("totalPlayers").textContent =
+  knownPlayerCounts.length === online.length && online.length > 0
+   ? knownPlayerCounts.reduce((sum, value) => sum + value, 0).toLocaleString()
+   : knownPlayerCounts.length > 0
+    ? knownPlayerCounts.reduce((sum, value) => sum + value, 0).toLocaleString() + "+"
+    : "—";
 }
 
-async function getLiveStatus(s){
- if(!s.ip) return;
- try{
-  const res=await fetch(STATUS_API(s.ip),{cache:"no-store"});
-  if(!res.ok) throw new Error("Status API error");
-  const d=await res.json();
+function getFilteredServers() {
+ const term = searchTerm.trim().toLowerCase();
+ if (!term) return servers;
 
-  if(d.icon) s.logo=d.icon;
-
-  if(d.online===true){
-   s.status="online";
-   if(typeof d.players?.online==="number") s.players=d.players.online;
-   if(typeof d.players?.max==="number") s.max=d.players.max;
-   if(d.version?.name) s.version=d.version.name;
-   if(d.motd?.clean) s.motd=d.motd.clean.join(" ");
-  }else if(d.online===false){
-   s.status="offline";
-   s.players=null;
-   s.max=null;
-  }
- }catch(e){
-  console.warn("Live status unavailable:",s.name,e);
- }
-}
-
-function logoFallback(s){
- return "data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100">
-   <rect width="100" height="100" rx="18" fill="#eaf0f7"/>
-   <text x="50" y="61" font-size="38" text-anchor="middle"
-   fill="#4779ed" font-family="Arial" font-weight="bold">${
-    safe(s.name.slice(0,1))}</text></svg>`
+ return servers.filter(server =>
+  String(server.name || "").toLowerCase().includes(term) ||
+  String(server.address || "").toLowerCase().includes(term) ||
+  String(server.ip || "").toLowerCase().includes(term)
  );
 }
 
-function playerText(s){
- if(s.status==="offline") return "Offline";
- if(typeof s.players==="number"){
-  return `${s.players} / ${typeof s.max==="number"?s.max:"?"}`;
+function renderServers() {
+ const list = $("serverList");
+ const filtered = getFilteredServers();
+ const pages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
+
+ currentPage = Math.min(currentPage, pages);
+
+ const start = (currentPage - 1) * PER_PAGE;
+ const visible = filtered.slice(start, start + PER_PAGE);
+
+ $("resultCount").textContent =
+  `${filtered.length.toLocaleString()} servers`;
+
+ $("pageLabel").textContent = `Page ${currentPage} of ${pages}`;
+ $("prevPage").disabled = currentPage <= 1;
+ $("nextPage").disabled = currentPage >= pages;
+
+ if (!visible.length) {
+  list.innerHTML = '<div class="empty">No servers found.</div>';
+  return;
  }
- return "Unknown";
-}
 
-function render(){
- const query=document.getElementById("search").value.toLowerCase().trim();
- const filtered=servers.filter(s=>
-  s.name.toLowerCase().includes(query)||
-  (s.ip||"").toLowerCase().includes(query)
- );
- const pages=Math.max(1,Math.ceil(filtered.length/perPage));
- if(page>pages) page=pages;
- const start=(page-1)*perPage;
- const shown=filtered.slice(start,start+perPage);
+ list.innerHTML = visible.map(server => {
+  const rank = servers.indexOf(server) + 1;
+  const status = getStatus(server);
+  const statusText = status === "online"
+   ? "Online"
+   : status === "offline"
+    ? "Offline"
+    : "Status Unknown";
 
- document.getElementById("total").textContent=servers.length;
- document.getElementById("onlineCount").textContent=
-  servers.filter(s=>s.status==="online").length;
- const known=servers.filter(s=>typeof s.players==="number");
- document.getElementById("playerTotal").textContent=
-  known.length?known.reduce((n,s)=>n+s.players,0):"—";
+  const favicon = server.favicon || "";
+  const name = escapeHTML(server.name || "Unnamed Server");
+  const address = escapeHTML(server.address || server.ip || "—");
 
- const container=document.getElementById("servers");
- if(!shown.length){
-  container.innerHTML='<div class="loading">No servers found.</div>';
- }else{
-  container.innerHTML=shown.map((s,i)=>{
-   const status=s.status||"unknown";
-   return `
-   <article class="server">
-    <div class="top">
-     <img class="logo" src="${s.logo||logoFallback(s)}"
-      onerror="this.onerror=null;this.src='${logoFallback(s)}'">
+  return `
+   <article class="server-card">
+    <div class="card-top">
+     <div class="server-logo">
+      ${favicon
+       ? `<img src="${escapeHTML(favicon)}" alt=""
+            onerror="this.style.display='none'">`
+       : escapeHTML((server.name || "?").slice(0,2).toUpperCase())}
+     </div>
      <div style="min-width:0">
-      <div class="name">${safe(s.name)}</div>
-      <div class="ip">${safe(s.ip||"IP not available")}</div>
+      <div class="server-name">${name}</div>
+      <div class="server-ip">${address}</div>
      </div>
-     <div class="status ${status}">
-      ${status==="online"?"● ONLINE":status==="offline"?"● OFFLINE":"● UNKNOWN"}
-     </div>
+     <span class="rank">#${rank}</span>
     </div>
-    <div class="players">
-     <span>Players Online</span>
-     <strong>${safe(playerText(s))}</strong>
+
+    <div class="card-info">
+     <span class="status">
+      <span class="dot ${status}"></span>
+      ${statusText}
+     </span>
+     <span class="players">Players: ${escapeHTML(getPlayerText(server))}</span>
     </div>
-    <div class="actions">
-     <button class="copy" onclick="copyIP(${servers.indexOf(s)})">Copy IP</button>
-     <button class="more" onclick="toggleDetails(${servers.indexOf(s)},this)">View More</button>
+
+    <div class="card-actions">
+     <button data-copy="${rank - 1}"
+       ${server.address || server.ip ? "" : "disabled"}>Copy IP</button>
+     <button class="details" data-details="${rank - 1}">View Details</button>
     </div>
-    <div class="details" id="detail-${servers.indexOf(s)}">
-     <p><b>Server:</b> ${safe(s.name)}</p>
-     <p><b>Address:</b> ${safe(s.ip||"Unknown")}</p>
-     <p><b>Version:</b> ${safe(s.version||"Unknown")}</p>
-     <p><b>Players:</b> ${safe(playerText(s))}</p>
-     <p><b>Description:</b> ${safe(s.description||s.motd||"No description available.")}</p>
-     <p><b>Tracking Since:</b> ${safe(s.trackingSince||"Unknown")}</p>
-    </div>
-   </article>`;
-  }).join("");
+   </article>
+  `;
+ }).join("");
+}
+
+function openDetails(index) {
+ const server = servers[index];
+ if (!server) return;
+
+ const status = getStatus(server);
+ const statusText = status === "online"
+  ? "Online"
+  : status === "offline"
+   ? "Offline"
+   : "Unknown";
+
+ const modes = getModes(server);
+ const modeHTML = modes.length
+  ? modes.map(mode =>
+     `<span class="mode-tag">${escapeHTML(formatMode(mode))}</span>`
+    ).join("")
+  : '<span class="muted">No game modes provided</span>';
+
+ const description = server.description || "No description available.";
+ const address = server.address || server.ip || "";
+ const latency = isNumber(server.latency)
+  ? `${Number(server.latency)} ms`
+  : "—";
+
+ const version = server.version || "—";
+ const players = getPlayerText(server);
+ const uptime = server.uptime || "—";
+
+ $("modalContent").innerHTML = `
+  <h2>${escapeHTML(server.name || "Server")}</h2>
+  <p>Rank #${index + 1} · Minecraft Java Edition</p>
+
+  <div class="modal-ip">
+   <strong>Server Address</strong><br>
+   ${escapeHTML(address || "Address unavailable")}
+  </div>
+
+  <button class="modal-copy" id="modalCopy"
+   ${address ? "" : "disabled"}>Copy Server Address</button>
+
+  <div class="info-grid">
+   <div class="info-box">
+    <small>Status</small>
+    <strong>${statusText}</strong>
+   </div>
+   <div class="info-box">
+    <small>Players</small>
+    <strong>${escapeHTML(players)}</strong>
+   </div>
+   <div class="info-box">
+    <small>Version</small>
+    <strong>${escapeHTML(version)}</strong>
+   </div>
+   <div class="info-box">
+    <small>Latency</small>
+    <strong>${escapeHTML(latency)}</strong>
+   </div>
+   <div class="info-box">
+    <small>Uptime</small>
+    <strong>${escapeHTML(uptime)}</strong>
+   </div>
+   <div class="info-box">
+    <small>Edition</small>
+    <strong>Java</strong>
+   </div>
+  </div>
+
+  <h3>Description</h3>
+  <p>${escapeHTML(description)}</p>
+
+  <h3>Game Modes</h3>
+  <div class="mode-tags">${modeHTML}</div>
+ `;
+
+ $("modalBg").classList.add("show");
+
+ if (address) {
+  $("modalCopy").addEventListener("click", () => copyAddress(address));
  }
-
- document.getElementById("pager").innerHTML=
-  Array.from({length:pages},(_,i)=>
-   `<button class="${page===i+1?"active":""}" onclick="goPage(${i+1})">${i+1}</button>`
-  ).join("");
 }
 
-function goPage(p){page=p;render();window.scrollTo({top:0,behavior:"smooth"});}
+async function copyAddress(address) {
+ if (!address) return;
 
-function toggleDetails(i,btn){
- const el=document.getElementById("detail-"+i);
- el.classList.toggle("show");
- btn.textContent=el.classList.contains("show")?"Show Less":"View More";
-}
+ try {
+  await navigator.clipboard.writeText(address);
+  alert("Server address copied!");
+ } catch {
+  const input = document.createElement("textarea");
+  input.value = address;
+  document.body.appendChild(input);
+  input.select();
 
-async function copyIP(i){
- const ip=servers[i].ip;
- if(!ip){alert("IP address is not available yet.");return;}
- try{
-  await navigator.clipboard.writeText(ip);
-  alert("IP copied: "+ip);
- }catch(e){
-  alert("Could not copy IP. Please copy it manually: "+ip);
+  const success = document.execCommand("copy");
+  input.remove();
+
+  alert(success
+   ? "Server address copied!"
+   : "Please copy the address manually.");
  }
 }
 
-async function updateOne(s){
- await getDetails(s);
- await getLiveStatus(s);
- render();
-}
+async function loadServers() {
+ if (loading) return;
 
-async function updateAll(){
- const btn=document.querySelector(".refresh");
- btn.textContent="Refreshing...";
- await getServerList();
+ loading = true;
+ $("refreshButton").disabled = true;
+ $("refreshButton").textContent = "Loading...";
 
- // Limit simultaneous requests to avoid overwhelming the APIs.
- let index=0;
- async function worker(){
-  while(index<servers.length){
-   const s=servers[index++];
-   await updateOne(s);
+ try {
+  const response = await fetch(DATA_API, {
+   method: "GET",
+   cache: "no-store",
+   headers: { "Accept": "application/json" }
+  });
+
+  if (!response.ok) {
+   throw new Error(`Request failed: ${response.status}`);
   }
+
+  const payload = await response.json();
+  const javaServers = getJavaServers(payload);
+
+  if (!javaServers.length) {
+   throw new Error("No Java servers were returned by the API.");
+  }
+
+  // Use only the latest API response.
+  // No old hardcoded server counts or player numbers.
+  servers = javaServers;
+
+  lastSuccessfulUpdate = new Date();
+  $("lastUpdated").textContent =
+   "Last updated: " + lastSuccessfulUpdate.toLocaleString();
+
+  currentPage = 1;
+  renderStats();
+  renderServers();
+
+ } catch (error) {
+  console.error("Could not load server data:", error);
+
+  if (!servers.length) {
+   $("serverList").innerHTML = `
+    <div class="empty">
+     <strong>Server data unavailable</strong>
+     <p>Live server information could not be loaded. Please try again later.</p>
+    </div>
+   `;
+   $("totalServers").textContent = "—";
+   $("onlineServers").textContent = "—";
+   $("totalPlayers").textContent = "—";
+   $("resultCount").textContent = "Unavailable";
+  } else {
+   $("lastUpdated").textContent =
+    "Could not refresh data. Showing the last successfully loaded response.";
+  }
+
+ } finally {
+  loading = false;
+  $("refreshButton").disabled = false;
+  $("refreshButton").textContent = "↻ Refresh";
  }
- await Promise.all([worker(),worker(),worker(),worker()]);
- btn.textContent="↻ Refresh";
- render();
 }
 
-render();
-updateAll();
-setInterval(updateAll,60000);
+/* Search */
+$("searchInput").addEventListener("input", event => {
+ searchTerm = event.target.value;
+ currentPage = 1;
+ renderServers();
+});
+
+/* Pagination */
+$("prevPage").addEventListener("click", () => {
+ if (currentPage > 1) {
+  currentPage--;
+  renderServers();
+  $("servers").scrollIntoView({behavior:"smooth"});
+ }
+});
+
+$("nextPage").addEventListener("click", () => {
+ const pages = Math.ceil(getFilteredServers().length / PER_PAGE);
+
+ if (currentPage < pages) {
+  currentPage++;
+  renderServers();
+  $("servers").scrollIntoView({behavior:"smooth"});
+ }
+});
+
+/* Copy and details buttons */
+$("serverList").addEventListener("click", event => {
+ const copyButton = event.target.closest("[data-copy]");
+ const detailsButton = event.target.closest("[data-details]");
+
+ if (copyButton) {
+  const server = servers[Number(copyButton.dataset.copy)];
+  copyAddress(server?.address || server?.ip || "");
+ }
+
+ if (detailsButton) {
+  openDetails(Number(detailsButton.dataset.details));
+ }
+});
+
+/* Modal */
+$("closeModal").addEventListener("click", () => {
+ $("modalBg").classList.remove("show");
+});
+
+$("modalBg").addEventListener("click", event => {
+ if (event.target === $("modalBg")) {
+  $("modalBg").classList.remove("show");
+ }
+});
+
+$("refreshButton").addEventListener("click", loadServers);
+$("year").textContent = new Date().getFullYear();
+
+/* Start */
+loadServers();
+setInterval(loadServers, REFRESH_INTERVAL);
 </script>
 </body>
 </html>
