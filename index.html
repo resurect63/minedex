@@ -1,1104 +1,997 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#10131b">
-  <title>minedex</title>
-  <style>
-    :root {
-      --bg: #10131b;
-      --panel: #181d28;
-      --panel2: #202736;
-      --border: #2b3445;
-      --text: #f2f5fb;
-      --muted: #9aa6ba;
-      --green: #63e6a3;
-      --green-dark: #193e31;
-      --red: #ff6b79;
-      --yellow: #ffd166;
-      --blue: #70a7ff;
-      --radius: 16px;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: Tahoma, Arial, sans-serif;
-      min-height: 100vh;
-    }
-
-    button, input, select {
-      font: inherit;
-    }
-
-    button { cursor: pointer; }
-
-    .container {
-      width: min(1120px, calc(100% - 32px));
-      margin: auto;
-    }
-
-    header {
-      border-bottom: 1px solid var(--border);
-      background: rgba(16,19,27,.94);
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      backdrop-filter: blur(12px);
-    }
-
-    .nav {
-      min-height: 72px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 23px;
-      font-weight: 900;
-      letter-spacing: 1px;
-    }
-
-    .logo-mark {
-      width: 38px;
-      height: 38px;
-      display: grid;
-      place-items: center;
-      border-radius: 11px;
-      background: var(--green);
-      color: #10251c;
-      font-size: 22px;
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .btn {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 14px;
-      background: var(--panel2);
-      color: var(--text);
-      transition: .2s;
-    }
-
-    .btn:hover {
-      border-color: var(--green);
-      transform: translateY(-1px);
-    }
-
-    .btn-primary {
-      background: var(--green);
-      color: #10251c;
-      border-color: var(--green);
-      font-weight: 800;
-    }
-
-    .hero {
-      padding: 62px 0 42px;
-      text-align: center;
-    }
-
-    .hero-tag {
-      display: inline-block;
-      padding: 7px 13px;
-      color: var(--green);
-      background: var(--green-dark);
-      border: 1px solid #285941;
-      border-radius: 30px;
-      font-size: 13px;
-      margin-bottom: 18px;
-    }
-
-    h1 {
-      font-size: clamp(32px, 6vw, 52px);
-      margin: 0 0 16px;
-      font-weight: 900;
-    }
-
-    h1 span { color: var(--green); }
-
-    .hero p {
-      max-width: 650px;
-      margin: auto;
-      color: var(--muted);
-      line-height: 2;
-      font-size: 15px;
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin-bottom: 34px;
-    }
-
-    .stat {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      text-align: center;
-    }
-
-    .stat-number {
-      font-size: 28px;
-      font-weight: 900;
-      color: var(--green);
-      margin-bottom: 7px;
-    }
-
-    .stat-label {
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .section-heading {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .section-heading h2 {
-      margin: 0;
-      font-size: 21px;
-    }
-
-    .toolbar {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr auto;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .field {
-      width: 100%;
-      background: var(--panel);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 13px 14px;
-      outline: none;
-      min-width: 0;
-    }
-
-    .field:focus {
-      border-color: var(--green);
-    }
-
-    select option {
-      background: var(--panel);
-    }
-
-    .results-line {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      color: var(--muted);
-      font-size: 13px;
-      margin: 14px 0;
-    }
-
-    .server-list {
-      display: grid;
-      gap: 13px;
-    }
-
-    .server-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 19px;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 18px;
-      transition: .2s;
-    }
-
-    .server-card:hover {
-      border-color: #47624f;
-      transform: translateY(-2px);
-    }
-
-    .server-main { min-width: 0; }
-
-    .server-title-row {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-
-    .server-title {
-      font-size: 18px;
-      font-weight: 800;
-      overflow-wrap: anywhere;
-    }
-
-    .status {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      padding: 5px 9px;
-      border-radius: 30px;
-      background: #252d3b;
-      color: var(--muted);
-    }
-
-    .status::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: currentColor;
-    }
-
-    .status.online {
-      color: var(--green);
-      background: var(--green-dark);
-    }
-
-    .status.offline {
-      color: var(--red);
-      background: #41242b;
-    }
-
-    .server-description {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.9;
-      margin: 0 0 13px;
-      overflow-wrap: anywhere;
-    }
-
-    .server-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 9px 16px;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .meta-item strong {
-      color: var(--text);
-      font-weight: 700;
-    }
-
-    .server-side {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: flex-end;
-      gap: 10px;
-      min-width: 125px;
-    }
-
-    .player-count {
-      color: var(--green);
-      font-size: 14px;
-      font-weight: 800;
-      direction: ltr;
-    }
-
-    .server-actions {
-      display: flex;
-      gap: 7px;
-    }
-
-    .small-btn {
-      padding: 8px 11px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--panel2);
-      color: var(--text);
-      font-size: 12px;
-    }
-
-    .small-btn:hover {
-      border-color: var(--green);
-    }
-
-    .pagination {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 8px;
-      margin: 25px 0 55px;
-    }
-
-    .page-btn {
-      min-width: 38px;
-      height: 38px;
-      border: 1px solid var(--border);
-      background: var(--panel);
-      color: var(--text);
-      border-radius: 9px;
-    }
-
-    .page-btn.active {
-      background: var(--green);
-      color: #10251c;
-      border-color: var(--green);
-      font-weight: 900;
-    }
-
-    .empty, .loading, .error {
-      text-align: center;
-      padding: 45px 15px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      color: var(--muted);
-      line-height: 2;
-    }
-
-    .error { color: var(--red); }
-
-    .loader {
-      width: 30px;
-      height: 30px;
-      border: 3px solid var(--border);
-      border-top-color: var(--green);
-      border-radius: 50%;
-      animation: spin .8s linear infinite;
-      margin: 0 auto 13px;
-    }
-
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 25px 0;
-      color: var(--muted);
-      font-size: 12px;
-      text-align: center;
-      line-height: 2;
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 30;
-      background: rgba(0,0,0,.72);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-    }
-
-    .modal-backdrop.show { display: flex; }
-
-    .modal {
-      width: min(550px, 100%);
-      max-height: 85vh;
-      overflow-y: auto;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px;
-    }
-
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    .modal-header h3 {
-      margin: 0;
-      overflow-wrap: anywhere;
-    }
-
-    .close-btn {
-      width: 34px;
-      height: 34px;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      background: var(--panel2);
-      color: var(--text);
-      font-size: 19px;
-    }
-
-    .detail-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 13px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 13px;
-    }
-
-    .detail-row span:first-child { color: var(--muted); }
-    .detail-row span:last-child {
-      text-align: end;
-      overflow-wrap: anywhere;
-    }
-
-    .modal-description {
-      color: var(--muted);
-      line-height: 1.9;
-      font-size: 13px;
-      margin-top: 17px;
-      overflow-wrap: anywhere;
-    }
-
-    @media (max-width: 760px) {
-      .toolbar { grid-template-columns: 1fr 1fr; }
-      .toolbar .search-field { grid-column: 1 / -1; }
-      .server-card { grid-template-columns: 1fr; }
-      .server-side {
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: center;
-        border-top: 1px solid var(--border);
-        padding-top: 13px;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .container { width: min(100% - 22px, 1120px); }
-      .nav { min-height: 62px; }
-      .logo { font-size: 19px; }
-      .hero { padding: 45px 0 30px; }
-      .stats { gap: 8px; }
-      .stat { padding: 14px 7px; }
-      .stat-number { font-size: 22px; }
-      .stat-label { font-size: 11px; }
-      .toolbar { grid-template-columns: 1fr; }
-      .toolbar .search-field { grid-column: auto; }
-      .section-heading h2 { font-size: 18px; }
-      .server-card { padding: 15px; }
-      .server-title { font-size: 16px; }
-    }
-
-    [dir="ltr"] .server-side { align-items: flex-end; }
-    [dir="ltr"] .detail-row span:last-child { text-align: end; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6856d9">
+<title>minedex</title>
+
+<style>
+:root{
+ --purple:#6856d9;--dark:#5141b8;--text:#252936;
+ --muted:#858b99;--border:#e7e9ee;--soft:#f7f6fc;
+ --green:#16834a;--red:#c13b45
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--text);font-family:Arial,sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+.wrap{width:min(1150px,94%);margin:auto}
+
+header{
+ height:75px;border-bottom:1px solid var(--border);
+ background:#fff;position:sticky;top:0;z-index:20
+}
+.header-inner{
+ height:100%;display:flex;align-items:center;
+ justify-content:space-between
+}
+.brand,.footer-brand{
+ display:flex;align-items:center;gap:10px;
+ color:var(--purple);font-size:23px;font-weight:900;
+ letter-spacing:2px
+}
+.brand img{width:39px;height:39px;object-fit:contain}
+nav{display:flex;align-items:center;gap:18px;font-size:13px}
+nav>a:hover{color:var(--purple)}
+.menu{position:relative}
+.menu-btn,.lang-btn{
+ border:1px solid var(--border);background:white;
+ padding:10px 14px;border-radius:8px
+}
+.lang-btn{color:var(--purple);font-weight:bold;min-width:48px}
+.dropdown{
+ display:none;position:absolute;inset-inline-end:0;top:44px;
+ width:230px;background:white;border:1px solid var(--border);
+ border-radius:10px;padding:8px;z-index:30;
+ box-shadow:0 12px 30px #0001
+}
+.dropdown.show{display:block}
+.dropdown a{
+ display:block;padding:11px;border-radius:7px;font-size:12px
+}
+.dropdown a:hover{background:var(--soft);color:var(--purple)}
+.dropdown-label{
+ padding:8px 11px 5px;color:var(--muted);
+ font-size:10px;letter-spacing:1px
+}
+.menu-divider{height:1px;background:var(--border);margin:5px}
+
+.hero{padding:48px 0 25px}
+.eyebrow{color:var(--purple);font-size:12px;font-weight:bold;letter-spacing:2px}
+.hero h1{font-size:40px;margin:12px 0}
+.hero p{color:var(--muted);max-width:660px;line-height:1.8;font-size:14px}
+.hero-actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.btn{
+ border:0;border-radius:8px;padding:12px 17px;
+ font-size:13px;font-weight:bold
+}
+.btn-primary{background:var(--purple);color:white}
+.btn-primary:hover{background:var(--dark)}
+.btn-light{background:var(--soft);color:var(--purple);border:1px solid #e8e3ff}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0 35px}
+.stat{border:1px solid var(--border);border-radius:10px;padding:16px}
+.stat strong{display:block;font-size:22px;color:var(--purple);margin-bottom:5px}
+.stat span{font-size:11px;color:var(--muted)}
+
+.section-title{
+ display:flex;justify-content:space-between;align-items:end;
+ gap:12px;margin:30px 0 15px
+}
+.section-title h2{margin:0;font-size:22px}
+.section-title p{margin:5px 0 0;color:var(--muted);font-size:12px}
+
+.tools{display:flex;gap:10px;margin:18px 0;flex-wrap:wrap}
+.tools input,.tools select{
+ padding:12px;border:1px solid var(--border);
+ border-radius:8px;background:#fff;outline:none
+}
+.tools input{flex:1;min-width:190px}
+.tools input:focus,.tools select:focus{border-color:var(--purple)}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.server{
+ border:1px solid var(--border);border-radius:11px;
+ padding:16px;background:white;min-width:0;transition:.2s
+}
+.server:hover{
+ border-color:#bdb5f0;box-shadow:0 7px 22px #5141b80d;
+ transform:translateY(-2px)
+}
+.server-head{display:flex;align-items:center;gap:12px}
+.server-logo,.logo-fallback{
+ width:48px;height:48px;border:1px solid var(--border);
+ border-radius:9px;background:var(--soft);flex-shrink:0
+}
+.server-logo{object-fit:cover}
+.logo-fallback{display:grid;place-items:center;color:var(--purple);font-weight:bold}
+.server-name{flex:1;min-width:0}
+.server-name h3{margin:0 0 5px;font-size:16px}
+.server-ip{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.rank{font-size:12px;color:var(--purple);font-weight:bold;background:var(--soft);padding:6px 8px;border-radius:6px}
+.description{color:var(--muted);font-size:12px;line-height:1.7;min-height:38px;margin:13px 0}
+.player-row{
+ border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+ padding:11px 0;display:flex;justify-content:space-between;
+ align-items:center;gap:8px;flex-wrap:wrap;font-size:12px
+}
+.player-value{font-size:14px;font-weight:bold}
+.status{font-size:11px;display:flex;align-items:center;gap:6px;color:var(--muted)}
+.dot{width:7px;height:7px;border-radius:50%;background:#a0a4ad}
+.status.online{color:var(--green)}
+.status.online .dot{background:var(--green)}
+.status.offline{color:var(--red)}
+.status.offline .dot{background:var(--red)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0;min-height:22px}
+.tag{background:var(--soft);color:var(--dark);border-radius:5px;padding:5px 8px;font-size:10px}
+.server-meta{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin:10px 0}
+.card-actions{display:flex;gap:8px;margin-top:13px}
+.card-actions button{
+ flex:1;border:1px solid var(--border);border-radius:7px;
+ background:white;padding:9px;font-size:11px
+}
+.card-actions button:hover{border-color:var(--purple);color:var(--purple)}
+.card-actions .details-btn{background:var(--purple);color:white;border-color:var(--purple)}
+
+.pager{display:flex;justify-content:center;align-items:center;gap:8px;margin:25px 0 40px;flex-wrap:wrap}
+.pager button{border:1px solid var(--border);background:white;border-radius:7px;padding:9px 13px;font-size:12px}
+.pager button.active{background:var(--purple);color:white;border-color:var(--purple)}
+.pager button:disabled{opacity:.4;cursor:not-allowed}
+.message{
+ padding:40px 15px;text-align:center;color:var(--muted);
+ border:1px dashed var(--border);border-radius:10px;
+ grid-column:1/-1;font-size:13px;line-height:1.8
+}
+.beta{
+ display:inline-block;color:var(--purple);background:var(--soft);
+ border:1px solid #e8e3ff;border-radius:5px;padding:6px 9px;
+ font-size:10px;font-weight:bold;letter-spacing:1px
+}
+
+.modal-backdrop{
+ display:none;position:fixed;inset:0;background:#17142699;
+ z-index:50;align-items:center;justify-content:center;padding:16px
+}
+.modal-backdrop.show{display:flex}
+.modal{
+ background:white;border-radius:13px;width:min(620px,100%);
+ max-height:88vh;overflow:auto;padding:23px;position:relative
+}
+.modal-close{
+ position:absolute;inset-inline-end:15px;top:12px;
+ border:0;background:var(--soft);border-radius:7px;padding:7px 11px
+}
+.modal-server-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.modal-server-head h3{margin:0 0 5px}
+.detail-row{
+ padding:11px 0;border-bottom:1px solid var(--border);
+ font-size:12px;display:flex;justify-content:space-between;gap:15px
+}
+.detail-row span:first-child{color:var(--muted)}
+.detail-row span:last-child{text-align:end;overflow-wrap:anywhere}
+.modal-tags{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0}
+.modal-tags span{font-size:11px;background:var(--soft);color:var(--purple);padding:7px 9px;border-radius:6px}
+
+footer{border-top:1px solid var(--border);margin-top:45px;padding:30px 0 20px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:25px}
+.footer-brand{font-size:20px}
+.footer-brand img{width:42px;height:42px;object-fit:contain}
+footer h3{font-size:13px;margin:0 0 13px}
+footer p{font-size:11px;color:var(--muted);line-height:1.8}
+.socials{display:flex;gap:12px;flex-wrap:wrap}
+.social{display:flex;align-items:center;gap:9px;border:1px solid var(--border);border-radius:9px;padding:10px 12px;font-size:12px}
+.social svg{width:23px;height:23px;fill:var(--purple)}
+.social small{display:block;color:var(--muted);font-size:9px;margin-top:3px}
+.copyright{border-top:1px solid var(--border);margin-top:25px;padding-top:18px;text-align:center;color:var(--muted);font-size:11px}
+
+#loader{
+ position:fixed;inset:0;background:white;z-index:100;
+ display:flex;align-items:center;justify-content:center;
+ flex-direction:column;gap:15px;transition:opacity .3s
+}
+.loader-logo{width:105px;height:105px;object-fit:contain}
+.loader-title{font-size:27px;font-weight:900;letter-spacing:4px;color:var(--purple)}
+.loader-line{width:130px;height:3px;background:#eee;border-radius:5px;overflow:hidden}
+.loader-line:after{
+ content:"";display:block;width:45%;height:100%;
+ background:var(--purple);animation:load 1s infinite
+}
+@keyframes load{
+ from{transform:translateX(-100%)}
+ to{transform:translateX(300%)}
+}
+
+[dir="rtl"] .hero h1,[dir="rtl"] .hero p{text-align:right}
+[dir="rtl"] .dropdown{inset-inline-end:0;inset-inline-start:auto}
+[dir="ltr"] .dropdown{inset-inline-end:0;inset-inline-start:auto}
+[dir="rtl"] .detail-row span:last-child{text-align:left}
+[dir="ltr"] .detail-row span:last-child{text-align:right}
+
+@media(max-width:750px){
+ nav{gap:9px}
+ .grid{grid-template-columns:1fr}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .footer-grid{grid-template-columns:1fr 1fr}
+ .hero h1{font-size:32px}
+}
+@media(max-width:450px){
+ .tools{display:grid;grid-template-columns:1fr}
+ .tools input,.tools select{width:100%}
+ .footer-grid{grid-template-columns:1fr}
+ .hero h1{font-size:29px}
+}
+</style>
 </head>
 
 <body>
-  <header>
-    <div class="container nav">
-      <div class="logo">
-        <div class="logo-mark">⛏</div>
-        <span>MINEDEX</span>
-      </div>
-      <div class="nav-actions">
-        <button class="btn" id="languageBtn">English</button>
-        <button class="btn btn-primary" id="refreshBtn">رفرش سرورها</button>
-      </div>
+
+<div id="loader">
+ <img src="logo.png" class="loader-logo" alt="MINEDEX" onerror="this.style.display='none'">
+ <div class="loader-title">MINEDEX</div>
+ <div class="loader-line"></div>
+ <small id="loadingText" style="color:#858b99">سرورها دارن بارگذاری می‌شن...</small>
+</div>
+
+<header>
+ <div class="wrap header-inner">
+  <a class="brand" href="#">
+   <img src="logo.png" alt="MINEDEX">MINEDEX
+  </a>
+
+  <nav>
+   <a href="#servers" data-i18n="navServers">سرورها</a>
+   <button class="lang-btn" id="languageButton" aria-label="Change language">EN</button>
+
+   <div class="menu">
+    <button class="menu-btn" id="menuButton" data-i18n="menuButton">منو ▾</button>
+    <div class="dropdown" id="dropdown">
+     <div class="dropdown-label" data-i18n="directory">لیست سرورها</div>
+     <a href="#servers" data-i18n="allServers">همه سرورهای جاوا</a>
+     <div class="menu-divider"></div>
+     <div class="dropdown-label" data-i18n="more">بیشتر</div>
+     <a href="#contact" data-i18n="contact">ارتباط با ما</a>
     </div>
-  </header>
+   </div>
+  </nav>
+ </div>
+</header>
 
-  <main class="container">
-    <section class="hero">
-      <div class="hero-tag" data-i18n="heroTag">لیست سرورهای ماینکرفت</div>
-      <h1>MINE<span>DEX</span></h1>
-      <p data-i18n="heroDescription">
-        سرورهای ماینکرفت رو پیدا کن، گیم مودهاشون رو ببین و سرور موردعلاقه‌ات رو انتخاب کن.
-      </p>
-    </section>
+<main class="wrap">
 
-    <section class="stats">
-      <div class="stat">
-        <div class="stat-number" id="totalServers">—</div>
-        <div class="stat-label" data-i18n="statServers">کل سرورها</div>
-      </div>
-      <div class="stat">
-        <div class="stat-number" id="onlinePlayers">—</div>
-        <div class="stat-label" data-i18n="statPlayers">پلیرهای آنلاین</div>
-      </div>
-      <div class="stat">
-        <div class="stat-number" id="totalModes">—</div>
-        <div class="stat-label" data-i18n="statModes">گیم مودهای سرور</div>
-      </div>
-    </section>
+ <section class="hero">
+  <div class="eyebrow" data-i18n="eyebrow">لیست سرورهای ماینکرفت جاوا</div>
+  <h1>
+   <span data-i18n="heroTitle">ماجراجویی بعدیت رو</span>
+   <span style="color:var(--purple)" data-i18n="heroHighlight">پیدا کن.</span>
+  </h1>
+  <p data-i18n="heroDescription">
+   سرورهای ماینکرفت جاوا رو پیدا کن، گیم مودهای سرورها رو ببین، وضعیت سرورها رو بررسی کن و جای بعدیت برای بازی رو انتخاب کن.
+  </p>
+  <div class="hero-actions">
+   <a class="btn btn-primary" href="#servers" data-i18n="explore">دیدن سرورها</a>
+   <button class="btn btn-light" id="refreshButton" data-i18n="refresh">رفرش سرورها</button>
+  </div>
+ </section>
 
-    <section>
-      <div class="section-heading">
-        <h2 data-i18n="serverList">لیست سرورها</h2>
-      </div>
+ <section class="stats">
+  <div class="stat"><strong id="totalServers">—</strong><span data-i18n="statServers">تعداد سرورها</span></div>
+  <div class="stat"><strong id="onlineServers">—</strong><span data-i18n="statOnline">سرورهای آنلاین</span></div>
+  <div class="stat"><strong id="totalPlayers">—</strong><span data-i18n="statPlayers">پلیرهای آنلاین</span></div>
+  <div class="stat"><strong id="totalModes">—</strong><span data-i18n="statModes">گیم مودهای سرور</span></div>
+ </section>
 
-      <div class="toolbar">
-        <input
-          id="searchInput"
-          class="field search-field"
-          type="search"
-          data-i18n-placeholder="searchPlaceholder"
-          placeholder="اسم سرور، IP یا دیسکریپشن..."
-        >
-
-        <select id="modeFilter" class="field">
-          <option value="" data-i18n="allModes">همه گیم مودها</option>
-        </select>
-
-        <select id="statusFilter" class="field">
-          <option value="all" data-i18n="allStatuses">همه وضعیت‌ها</option>
-          <option value="online" data-i18n="online">آنلاین</option>
-          <option value="offline" data-i18n="offline">آفلاین</option>
-        </select>
-
-        <select id="sortSelect" class="field">
-          <option value="players" data-i18n="sortPlayers">بیشترین پلیر</option>
-          <option value="ping" data-i18n="sortPing">کمترین پینگ</option>
-          <option value="name" data-i18n="sortName">اسم سرور</option>
-        </select>
-      </div>
-
-      <div class="results-line">
-        <span id="resultsCount">—</span>
-        <span id="lastUpdated"></span>
-      </div>
-
-      <div id="serverList" class="server-list">
-        <div class="loading">
-          <div class="loader"></div>
-          <span data-i18n="loading">در حال گرفتن اطلاعات سرورها...</span>
-        </div>
-      </div>
-
-      <div id="pagination" class="pagination"></div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      <div>MINEDEX — Minecraft Server Directory</div>
-      <div data-i18n="footerText">ساخته شده برای پیدا کردن سرورهای خوب ماینکرفت</div>
-    </div>
-  </footer>
-
-  <div class="modal-backdrop" id="modalBackdrop">
-    <div class="modal" role="dialog" aria-modal="true">
-      <div class="modal-header">
-        <h3 id="modalTitle">جزئیات سرور</h3>
-        <button class="close-btn" id="closeModal" aria-label="Close">×</button>
-      </div>
-      <div id="modalContent"></div>
-    </div>
+ <section id="servers">
+  <div class="section-title">
+   <div>
+    <h2 data-i18n="serverHeading">سرورهای ماینکرفت جاوا</h2>
+    <p id="resultText">سرورها دارن بارگذاری می‌شن...</p>
+   </div>
   </div>
 
-  <script>
-    const API_URL = "https://mctracker.ir/api/servers";
-    const DETAIL_URL = "https://mctracker.ir/api/server/";
-    const PAGE_SIZE = 10;
+  <div class="tools">
+   <input id="searchInput" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="اسم سرور یا IP رو جست‌وجو کن...">
+   <select id="modeFilter">
+    <option value="" data-i18n="allModes">همه گیم مودها</option>
+   </select>
+   <select id="statusFilter">
+    <option value="" data-i18n="allStatus">همه وضعیت‌ها</option>
+    <option value="online" data-i18n="online">آنلاین</option>
+    <option value="offline" data-i18n="offline">آفلاین</option>
+    <option value="unknown" data-i18n="unknown">نامشخص</option>
+   </select>
+   <select id="sortSelect">
+    <option value="players" data-i18n="mostPlayers">بیشترین پلیر</option>
+    <option value="rank" data-i18n="originalRanking">رتبه اصلی</option>
+    <option value="name" data-i18n="nameSort">اسم سرور</option>
+   </select>
+  </div>
 
-    const translations = {
-      fa: {
-        heroTag: "لیست سرورهای ماینکرفت",
-        heroDescription: "سرورهای ماینکرفت رو پیدا کن، گیم مودهاشون رو ببین و سرور موردعلاقه‌ات رو انتخاب کن.",
-        statServers: "کل سرورها",
-        statPlayers: "پلیرهای آنلاین",
-        statModes: "گیم مودهای سرور",
-        serverList: "لیست سرورها",
-        refresh: "رفرش سرورها",
-        searchPlaceholder: "اسم سرور، IP یا دیسکریپشن...",
-        allModes: "همه گیم مودها",
-        allStatuses: "همه وضعیت‌ها",
-        online: "آنلاین",
-        offline: "آفلاین",
-        sortPlayers: "بیشترین پلیر",
-        sortPing: "کمترین پینگ",
-        sortName: "اسم سرور",
-        loading: "در حال گرفتن اطلاعات سرورها...",
-        footerText: "ساخته شده برای پیدا کردن سرورهای خوب ماینکرفت",
-        unknownModes: "گیم مود مشخص نیست",
-        players: "پلیر",
-        version: "نسخه",
-        ping: "پینگ",
-        copyIP: "کپی IP",
-        copied: "کپی شد!",
-        viewDetails: "جزئیات",
-        status: "وضعیت",
-        ipAddress: "IP",
-        maximumPlayers: "ظرفیت پلیر",
-        latency: "پینگ",
-        description: "دیسکریپشن",
-        gameModes: "گیم مودهای سرور",
-        notSpecified: "نامشخص",
-        serverDetails: "جزئیات سرور",
-        resultCount: "سرور پیدا شد",
-        noResults: "سروری با این مشخصات پیدا نشد.",
-        fetchError: "گرفتن اطلاعات سرورها با مشکل مواجه شد.",
-        retry: "تلاش دوباره",
-        page: "صفحه",
-        updated: "آخرین رفرش",
-        unknown: "نامشخص"
-      },
+  <div class="grid" id="serverGrid">
+   <div class="message" data-i18n="loadingServers">سرورها دارن بارگذاری می‌شن...</div>
+  </div>
+  <div class="pager" id="pagination"></div>
+ </section>
 
-      en: {
-        heroTag: "Minecraft Server Directory",
-        heroDescription: "Find Minecraft servers, explore their game modes and pick your next favorite server.",
-        statServers: "Total Servers",
-        statPlayers: "Online Players",
-        statModes: "Server Game Modes",
-        serverList: "Server List",
-        refresh: "Refresh Servers",
-        searchPlaceholder: "Search name, IP or description...",
-        allModes: "All Game Modes",
-        allStatuses: "All Statuses",
-        online: "Online",
-        offline: "Offline",
-        sortPlayers: "Most Players",
-        sortPing: "Lowest Ping",
-        sortName: "Server Name",
-        loading: "Loading server information...",
-        footerText: "Made for finding great Minecraft servers",
-        unknownModes: "Unknown Game Modes",
-        players: "Players",
-        version: "Version",
-        ping: "Ping",
-        copyIP: "Copy IP",
-        copied: "Copied!",
-        viewDetails: "Details",
-        status: "Status",
-        ipAddress: "IP Address",
-        maximumPlayers: "Maximum Players",
-        latency: "Ping",
-        description: "Description",
-        gameModes: "Server Game Modes",
-        notSpecified: "Not specified",
-        serverDetails: "Server Details",
-        resultCount: "servers found",
-        noResults: "No servers match your search.",
-        fetchError: "Could not load server information.",
-        retry: "Try Again",
-        page: "Page",
-        updated: "Last refresh",
-        unknown: "Unknown"
-      }
-    };
+</main>
 
-    let currentLanguage = localStorage.getItem("minedex_language") || "fa";
-    let allServers = [];
-    let filteredServers = [];
-    let currentPage = 1;
+<footer id="contact">
+ <div class="wrap">
+  <div class="footer-grid">
+   <div>
+    <div class="footer-brand"><img src="logo.png" alt="MINEDEX">MINEDEX</div>
+    <p data-i18n="footerDescription">مرجع سرورهای ماینکرفت جاوا. سرورهای جدید پیدا کن و ماجراجویی‌های تازه رو شروع کن.</p>
+    <span class="beta">BETA VERSION</span>
+   </div>
 
-    const $ = id => document.getElementById(id);
-    const t = key => translations[currentLanguage][key] || key;
+   <div>
+    <h3 data-i18n="quickAccess">دسترسی سریع</h3>
+    <p><a href="#servers" data-i18n="javaServers">سرورهای جاوا</a></p>
+   </div>
 
-    function escapeHTML(value) {
-      return String(value ?? "").replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-      })[char]);
+   <div>
+    <h3 data-i18n="contact">ارتباط با ما</h3>
+    <div class="socials">
+     <div class="social">
+      <svg viewBox="0 0 24 24"><path d="M19.7 5.3A18.4 18.4 0 0 0 15.2 4l-.6 1.2a17 17 0 0 0-5.2 0L8.8 4a18.4 18.4 0 0 0-4.5 1.3C1.5 9.5.7 13.6 1.1 17.6a18.5 18.5 0 0 0 5.5 2.8l1.2-2a11.8 11.8 0 0 1-1.9-.9l.5-.4a13.2 13.2 0 0 0 11.2 0l.5.4a11.8 11.8 0 0 1-1.9.9l1.2 2a18.5 18.5 0 0 0 5.5-2.8c.5-4.6-.8-8.6-3.2-12.3ZM8.6 14.7c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.8 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>
+      <div>Discord<small data-i18n="comingSoon">به‌زودی</small></div>
+     </div>
+
+     <div class="social">
+      <svg viewBox="0 0 24 24"><path d="M21.9 4.6 18.7 20c-.2 1.1-.8 1.4-1.7.9l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8 8.7-7.9c.4-.3-.1-.5-.6-.2L6.6 14.1 2 12.7c-1-.3-1-1 .2-1.5L20 4.3c.8-.3 1.6.2 1.9.3Z"/></svg>
+      <div>Telegram<small data-i18n="comingSoon">به‌زودی</small></div>
+     </div>
+    </div>
+   </div>
+  </div>
+
+  <div class="copyright">© 2026 MINEDEX · Powered by PKDEV · BETA VERSION</div>
+ </div>
+</footer>
+
+<div class="modal-backdrop" id="serverModal">
+ <div class="modal">
+  <button class="modal-close" id="modalClose">✕</button>
+  <div id="modalContent"></div>
+ </div>
+</div>
+
+<script>
+"use strict";
+
+const API_URL="https://mctracker.ir/api/servers";
+const DETAIL_URL="https://mctracker.ir/api/server/";
+const PAGE_SIZE=10;
+
+let allServers=[];
+let filteredServers=[];
+let currentPage=1;
+let loading=false;
+let currentLanguage=localStorage.getItem("minedex_language")||"fa";
+
+const $=id=>document.getElementById(id);
+
+const translations={
+ fa:{
+  navServers:"سرورها",menuButton:"منو ▾",directory:"لیست سرورها",
+  allServers:"همه سرورهای جاوا",more:"بیشتر",contact:"ارتباط با ما",
+  eyebrow:"لیست سرورهای ماینکرفت جاوا",
+  heroTitle:"ماجراجویی بعدیت رو",heroHighlight:"پیدا کن.",
+  heroDescription:"سرورهای ماینکرفت جاوا رو پیدا کن، گیم مودهای سرورها رو ببین، وضعیت سرورها رو بررسی کن و جای بعدیت برای بازی رو انتخاب کن.",
+  explore:"دیدن سرورها",refresh:"رفرش سرورها",
+  statServers:"تعداد سرورها",statOnline:"سرورهای آنلاین",
+  statPlayers:"پلیرهای آنلاین",statModes:"گیم مودهای سرور",
+  serverHeading:"سرورهای ماینکرفت جاوا",
+  searchPlaceholder:"اسم سرور یا IP رو جست‌وجو کن...",
+  allModes:"همه گیم مودها",allStatus:"همه وضعیت‌ها",
+  online:"آنلاین",offline:"آفلاین",unknown:"نامشخص",
+  mostPlayers:"بیشترین پلیر",originalRanking:"رتبه اصلی",nameSort:"اسم سرور",
+  loadingServers:"سرورها دارن بارگذاری می‌شن...",
+  footerDescription:"مرجع سرورهای ماینکرفت جاوا. سرورهای جدید پیدا کن و ماجراجویی‌های تازه رو شروع کن.",
+  quickAccess:"دسترسی سریع",javaServers:"سرورهای جاوا",
+  comingSoon:"به‌زودی",unknownValue:"نامشخص",
+  noDescription:"برای این سرور دیسکریپشنی ثبت نشده.",
+  unknownModes:"گیم مود مشخص نیست",players:"پلیر",
+  version:"نسخه",ping:"پینگ",copyIP:"کپی IP",
+  viewDetails:"جزئیات سرور",copied:"IP کپی شد!",
+  copyFailed:"کپی کردن IP انجام نشد.",
+  noServers:"هیچ سروری پیدا نشد.",
+  previous:"قبلی",next:"بعدی",page:"صفحه",
+  serversFound:"سرور پیدا شد",javaServersFound:"سرور جاوا",
+  noJavaServers:"هیچ سرور جاوایی پیدا نشد. API باید برای سرورهای جاوا مقدار type=java رو برگردونه.",
+  loadError:"بارگذاری سرورها با مشکل مواجه شد.",
+  tryAgain:"تلاش دوباره",loading:"در حال بارگذاری...",
+  status:"وضعیت",ipAddress:"IP",maximumPlayers:"ظرفیت پلیر",
+  latency:"پینگ",description:"دیسکریپشن",gameModes:"گیم مودهای سرور",
+  notSpecified:"نامشخص",serverDetails:"جزئیات سرور",
+  playersUnknown:"نامشخص",onlineStatus:"آنلاین",
+  offlineStatus:"آفلاین",unknownStatus:"نامشخص",
+  resultLoading:"سرورها دارن بارگذاری می‌شن...",
+  unableToLoad:"بارگذاری سرورها ممکن نشد.",
+  allModesLabel:"همه گیم مودها"
+ },
+ en:{
+  navServers:"Servers",menuButton:"Menu ▾",directory:"SERVER DIRECTORY",
+  allServers:"All Java Servers",more:"MORE",contact:"Contact Us",
+  eyebrow:"MINECRAFT JAVA SERVER DIRECTORY",
+  heroTitle:"Find Your Next",heroHighlight:"Adventure.",
+  heroDescription:"Discover Minecraft Java Edition servers, explore their game modes, check server status and find your next place to play.",
+  explore:"Explore Servers",refresh:"Refresh Servers",
+  statServers:"JAVA SERVERS",statOnline:"ONLINE SERVERS",
+  statPlayers:"PLAYERS ONLINE",statModes:"GAME MODES",
+  serverHeading:"Minecraft Java Servers",
+  searchPlaceholder:"Search server name or IP...",
+  allModes:"All Game Modes",allStatus:"All Status",
+  online:"Online",offline:"Offline",unknown:"Unknown",
+  mostPlayers:"Most Players",originalRanking:"Original Ranking",nameSort:"Name",
+  loadingServers:"Loading Java servers...",
+  footerDescription:"Minecraft Java Edition Server Directory. Find servers and discover new adventures.",
+  quickAccess:"Quick Access",javaServers:"Java Servers",
+  comingSoon:"Coming Soon",unknownValue:"Unknown",
+  noDescription:"No description available.",
+  unknownModes:"Unknown Game Modes",players:"Players",
+  version:"Version",ping:"Ping",copyIP:"Copy IP",
+  viewDetails:"View Details",copied:"IP copied!",
+  copyFailed:"Could not copy IP.",
+  noServers:"No servers found.",
+  previous:"Previous",next:"Next",page:"Page",
+  serversFound:"servers found",javaServersFound:"Java servers",
+  noJavaServers:"No Java servers found. The API must provide type=java for Java servers.",
+  loadError:"Could not load servers.",
+  tryAgain:"Try Again",loading:"Loading...",
+  status:"Status",ipAddress:"IP",maximumPlayers:"Maximum Players",
+  latency:"Ping",description:"Description",gameModes:"Game Modes",
+  notSpecified:"Not specified",serverDetails:"Server Details",
+  playersUnknown:"Unknown",onlineStatus:"Online",
+  offlineStatus:"Offline",unknownStatus:"Unknown",
+  resultLoading:"Loading servers...",
+  unableToLoad:"Unable to load servers.",
+  allModesLabel:"All Game Modes"
+ }
+};
+
+function t(key){
+ return translations[currentLanguage][key]||translations.en[key]||key;
+}
+
+function applyLanguage(){
+ const isFa=currentLanguage==="fa";
+ document.documentElement.lang=currentLanguage;
+ document.documentElement.dir=isFa?"rtl":"ltr";
+ document.body.dir=isFa?"rtl":"ltr";
+
+ document.querySelectorAll("[data-i18n]").forEach(el=>{
+  const key=el.dataset.i18n;
+  if(translations[currentLanguage][key])el.textContent=t(key);
+ });
+
+ document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{
+  el.placeholder=t(el.dataset.i18nPlaceholder);
+ });
+
+ $("languageButton").textContent=isFa?"EN":"FA";
+ $("loadingText").textContent=t("loadingServers");
+
+ const modeValue=$("modeFilter").value;
+ $("modeFilter").innerHTML=`<option value="">${t("allModes")}</option>`;
+ populateModes(modeValue);
+
+ if(loading){
+  $("refreshButton").textContent=t("loading");
+ }else{
+  $("refreshButton").textContent=t("refresh");
+ }
+
+ if(allServers.length){
+  updateStats();
+  renderServers();
+ }else if(!loading){
+  $("resultText").textContent=t("resultLoading");
+ }
+}
+
+function toggleLanguage(){
+ currentLanguage=currentLanguage==="fa"?"en":"fa";
+ localStorage.setItem("minedex_language",currentLanguage);
+ applyLanguage();
+}
+
+const MODE_NAMES={
+ survival:"Survival",smp:"SMP",roleplay:"RolePlay",
+ bedwars:"BedWars",skymine:"SkyMine",skyblock:"SkyBlock",
+ parkour:"Parkour",arcade:"Arcade",lifesteal:"LifeSteal",
+ practicepvp:"Practice PvP",kitpvp:"KitPvP",
+ prison:"Prison",creative:"Creative"
+};
+
+function text(v,f=t("unknownValue")){
+ return v===null||v===undefined||v===""?f:String(v);
+}
+function number(v){
+ if(v===null||v===undefined||v==="")return null;
+ const n=Number(v);
+ return Number.isFinite(n)?n:null;
+}
+function fmt(v){
+ const n=number(v);
+ return n===null?"—":n.toLocaleString(currentLanguage==="fa"?"fa-IR":"en-US");
+}
+function esc(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+ }[c]));
+}
+function unwrap(v){return v&&v.data!==undefined?v.data:v}
+
+function getModes(s){
+ const v=s.gamemodes??s.game_modes??s.modes??[];
+ if(Array.isArray(v)){
+  return v.map(x=>typeof x==="string"?x:x?.name||x?.title||"").filter(Boolean);
+ }
+ if(typeof v==="string"){
+  return v.split(/[,|]/).map(x=>x.trim()).filter(Boolean);
+ }
+ if(v&&typeof v==="object"){
+  return Object.entries(v)
+   .filter(([,x])=>x===true||(number(x)??0)>0)
+   .map(([k])=>k);
+ }
+ return [];
+}
+
+function modeLabel(m){
+ const k=String(m).toLowerCase().replace(/[^a-z0-9]/g,"");
+ return MODE_NAMES[k]||(String(m).charAt(0).toUpperCase()+String(m).slice(1));
+}
+
+function getPlayers(s){
+ return number(s.current_players??s.players?.online??s.players_online);
+}
+function getMax(s){
+ return number(s.max_players??s.players?.max??s.maxPlayers);
+}
+function getIP(s){
+ return text(s.address,text(s.ip,currentLanguage==="fa"?"IP ثبت نشده":"IP unavailable"));
+}
+function getVersion(s){
+ return text(s.latest_version??s.version??s.minecraft_version);
+}
+function getLogo(s){
+ return s.favicon||s.icon||s.logo||"";
+}
+function getLatency(s){
+ return number(s.latest_latency??s.latency);
+}
+function getStatus(s){
+ const latency=getLatency(s);
+ if(latency!==null)return latency>=0?"online":"offline";
+ const up=number(s.up_from);
+ if(up!==null)return up>=0?"online":"offline";
+ if(typeof s.online==="boolean")return s.online?"online":"offline";
+ return "unknown";
+}
+function getDescription(s){
+ return text(s.description,t("noDescription"));
+}
+
+async function fetchJSON(url){
+ const r=await fetch(url,{
+  cache:"no-store",
+  headers:{"Accept":"application/json"}
+ });
+ if(!r.ok)throw new Error("API request failed: "+r.status);
+ return unwrap(await r.json());
+}
+
+async function loadServers(){
+ if(loading)return;
+
+ loading=true;
+ $("refreshButton").disabled=true;
+ $("refreshButton").textContent=t("loading");
+ $("serverGrid").innerHTML=`<div class="message">${t("loadingServers")}</div>`;
+
+ try{
+  const result=await fetchJSON(API_URL);
+  const list=Array.isArray(result)?result:
+   Array.isArray(result?.servers)?result.servers:[];
+
+  if(!list.length)throw new Error("The API returned an empty server list.");
+
+  const enriched=await Promise.all(list.map(async s=>{
+   let detail=s;
+   if(s.id!==undefined&&s.id!==null){
+    try{
+     const d=await fetchJSON(DETAIL_URL+encodeURIComponent(s.id));
+     if(d&&typeof d==="object")detail={...s,...d};
+    }catch(e){
+     console.warn("Could not load server details",s.name,e);
     }
+   }
+   return detail;
+  }));
+
+  // فقط سرورهایی نمایش داده می‌شن که API نوعشون رو java اعلام کرده.
+  allServers=enriched
+   .filter(s=>String(s.type||"").toLowerCase()==="java")
+   .map((s,i)=>({...s,originalIndex:i}));
+
+  updateStats();
+  populateModes();
+  applyFilters();
+
+  if(!allServers.length){
+   $("serverGrid").innerHTML=`<div class="message">${t("noJavaServers")}</div>`;
+   $("resultText").textContent=t("noJavaServers");
+  }
+
+ }catch(e){
+  console.error(e);
+  $("serverGrid").innerHTML=`
+   <div class="message">
+    ${t("loadError")}<br>${esc(e.message)}<br><br>
+    <button class="btn btn-light" onclick="loadServers()">${t("tryAgain")}</button>
+   </div>`;
+  $("resultText").textContent=t("unableToLoad");
+ }finally{
+  loading=false;
+  $("refreshButton").disabled=false;
+  $("refreshButton").textContent=t("refresh");
+  $("loader").style.opacity="0";
+  setTimeout(()=>$("loader").style.display="none",350);
+ }
+}
+
+function updateStats(){
+ const online=allServers.filter(s=>getStatus(s)==="online");
+ const players=allServers.reduce((a,s)=>a+(getPlayers(s)||0),0);
+ const modes=new Set();
+
+ allServers.forEach(s=>getModes(s).forEach(m=>modes.add(m.toLowerCase())));
+
+ $("totalServers").textContent=fmt(allServers.length);
+ $("onlineServers").textContent=fmt(online.length);
+ $("totalPlayers").textContent=fmt(players);
+ $("totalModes").textContent=fmt(modes.size);
+}
+
+function populateModes(previousValue=""){
+ const el=$("modeFilter");
+ const selected=previousValue||el.value;
+ const modes=new Set();
+
+ allServers.forEach(s=>getModes(s).forEach(m=>modes.add(m)));
+
+ el.innerHTML=`<option value="">${t("allModes")}</option>`;
+
+ [...modes].sort().forEach(m=>{
+  const o=document.createElement("option");
+  o.value=m.toLowerCase();
+  o.textContent=modeLabel(m);
+  el.appendChild(o);
+ });
+
+ if([...modes].some(m=>m.toLowerCase()===selected)){
+  el.value=selected;
+ }
+}
+
+function applyFilters(){
+ const q=$("searchInput").value.trim().toLowerCase();
+ const mode=$("modeFilter").value;
+ const status=$("statusFilter").value;
+ const sort=$("sortSelect").value;
+
+ filteredServers=allServers.filter(s=>{
+  const modes=getModes(s).map(x=>x.toLowerCase());
+
+  return (
+   (!q||text(s.name,"").toLowerCase().includes(q)||getIP(s).toLowerCase().includes(q))&&
+   (!mode||modes.includes(mode))&&
+   (!status||getStatus(s)===status)
+  );
+ });
+
+ if(sort==="players"){
+  filteredServers.sort((a,b)=>(getPlayers(b)??-1)-(getPlayers(a)??-1));
+ }else if(sort==="name"){
+  filteredServers.sort((a,b)=>text(a.name,"").localeCompare(text(b.name,"")));
+ }else{
+  filteredServers.sort((a,b)=>a.originalIndex-b.originalIndex);
+ }
+
+ currentPage=1;
+ renderServers();
+}
+
+function logoHTML(s){
+ const logo=getLogo(s);
+ const fallback=esc(text(s.name,"M").charAt(0).toUpperCase());
+
+ if(logo){
+  return `<img class="server-logo" src="${esc(logo)}" alt="Server logo"
+   loading="lazy" referrerpolicy="no-referrer"
+   onerror="this.outerHTML='<div class=&quot;logo-fallback&quot;>${fallback}</div>'">`;
+ }
+
+ return `<div class="logo-fallback">${fallback}</div>`;
+}
+
+function createCard(s,index){
+ const status=getStatus(s);
+ const players=getPlayers(s);
+ const max=getMax(s);
+ const latency=getLatency(s);
+ const modes=getModes(s);
+
+ const tags=modes.length
+  ?modes.slice(0,5).map(m=>`<span class="tag">${esc(modeLabel(m))}</span>`).join("")
+  :`<span class="tag">${t("unknownModes")}</span>`;
+
+ const playerText=players===null
+  ?t("playersUnknown")
+  :`${fmt(players)} / ${max===null?"?":fmt(max)}`;
+
+ const statusText=status==="online"
+  ?t("onlineStatus")
+  :status==="offline"
+   ?t("offlineStatus")
+   :t("unknownStatus");
+
+ return `
+ <article class="server">
+  <div class="server-head">
+   ${logoHTML(s)}
+   <div class="server-name">
+    <h3>${esc(text(s.name))}</h3>
+    <div class="server-ip">${esc(getIP(s))}</div>
+   </div>
+   <div class="rank">#${index+1}</div>
+  </div>
+
+  <p class="description">${esc(getDescription(s))}</p>
+
+  <div class="player-row">
+   <div class="status ${status}">
+    <span class="dot"></span>${statusText}
+   </div>
+   <div class="player-value">${esc(playerText)} ${t("players")}</div>
+  </div>
+
+  <div class="tags">${tags}</div>
+
+  <div class="server-meta">
+   <span>${t("version")}: ${esc(getVersion(s))}</span>
+   <span>${t("ping")}: ${latency===null?"—":latency+" ms"}</span>
+  </div>
+
+  <div class="card-actions">
+   <button onclick="copyIP(${s.originalIndex})">${t("copyIP")}</button>
+   <button class="details-btn" onclick="showDetails(${s.originalIndex})">${t("viewDetails")}</button>
+  </div>
+ </article>`;
+}
+
+function renderServers(){
+ const pages=Math.ceil(filteredServers.length/PAGE_SIZE);
+
+ if(!filteredServers.length){
+  $("serverGrid").innerHTML=`<div class="message">${t("noServers")}</div>`;
+  $("pagination").innerHTML="";
+  $("resultText").textContent=`0 ${t("serversFound")}`;
+  return;
+ }
+
+ const start=(currentPage-1)*PAGE_SIZE;
+
+ $("serverGrid").innerHTML=filteredServers
+  .slice(start,start+PAGE_SIZE)
+  .map((s,i)=>createCard(s,start+i))
+  .join("");
+
+ $("resultText").textContent=
+  `${fmt(filteredServers.length)} ${t("javaServersFound")} · ${t("page")} ${fmt(currentPage)} ${currentLanguage==="fa"?"از":"of"} ${fmt(pages)}`;
+
+ renderPagination(pages);
+}
+
+function renderPagination(total){
+ const c=$("pagination");
+ if(total<=1){c.innerHTML="";return}
+
+ let h=`
+  <button ${currentPage===1?"disabled":""} onclick="changePage(${currentPage-1})">
+   ${t("previous")}
+  </button>`;
+
+ const a=Math.max(1,currentPage-2);
+ const b=Math.min(total,currentPage+2);
+
+ if(a>1){
+  h+='<button onclick="changePage(1)">1</button>';
+  if(a>2)h+="<span>...</span>";
+ }
+
+ for(let p=a;p<=b;p++){
+  h+=`<button class="${p===currentPage?"active":""}" onclick="changePage(${p})">${p}</button>`;
+ }
+
+ if(b<total){
+  if(b<total-1)h+="<span>...</span>";
+  h+=`<button onclick="changePage(${total})">${total}</button>`;
+ }
+
+ h+=`
+  <button ${currentPage===total?"disabled":""} onclick="changePage(${currentPage+1})">
+   ${t("next")}
+  </button>`;
+
+ c.innerHTML=h;
+}
+
+function changePage(p){
+ const total=Math.ceil(filteredServers.length/PAGE_SIZE);
+ if(p<1||p>total)return;
+
+ currentPage=p;
+ renderServers();
+ $("servers").scrollIntoView({behavior:"smooth"});
+}
+
+async function copyIP(index){
+ const s=allServers.find(x=>x.originalIndex===index);
+ if(!s)return;
+
+ try{
+  await navigator.clipboard.writeText(getIP(s));
+  feedback(t("copied"));
+ }catch{
+  const temp=document.createElement("textarea");
+  temp.value=getIP(s);
+  document.body.appendChild(temp);
+  temp.select();
+
+  try{
+   document.execCommand("copy");
+   feedback(t("copied"));
+  }catch{
+   feedback(t("copyFailed"));
+  }
+
+  temp.remove();
+ }
+}
+
+function feedback(msg){
+ const old=$("copyFeedback");
+ if(old)old.remove();
+
+ const b=document.createElement("div");
+ b.id="copyFeedback";
+ b.textContent=msg;
+
+ Object.assign(b.style,{
+  position:"fixed",bottom:"22px",left:"50%",
+  transform:"translateX(-50%)",background:"#5141b8",
+  color:"#fff",padding:"12px 18px",borderRadius:"8px",
+  fontSize:"13px",zIndex:"200"
+ });
+
+ document.body.appendChild(b);
+ setTimeout(()=>b.remove(),1800);
+}
+
+function showDetails(index){
+ const s=allServers.find(x=>x.originalIndex===index);
+ if(!s)return;
+
+ const modes=getModes(s);
+ const players=getPlayers(s);
+ const max=getMax(s);
+ const latency=getLatency(s);
+ const status=getStatus(s);
+
+ const statusText=status==="online"
+  ?t("onlineStatus")
+  :status==="offline"
+   ?t("offlineStatus")
+   :t("unknownStatus");
+
+ const rows=[
+  [t("status"),statusText],
+  [t("ipAddress"),getIP(s)],
+  [t("players"),players===null?t("playersUnknown"):fmt(players)],
+  [t("maximumPlayers"),max===null?t("playersUnknown"):fmt(max)],
+  [t("version"),getVersion(s)],
+  [t("latency"),latency===null?t("playersUnknown"):latency+" ms"]
+ ];
+
+ $("modalContent").innerHTML=`
+  <h2>${t("serverDetails")}</h2>
+
+  <div class="modal-server-head">
+   ${logoHTML(s)}
+   <div>
+    <h3>${esc(text(s.name))}</h3>
+    <div class="server-ip">${esc(getIP(s))}</div>
+   </div>
+  </div>
+
+  ${rows.map(([k,v])=>`
+   <div class="detail-row">
+    <span>${esc(k)}</span>
+    <span>${esc(v)}</span>
+   </div>
+  `).join("")}
+
+  <h3 style="font-size:14px;margin:20px 0 10px">${t("description")}</h3>
+  <p style="font-size:12px;color:var(--muted);line-height:1.8">
+   ${esc(getDescription(s))}
+  </p>
+
+  <h3 style="font-size:14px;margin:20px 0 10px">${t("gameModes")}</h3>
+
+  <div class="modal-tags">
+   ${modes.length
+    ?modes.map(m=>`<span>${esc(modeLabel(m))}</span>`).join("")
+    :`<span>${t("notSpecified")}</span>`}
+  </div>
+
+  <button class="btn btn-primary" onclick="copyIP(${s.originalIndex})">
+   ${t("copyIP")}
+  </button>
+ `;
+
+ $("serverModal").classList.add("show");
+}
+
+function closeModal(){
+ $("serverModal").classList.remove("show");
+}
+
+/* Event listeners */
+
+$("languageButton").addEventListener("click",toggleLanguage);
+
+$("menuButton").addEventListener("click",()=>{
+ $("dropdown").classList.toggle("show");
+});
+
+document.addEventListener("click",e=>{
+ if(
+  !$("menuButton").contains(e.target)&&
+  !$("dropdown").contains(e.target)
+ ){
+  $("dropdown").classList.remove("show");
+ }
+});
+
+$("dropdown").querySelectorAll("a").forEach(link=>{
+ link.addEventListener("click",()=>$("dropdown").classList.remove("show"));
+});
+
+$("searchInput").addEventListener("input",applyFilters);
+$("modeFilter").addEventListener("change",applyFilters);
+$("statusFilter").addEventListener("change",applyFilters);
+$("sortSelect").addEventListener("change",applyFilters);
+$("refreshButton").addEventListener("click",loadServers);
+$("modalClose").addEventListener("click",closeModal);
+
+$("serverModal").addEventListener("click",e=>{
+ if(e.target===$("serverModal"))closeModal();
+});
+
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape")closeModal();
+});
+
+/* Start */
+
+applyLanguage();
+loadServers();
+</script>
 
-    function getValue(obj, keys, fallback = "") {
-      for (const key of keys) {
-        const value = obj?.[key];
-        if (value !== undefined && value !== null && value !== "") return value;
-      }
-      return fallback;
-    }
-
-    function getName(server) {
-      return getValue(server, ["name", "hostname", "serverName"], t("unknown"));
-    }
-
-    function getIP(server) {
-      return getValue(server, ["ip", "address", "host", "serverIp"], "");
-    }
-
-    function getDescription(server) {
-      return getValue(server, ["description", "motd", "desc"], "");
-    }
-
-    function getPlayers(server) {
-      const value = getValue(server, ["playersOnline", "onlinePlayers", "players", "online"], 0);
-      if (typeof value === "object" && value !== null) {
-        return Number(getValue(value, ["online", "current"], 0)) || 0;
-      }
-      return Number(value) || 0;
-    }
-
-    function getMaxPlayers(server) {
-      const value = getValue(server, ["maxPlayers", "playersMax", "max"], 0);
-      if (typeof value === "object" && value !== null) {
-        return Number(getValue(value, ["max", "maximum"], 0)) || 0;
-      }
-      return Number(value) || 0;
-    }
-
-    function getPing(server) {
-      const value = getValue(server, ["ping", "latency"], null);
-      return value === null ? null : Number(value);
-    }
-
-    function isOnline(server) {
-      const value = getValue(server, ["online", "isOnline", "status"], false);
-      if (typeof value === "string") return value.toLowerCase() === "online";
-      return Boolean(value);
-    }
-
-    function getVersion(server) {
-      return getValue(server, ["version", "gameVersion"], t("notSpecified"));
-    }
-
-    function getModes(server) {
-      let modes = getValue(server, ["gameModes", "modes", "gamemodes", "tags"], []);
-      if (typeof modes === "string") {
-        modes = modes.split(/[,;|]/).map(x => x.trim()).filter(Boolean);
-      }
-      if (!Array.isArray(modes)) return [];
-      return modes.map(mode => {
-        if (typeof mode === "string") return mode;
-        return getValue(mode, ["name", "title", "mode"], "");
-      }).filter(Boolean);
-    }
-
-    function normalizeServers(data) {
-      if (Array.isArray(data)) return data;
-      if (Array.isArray(data?.servers)) return data.servers;
-      if (Array.isArray(data?.data)) return data.data;
-      if (Array.isArray(data?.results)) return data.results;
-      return [];
-    }
-
-    function applyLanguage() {
-      document.documentElement.lang = currentLanguage;
-      document.documentElement.dir = currentLanguage === "fa" ? "rtl" : "ltr";
-
-      document.querySelectorAll("[data-i18n]").forEach(element => {
-        const key = element.dataset.i18n;
-        element.textContent = t(key);
-      });
-
-      document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
-        element.placeholder = t(element.dataset.i18nPlaceholder);
-      });
-
-      $("languageBtn").textContent = currentLanguage === "fa" ? "English" : "فارسی";
-      $("refreshBtn").textContent = t("refresh");
-
-      populateModes();
-      renderServers();
-    }
-
-    function populateModes() {
-      const select = $("modeFilter");
-      const selected = select.value;
-      const modes = [...new Set(allServers.flatMap(getModes))].sort();
-
-      select.innerHTML =
-        `<option value="">${escapeHTML(t("allModes"))}</option>` +
-        modes.map(mode =>
-          `<option value="${escapeHTML(mode)}">${escapeHTML(mode)}</option>`
-        ).join("");
-
-      if (modes.includes(selected)) select.value = selected;
-    }
-
-    async function fetchServers() {
-      $("serverList").innerHTML = `
-        <div class="loading">
-          <div class="loader"></div>
-          ${escapeHTML(t("loading"))}
-        </div>`;
-
-      $("refreshBtn").disabled = true;
-
-      try {
-        const response = await fetch(API_URL, {
-          headers: { "Accept": "application/json" },
-          cache: "no-store"
-        });
-
-        if (!response.ok) throw new Error("API request failed");
-
-        const data = await response.json();
-        allServers = normalizeServers(data);
-
-        updateStats();
-        populateModes();
-        currentPage = 1;
-        applyFilters();
-
-        $("lastUpdated").textContent =
-          `${t("updated")}: ${new Date().toLocaleTimeString(
-            currentLanguage === "fa" ? "fa-IR" : "en-US",
-            { hour: "2-digit", minute: "2-digit" }
-          )}`;
-
-      } catch (error) {
-        console.error("MINEDEX API error:", error);
-        $("serverList").innerHTML = `
-          <div class="error">
-            ${escapeHTML(t("fetchError"))}
-            <br>
-            <button class="btn" onclick="fetchServers()">${escapeHTML(t("retry"))}</button>
-          </div>`;
-      } finally {
-        $("refreshBtn").disabled = false;
-      }
-    }
-
-    function updateStats() {
-      const players = allServers.reduce((sum, server) => sum + getPlayers(server), 0);
-      const modes = new Set(allServers.flatMap(getModes));
-
-      $("totalServers").textContent = allServers.length.toLocaleString();
-      $("onlinePlayers").textContent = players.toLocaleString();
-      $("totalModes").textContent = modes.size.toLocaleString();
-    }
-
-    function applyFilters() {
-      const query = $("searchInput").value.trim().toLowerCase();
-      const mode = $("modeFilter").value;
-      const status = $("statusFilter").value;
-      const sort = $("sortSelect").value;
-
-      filteredServers = allServers.filter(server => {
-        const searchable = [
-          getName(server),
-          getIP(server),
-          getDescription(server),
-          getVersion(server),
-          getModes(server).join(" ")
-        ].join(" ").toLowerCase();
-
-        const matchesQuery = !query || searchable.includes(query);
-        const matchesMode = !mode || getModes(server).includes(mode);
-        const online = isOnline(server);
-        const matchesStatus =
-          status === "all" ||
-          (status === "online" && online) ||
-          (status === "offline" && !online);
-
-        return matchesQuery && matchesMode && matchesStatus;
-      });
-
-      filteredServers.sort((a, b) => {
-        if (sort === "players") return getPlayers(b) - getPlayers(a);
-        if (sort === "ping") {
-          const pingA = getPing(a);
-          const pingB = getPing(b);
-          if (pingA === null) return 1;
-          if (pingB === null) return -1;
-          return pingA - pingB;
-        }
-        if (sort === "name") return getName(a).localeCompare(getName(b));
-        return 0;
-      });
-
-      currentPage = 1;
-      renderServers();
-    }
-
-    function renderServers() {
-      if (!allServers.length) return;
-
-      const start = (currentPage - 1) * PAGE_SIZE;
-      const pageServers = filteredServers.slice(start, start + PAGE_SIZE);
-
-      $("resultsCount").textContent =
-        `${filteredServers.length.toLocaleString()} ${t("resultCount")}`;
-
-      if (!pageServers.length) {
-        $("serverList").innerHTML = `
-          <div class="empty">${escapeHTML(t("noResults"))}</div>`;
-        $("pagination").innerHTML = "";
-        return;
-      }
-
-      $("serverList").innerHTML = pageServers.map((server, index) => {
-        const name = getName(server);
-        const ip = getIP(server);
-        const description = getDescription(server);
-        const online = isOnline(server);
-        const players = getPlayers(server);
-        const maxPlayers = getMaxPlayers(server);
-        const ping = getPing(server);
-        const modes = getModes(server);
-        const version = getVersion(server);
-
-        const realIndex = allServers.indexOf(server);
-
-        return `
-          <article class="server-card">
-            <div class="server-main">
-              <div class="server-title-row">
-                <span class="server-title">${escapeHTML(name)}</span>
-                <span class="status ${online ? "online" : "offline"}">
-                  ${escapeHTML(online ? t("online") : t("offline"))}
-                </span>
-              </div>
-
-              <p class="server-description">
-                ${escapeHTML(description || t("notSpecified"))}
-              </p>
-
-              <div class="server-meta">
-                <span class="meta-item">${escapeHTML(t("version"))}: <strong>${escapeHTML(version)}</strong></span>
-                <span class="meta-item">${escapeHTML(t("ping"))}: <strong>${ping !== null && Number.isFinite(ping) ? ping + " ms" : "—"}</strong></span>
-                <span class="meta-item">${escapeHTML(t("gameModes"))}: <strong>${escapeHTML(modes.join(", ") || t("unknownModes"))}</strong></span>
-              </div>
-            </div>
-
-            <div class="server-side">
-              <div class="player-count">
-                ${players.toLocaleString()}${maxPlayers ? " / " + maxPlayers.toLocaleString() : ""}
-                ${escapeHTML(t("players"))}
-              </div>
-
-              <div class="server-actions">
-                <button class="small-btn" onclick="copyServerIP(${realIndex})">
-                  ${escapeHTML(t("copyIP"))}
-                </button>
-                <button class="small-btn" onclick="showDetails(${realIndex})">
-                  ${escapeHTML(t("viewDetails"))}
-                </button>
-              </div>
-            </div>
-          </article>`;
-      }).join("");
-
-      renderPagination();
-    }
-
-    function renderPagination() {
-      const totalPages = Math.ceil(filteredServers.length / PAGE_SIZE);
-
-      if (totalPages <= 1) {
-        $("pagination").innerHTML = "";
-        return;
-      }
-
-      let html = "";
-
-      for (let page = 1; page <= totalPages; page++) {
-        html += `
-          <button
-            class="page-btn ${page === currentPage ? "active" : ""}"
-            onclick="goToPage(${page})"
-          >${page}</button>`;
-      }
-
-      $("pagination").innerHTML = html;
-    }
-
-    function goToPage(page) {
-      currentPage = page;
-      renderServers();
-      $("serverList").scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-
-    async function copyServerIP(index) {
-      const server = allServers[index];
-      const ip = getIP(server);
-
-      if (!ip) return;
-
-      try {
-        await navigator.clipboard.writeText(ip);
-        const button = event.currentTarget;
-        const oldText = button.textContent;
-        button.textContent = t("copied");
-        setTimeout(() => button.textContent = oldText, 1300);
-      } catch {
-        const input = document.createElement("textarea");
-        input.value = ip;
-        document.body.appendChild(input);
-        input.select();
-        document.execCommand("copy");
-        input.remove();
-      }
-    }
-
-    async function showDetails(index) {
-      const server = allServers[index];
-      if (!server) return;
-
-      let details = server;
-
-      const identifier = getValue(server, ["id", "_id", "slug"], null);
-
-      if (identifier) {
-        try {
-          const response = await fetch(DETAIL_URL + encodeURIComponent(identifier));
-          if (response.ok) {
-            const result = await response.json();
-            details = result?.data || result?.server || result;
-          }
-        } catch (error) {
-          console.warn("Could not load extra server details:", error);
-        }
-      }
-
-      const rows = [
-        [t("ipAddress"), getIP(details) || t("notSpecified")],
-        [t("status"), isOnline(details) ? t("online") : t("offline")],
-        [t("players"), getPlayers(details)],
-        [t("maximumPlayers"), getMaxPlayers(details) || t("notSpecified")],
-        [t("version"), getVersion(details)],
-        [t("latency"), getPing(details) !== null ? getPing(details) + " ms" : t("notSpecified")],
-        [t("gameModes"), getModes(details).join(", ") || t("unknownModes")]
-      ];
-
-      $("modalTitle").textContent = getName(details);
-
-      $("modalContent").innerHTML = rows.map(([label, value]) => `
-        <div class="detail-row">
-          <span>${escapeHTML(label)}</span>
-          <span>${escapeHTML(value)}</span>
-        </div>
-      `).join("") + `
-        <p class="modal-description">
-          <strong>${escapeHTML(t("description"))}</strong><br>
-          ${escapeHTML(getDescription(details) || t("notSpecified"))}
-        </p>`;
-
-      $("modalBackdrop").classList.add("show");
-    }
-
-    function closeModal() {
-      $("modalBackdrop").classList.remove("show");
-    }
-
-    $("languageBtn").addEventListener("click", () => {
-      currentLanguage = currentLanguage === "fa" ? "en" : "fa";
-      localStorage.setItem("minedex_language", currentLanguage);
-      applyLanguage();
-    });
-
-    $("refreshBtn").addEventListener("click", fetchServers);
-    $("searchInput").addEventListener("input", applyFilters);
-    $("modeFilter").addEventListener("change", applyFilters);
-    $("statusFilter").addEventListener("change", applyFilters);
-    $("sortSelect").addEventListener("change", applyFilters);
-    $("closeModal").addEventListener("click", closeModal);
-
-    $("modalBackdrop").addEventListener("click", event => {
-      if (event.target === $("modalBackdrop")) closeModal();
-    });
-
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape") closeModal();
-    });
-
-    applyLanguage();
-    fetchServers();
-  </script>
 </body>
 </html>
