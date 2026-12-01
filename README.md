@@ -3,7 +3,7 @@
 
 <img src="logo.png" width="130" alt="MINEDEX Logo">
 
-# Minedex
+# MineDex
 
 <span style="color:#A78BFA">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
 
