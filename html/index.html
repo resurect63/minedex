@@ -268,19 +268,19 @@ footer p{font-size:11px;color:var(--muted);line-height:1.8}
    <span style="color:var(--purple)" data-i18n="heroHighlight">پیدا کن.</span>
   </h1>
   <p data-i18n="heroDescription">
-   سرورهای ماینکرفت جاوا رو پیدا کن، مودهای بازی رو ببین، وضعیت سرورها رو بررسی کن و جای بعدیت برای بازی رو انتخاب کن.
+   سرورهای ماینکرفت جاوا رو پیدا کن، گیم مودهای سرورها رو ببین، وضعیت سرورها رو بررسی کن و جای بعدیت برای بازی رو انتخاب کن.
   </p>
   <div class="hero-actions">
    <a class="btn btn-primary" href="#servers" data-i18n="explore">دیدن سرورها</a>
-   <button class="btn btn-light" id="refreshButton" data-i18n="refresh">تازه‌سازی سرورها</button>
+   <button class="btn btn-light" id="refreshButton" data-i18n="refresh">رفرش سرورها</button>
   </div>
  </section>
 
  <section class="stats">
   <div class="stat"><strong id="totalServers">—</strong><span data-i18n="statServers">تعداد سرورها</span></div>
   <div class="stat"><strong id="onlineServers">—</strong><span data-i18n="statOnline">سرورهای آنلاین</span></div>
-  <div class="stat"><strong id="totalPlayers">—</strong><span data-i18n="statPlayers">بازیکن‌های آنلاین</span></div>
-  <div class="stat"><strong id="totalModes">—</strong><span data-i18n="statModes">مودهای بازی</span></div>
+  <div class="stat"><strong id="totalPlayers">—</strong><span data-i18n="statPlayers">پلیرهای آنلاین</span></div>
+  <div class="stat"><strong id="totalModes">—</strong><span data-i18n="statModes">گیم مودهای سرور</span></div>
  </section>
 
  <section id="servers">
@@ -294,7 +294,7 @@ footer p{font-size:11px;color:var(--muted);line-height:1.8}
   <div class="tools">
    <input id="searchInput" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="اسم سرور یا IP رو جست‌وجو کن...">
    <select id="modeFilter">
-    <option value="" data-i18n="allModes">همه مودهای بازی</option>
+    <option value="" data-i18n="allModes">همه گیم مودها</option>
    </select>
    <select id="statusFilter">
     <option value="" data-i18n="allStatus">همه وضعیت‌ها</option>
@@ -303,7 +303,7 @@ footer p{font-size:11px;color:var(--muted);line-height:1.8}
     <option value="unknown" data-i18n="unknown">نامشخص</option>
    </select>
    <select id="sortSelect">
-    <option value="players" data-i18n="mostPlayers">بیشترین بازیکن</option>
+    <option value="players" data-i18n="mostPlayers">بیشترین پلیر</option>
     <option value="rank" data-i18n="originalRanking">رتبه اصلی</option>
     <option value="name" data-i18n="nameSort">اسم سرور</option>
    </select>
@@ -379,21 +379,21 @@ const translations={
   allServers:"همه سرورهای جاوا",more:"بیشتر",contact:"ارتباط با ما",
   eyebrow:"لیست سرورهای ماینکرفت جاوا",
   heroTitle:"ماجراجویی بعدیت رو",heroHighlight:"پیدا کن.",
-  heroDescription:"سرورهای ماینکرفت جاوا رو پیدا کن، مودهای بازی رو ببین، وضعیت سرورها رو بررسی کن و جای بعدیت برای بازی رو انتخاب کن.",
-  explore:"دیدن سرورها",refresh:"تازه‌سازی سرورها",
+  heroDescription:"سرورهای ماینکرفت جاوا رو پیدا کن، گیم مودهای سرورها رو ببین، وضعیت سرورها رو بررسی کن و جای بعدیت برای بازی رو انتخاب کن.",
+  explore:"دیدن سرورها",refresh:"رفرش سرورها",
   statServers:"تعداد سرورها",statOnline:"سرورهای آنلاین",
-  statPlayers:"بازیکن‌های آنلاین",statModes:"مودهای بازی",
+  statPlayers:"پلیرهای آنلاین",statModes:"گیم مودهای سرور",
   serverHeading:"سرورهای ماینکرفت جاوا",
   searchPlaceholder:"اسم سرور یا IP رو جست‌وجو کن...",
-  allModes:"همه مودهای بازی",allStatus:"همه وضعیت‌ها",
+  allModes:"همه گیم مودها",allStatus:"همه وضعیت‌ها",
   online:"آنلاین",offline:"آفلاین",unknown:"نامشخص",
-  mostPlayers:"بیشترین بازیکن",originalRanking:"رتبه اصلی",nameSort:"اسم سرور",
+  mostPlayers:"بیشترین پلیر",originalRanking:"رتبه اصلی",nameSort:"اسم سرور",
   loadingServers:"سرورها دارن بارگذاری می‌شن...",
   footerDescription:"مرجع سرورهای ماینکرفت جاوا. سرورهای جدید پیدا کن و ماجراجویی‌های تازه رو شروع کن.",
   quickAccess:"دسترسی سریع",javaServers:"سرورهای جاوا",
   comingSoon:"به‌زودی",unknownValue:"نامشخص",
   noDescription:"توضیحی برای این سرور ثبت نشده.",
-  unknownModes:"مود نامشخص",players:"بازیکن",
+  unknownModes:"گیم مود مشخص نیست",players:"پلیر",
   version:"نسخه",ping:"پینگ",copyIP:"کپی IP",
   viewDetails:"جزئیات سرور",copied:"IP کپی شد!",
   copyFailed:"کپی کردن IP انجام نشد.",
@@ -403,21 +403,21 @@ const translations={
   noJavaServers:"هیچ سرور جاوایی پیدا نشد. API باید برای سرورهای جاوا مقدار type=java رو برگردونه.",
   loadError:"بارگذاری سرورها با مشکل مواجه شد.",
   tryAgain:"تلاش دوباره",loading:"در حال بارگذاری...",
-  status:"وضعیت",ipAddress:"آدرس IP",maximumPlayers:"حداکثر بازیکن",
-  latency:"تأخیر",description:"توضیحات",gameModes:"مودهای بازی",
+  status:"وضعیت",ipAddress:"آدرس IP",maximumPlayers:"حداکثر پلیر",
+  latency:"تأخیر",description:"توضیحات",gameModes:"گیم مودهای سرور",
   notSpecified:"مشخص نشده",serverDetails:"جزئیات سرور",
   playersUnknown:"نامشخص",onlineStatus:"آنلاین",
   offlineStatus:"آفلاین",unknownStatus:"نامشخص",
   resultLoading:"سرورها دارن بارگذاری می‌شن...",
   unableToLoad:"بارگذاری سرورها ممکن نشد.",
-  allModesLabel:"همه مودهای بازی"
+  allModesLabel:"همه گیم مودها"
  },
  en:{
   navServers:"Servers",menuButton:"Menu ▾",directory:"SERVER DIRECTORY",
   allServers:"All Java Servers",more:"MORE",contact:"Contact Us",
   eyebrow:"MINECRAFT JAVA SERVER DIRECTORY",
   heroTitle:"Find Your Next",heroHighlight:"Adventure.",
-  heroDescription:"Discover Minecraft Java Edition servers, explore game modes, check server status and find your next place to play.",
+  heroDescription:"Discover Minecraft Java Edition servers, explore their game modes, check server status and find your next place to play.",
   explore:"Explore Servers",refresh:"Refresh Servers",
   statServers:"JAVA SERVERS",statOnline:"ONLINE SERVERS",
   statPlayers:"PLAYERS ONLINE",statModes:"GAME MODES",
@@ -431,7 +431,7 @@ const translations={
   quickAccess:"Quick Access",javaServers:"Java Servers",
   comingSoon:"Coming Soon",unknownValue:"Unknown",
   noDescription:"No description available.",
-  unknownModes:"Unknown Modes",players:"Players",
+  unknownModes:"Unknown Game Modes",players:"Players",
   version:"Version",ping:"Ping",copyIP:"Copy IP",
   viewDetails:"View Details",copied:"IP copied!",
   copyFailed:"Could not copy IP.",
