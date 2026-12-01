@@ -130,7 +130,7 @@ Minecraft is a trademark of Mojang Studios.
 
 ## Credits
 
-**Project:** MINEDEX
+**Project:** minedex
 
 **Developer:** PKDEV
 
@@ -142,10 +142,5 @@ Minecraft is a trademark of Mojang Studios.
 
 <span style="color:#A78BFA">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
 
-# MINEDEX
-
-**POWERED BY PKDEV**
-
-<span style="color:#A78BFA">PURPLE HOLOGRAPHIC EXPERIENCE</span>
-
+# MineDex
 </div>
