@@ -1,16 +1,22 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#6856d9">
-<title>minedex</title>
+<title>MINEDEX</title>
 
 <style>
 :root{
- --purple:#6856d9;--dark:#5141b8;--text:#252936;
- --muted:#858b99;--border:#e7e9ee;--soft:#f7f6fc;
- --green:#16834a;--red:#c13b45
+ --purple:#6856d9;
+ --dark:#5141b8;
+ --text:#252936;
+ --muted:#858b99;
+ --border:#e7e9ee;
+ --soft:#f7f6fc;
+ --green:#16834a;
+ --red:#c13b45;
+ --logo-glow:rgba(104,86,217,.5);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -34,6 +40,10 @@ header{
  letter-spacing:2px
 }
 .brand img{width:39px;height:39px;object-fit:contain}
+.brand img,.footer-brand img,.loader-logo{
+ filter:drop-shadow(0 0 7px var(--logo-glow));
+ transition:filter .2s ease
+}
 nav{display:flex;align-items:center;gap:18px;font-size:13px}
 nav>a:hover{color:var(--purple)}
 .menu{position:relative}
@@ -44,7 +54,7 @@ nav>a:hover{color:var(--purple)}
 .lang-btn{color:var(--purple);font-weight:bold;min-width:48px}
 .dropdown{
  display:none;position:absolute;inset-inline-end:0;top:44px;
- width:230px;background:white;border:1px solid var(--border);
+ width:245px;background:white;border:1px solid var(--border);
  border-radius:10px;padding:8px;z-index:30;
  box-shadow:0 12px 30px #0001
 }
@@ -59,6 +69,23 @@ nav>a:hover{color:var(--purple)}
 }
 .menu-divider{height:1px;background:var(--border);margin:5px}
 
+.theme-settings{padding:10px 11px}
+.theme-settings-title{
+ color:var(--muted);font-size:11px;margin-bottom:10px
+}
+.theme-color-row{display:flex;align-items:center;gap:9px}
+#themeColorPicker{
+ width:42px;height:34px;padding:2px;
+ border:1px solid var(--border);border-radius:7px;
+ background:white;cursor:pointer
+}
+#resetThemeColor{
+ flex:1;border:1px solid var(--border);
+ background:var(--soft);color:var(--purple);
+ border-radius:7px;padding:9px 7px;font-size:11px
+}
+#resetThemeColor:hover{border-color:var(--purple)}
+
 .hero{padding:48px 0 25px}
 .eyebrow{color:var(--purple);font-size:12px;font-weight:bold;letter-spacing:2px}
 .hero h1{font-size:40px;margin:12px 0}
@@ -70,7 +97,7 @@ nav>a:hover{color:var(--purple)}
 }
 .btn-primary{background:var(--purple);color:white}
 .btn-primary:hover{background:var(--dark)}
-.btn-light{background:var(--soft);color:var(--purple);border:1px solid #e8e3ff}
+.btn-light{background:var(--soft);color:var(--purple);border:1px solid var(--border)}
 
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0 35px}
 .stat{border:1px solid var(--border);border-radius:10px;padding:16px}
@@ -98,7 +125,8 @@ nav>a:hover{color:var(--purple)}
  padding:16px;background:white;min-width:0;transition:.2s
 }
 .server:hover{
- border-color:#bdb5f0;box-shadow:0 7px 22px #5141b80d;
+ border-color:var(--purple);
+ box-shadow:0 7px 22px #0000000d;
  transform:translateY(-2px)
 }
 .server-head{display:flex;align-items:center;gap:12px}
@@ -147,7 +175,7 @@ nav>a:hover{color:var(--purple)}
 }
 .beta{
  display:inline-block;color:var(--purple);background:var(--soft);
- border:1px solid #e8e3ff;border-radius:5px;padding:6px 9px;
+ border:1px solid var(--border);border-radius:5px;padding:6px 9px;
  font-size:10px;font-weight:bold;letter-spacing:1px
 }
 
@@ -205,8 +233,7 @@ footer p{font-size:11px;color:var(--muted);line-height:1.8}
 }
 
 [dir="rtl"] .hero h1,[dir="rtl"] .hero p{text-align:right}
-[dir="rtl"] .dropdown{inset-inline-end:0;inset-inline-start:auto}
-[dir="ltr"] .dropdown{inset-inline-end:0;inset-inline-start:auto}
+[dir="rtl"] .dropdown,[dir="ltr"] .dropdown{inset-inline-end:0;inset-inline-start:auto}
 [dir="rtl"] .detail-row span:last-child{text-align:left}
 [dir="ltr"] .detail-row span:last-child{text-align:right}
 
@@ -232,7 +259,7 @@ footer p{font-size:11px;color:var(--muted);line-height:1.8}
  <img src="logo.png" class="loader-logo" alt="MINEDEX" onerror="this.style.display='none'">
  <div class="loader-title">MINEDEX</div>
  <div class="loader-line"></div>
- <small id="loadingText" style="color:#858b99">سرورها دارن بارگذاری می‌شن...</small>
+ <small id="loadingText" style="color:#858b99">Loading Java servers...</small>
 </div>
 
 <header>
@@ -242,17 +269,26 @@ footer p{font-size:11px;color:var(--muted);line-height:1.8}
   </a>
 
   <nav>
-   <a href="#servers" data-i18n="navServers">سرورها</a>
-   <button class="lang-btn" id="languageButton" aria-label="Change language">EN</button>
+   <a href="#servers" data-i18n="navServers">Servers</a>
+   <button class="lang-btn" id="languageButton" aria-label="Change language">FA</button>
 
    <div class="menu">
-    <button class="menu-btn" id="menuButton" data-i18n="menuButton">منو ▾</button>
+    <button class="menu-btn" id="menuButton" data-i18n="menuButton">Menu ▾</button>
     <div class="dropdown" id="dropdown">
-     <div class="dropdown-label" data-i18n="directory">لیست سرورها</div>
-     <a href="#servers" data-i18n="allServers">همه سرورهای جاوا</a>
+     <div class="dropdown-label" data-i18n="directory">SERVER DIRECTORY</div>
+     <a href="#servers" data-i18n="allServers">All Java Servers</a>
      <div class="menu-divider"></div>
-     <div class="dropdown-label" data-i18n="more">بیشتر</div>
-     <a href="#contact" data-i18n="contact">ارتباط با ما</a>
+     <div class="dropdown-label" data-i18n="more">MORE</div>
+     <a href="#contact" data-i18n="contact">Contact Us</a>
+
+     <div class="menu-divider"></div>
+     <div class="theme-settings">
+      <div class="theme-settings-title" data-i18n="themeColor">Website Accent Color</div>
+      <div class="theme-color-row">
+       <input type="color" id="themeColorPicker" value="#6856d9" aria-label="Choose website color">
+       <button type="button" id="resetThemeColor" data-i18n="resetColor">Reset Color</button>
+      </div>
+     </div>
     </div>
    </div>
   </nav>
@@ -262,55 +298,55 @@ footer p{font-size:11px;color:var(--muted);line-height:1.8}
 <main class="wrap">
 
  <section class="hero">
-  <div class="eyebrow" data-i18n="eyebrow">لیست سرورهای ماینکرفت جاوا</div>
+  <div class="eyebrow" data-i18n="eyebrow">MINECRAFT JAVA SERVER DIRECTORY</div>
   <h1>
-   <span data-i18n="heroTitle">ماجراجویی بعدیت رو</span>
-   <span style="color:var(--purple)" data-i18n="heroHighlight">پیدا کن.</span>
+   <span data-i18n="heroTitle">Find Your Next</span>
+   <span style="color:var(--purple)" data-i18n="heroHighlight">Adventure.</span>
   </h1>
   <p data-i18n="heroDescription">
-   سرورهای ماینکرفت جاوا رو پیدا کن، گیم مودهای سرورها رو ببین، وضعیت سرورها رو بررسی کن و جای بعدیت برای بازی رو انتخاب کن.
+   Discover Minecraft Java Edition servers, explore their game modes, check server status and find your next place to play.
   </p>
   <div class="hero-actions">
-   <a class="btn btn-primary" href="#servers" data-i18n="explore">دیدن سرورها</a>
-   <button class="btn btn-light" id="refreshButton" data-i18n="refresh">رفرش سرورها</button>
+   <a class="btn btn-primary" href="#servers" data-i18n="explore">Explore Servers</a>
+   <button class="btn btn-light" id="refreshButton" data-i18n="refresh">Refresh Servers</button>
   </div>
  </section>
 
  <section class="stats">
-  <div class="stat"><strong id="totalServers">—</strong><span data-i18n="statServers">تعداد سرورها</span></div>
-  <div class="stat"><strong id="onlineServers">—</strong><span data-i18n="statOnline">سرورهای آنلاین</span></div>
-  <div class="stat"><strong id="totalPlayers">—</strong><span data-i18n="statPlayers">پلیرهای آنلاین</span></div>
-  <div class="stat"><strong id="totalModes">—</strong><span data-i18n="statModes">گیم مودهای سرور</span></div>
+  <div class="stat"><strong id="totalServers">—</strong><span data-i18n="statServers">JAVA SERVERS</span></div>
+  <div class="stat"><strong id="onlineServers">—</strong><span data-i18n="statOnline">ONLINE SERVERS</span></div>
+  <div class="stat"><strong id="totalPlayers">—</strong><span data-i18n="statPlayers">PLAYERS ONLINE</span></div>
+  <div class="stat"><strong id="totalModes">—</strong><span data-i18n="statModes">GAME MODES</span></div>
  </section>
 
  <section id="servers">
   <div class="section-title">
    <div>
-    <h2 data-i18n="serverHeading">سرورهای ماینکرفت جاوا</h2>
-    <p id="resultText">سرورها دارن بارگذاری می‌شن...</p>
+    <h2 data-i18n="serverHeading">Minecraft Java Servers</h2>
+    <p id="resultText">Loading servers...</p>
    </div>
   </div>
 
   <div class="tools">
-   <input id="searchInput" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="اسم سرور یا IP رو جست‌وجو کن...">
+   <input id="searchInput" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Search server name or IP...">
    <select id="modeFilter">
-    <option value="" data-i18n="allModes">همه گیم مودها</option>
+    <option value="" data-i18n="allModes">All Game Modes</option>
    </select>
    <select id="statusFilter">
-    <option value="" data-i18n="allStatus">همه وضعیت‌ها</option>
-    <option value="online" data-i18n="online">آنلاین</option>
-    <option value="offline" data-i18n="offline">آفلاین</option>
-    <option value="unknown" data-i18n="unknown">نامشخص</option>
+    <option value="" data-i18n="allStatus">All Status</option>
+    <option value="online" data-i18n="online">Online</option>
+    <option value="offline" data-i18n="offline">Offline</option>
+    <option value="unknown" data-i18n="unknown">Unknown</option>
    </select>
    <select id="sortSelect">
-    <option value="players" data-i18n="mostPlayers">بیشترین پلیر</option>
-    <option value="rank" data-i18n="originalRanking">رتبه اصلی</option>
-    <option value="name" data-i18n="nameSort">اسم سرور</option>
+    <option value="players" data-i18n="mostPlayers">Most Players</option>
+    <option value="rank" data-i18n="originalRanking">Original Ranking</option>
+    <option value="name" data-i18n="nameSort">Name</option>
    </select>
   </div>
 
   <div class="grid" id="serverGrid">
-   <div class="message" data-i18n="loadingServers">سرورها دارن بارگذاری می‌شن...</div>
+   <div class="message" data-i18n="loadingServers">Loading Java servers...</div>
   </div>
   <div class="pager" id="pagination"></div>
  </section>
@@ -322,26 +358,26 @@ footer p{font-size:11px;color:var(--muted);line-height:1.8}
   <div class="footer-grid">
    <div>
     <div class="footer-brand"><img src="logo.png" alt="MINEDEX">MINEDEX</div>
-    <p data-i18n="footerDescription">مرجع سرورهای ماینکرفت جاوا. سرورهای جدید پیدا کن و ماجراجویی‌های تازه رو شروع کن.</p>
+    <p data-i18n="footerDescription">Minecraft Java Edition Server Directory. Find servers and discover new adventures.</p>
     <span class="beta">BETA VERSION</span>
    </div>
 
    <div>
-    <h3 data-i18n="quickAccess">دسترسی سریع</h3>
-    <p><a href="#servers" data-i18n="javaServers">سرورهای جاوا</a></p>
+    <h3 data-i18n="quickAccess">Quick Access</h3>
+    <p><a href="#servers" data-i18n="javaServers">Java Servers</a></p>
    </div>
 
    <div>
-    <h3 data-i18n="contact">ارتباط با ما</h3>
+    <h3 data-i18n="contact">Contact Us</h3>
     <div class="socials">
      <div class="social">
       <svg viewBox="0 0 24 24"><path d="M19.7 5.3A18.4 18.4 0 0 0 15.2 4l-.6 1.2a17 17 0 0 0-5.2 0L8.8 4a18.4 18.4 0 0 0-4.5 1.3C1.5 9.5.7 13.6 1.1 17.6a18.5 18.5 0 0 0 5.5 2.8l1.2-2a11.8 11.8 0 0 1-1.9-.9l.5-.4a13.2 13.2 0 0 0 11.2 0l.5.4a11.8 11.8 0 0 1-1.9.9l1.2 2a18.5 18.5 0 0 0 5.5-2.8c.5-4.6-.8-8.6-3.2-12.3ZM8.6 14.7c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.8 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>
-      <div>Discord<small data-i18n="comingSoon">به‌زودی</small></div>
+      <div>Discord<small data-i18n="comingSoon">Coming Soon</small></div>
      </div>
 
      <div class="social">
       <svg viewBox="0 0 24 24"><path d="M21.9 4.6 18.7 20c-.2 1.1-.8 1.4-1.7.9l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8 8.7-7.9c.4-.3-.1-.5-.6-.2L6.6 14.1 2 12.7c-1-.3-1-1 .2-1.5L20 4.3c.8-.3 1.6.2 1.9.3Z"/></svg>
-      <div>Telegram<small data-i18n="comingSoon">به‌زودی</small></div>
+      <div>Telegram<small data-i18n="comingSoon">Coming Soon</small></div>
      </div>
     </div>
    </div>
@@ -372,6 +408,56 @@ let loading=false;
 let currentLanguage=localStorage.getItem("minedex_language")||"en";
 
 const $=id=>document.getElementById(id);
+
+/* Theme Color Selector */
+
+const DEFAULT_THEME_COLOR="#6856d9";
+const THEME_STORAGE_KEY="minedex_theme_color";
+
+function hexToRgb(hex){
+ const value=hex.replace("#","");
+ return {
+  r:parseInt(value.substring(0,2),16),
+  g:parseInt(value.substring(2,4),16),
+  b:parseInt(value.substring(4,6),16)
+ };
+}
+
+function darkenColor(hex,amount=.18){
+ const {r,g,b}=hexToRgb(hex);
+ const f=n=>Math.max(0,Math.round(n*(1-amount)));
+ return "#"+[f(r),f(g),f(b)]
+  .map(n=>n.toString(16).padStart(2,"0")).join("");
+}
+
+function applyThemeColor(color){
+ if(!/^#[0-9a-fA-F]{6}$/.test(color))return;
+
+ const dark=darkenColor(color);
+ const {r,g,b}=hexToRgb(color);
+
+ document.documentElement.style.setProperty("--purple",color);
+ document.documentElement.style.setProperty("--dark",dark);
+ document.documentElement.style.setProperty(
+  "--logo-glow",`rgba(${r},${g},${b},.5)`
+ );
+
+ const themeMeta=document.querySelector('meta[name="theme-color"]');
+ if(themeMeta)themeMeta.content=color;
+
+ const picker=$("themeColorPicker");
+ if(picker)picker.value=color;
+
+ localStorage.setItem(THEME_STORAGE_KEY,color);
+}
+
+function initializeThemeColor(){
+ const saved=localStorage.getItem(THEME_STORAGE_KEY);
+ const color=saved&&/^#[0-9a-fA-F]{6}$/.test(saved)
+  ?saved:DEFAULT_THEME_COLOR;
+
+ applyThemeColor(color);
+}
 
 const translations={
  fa:{
@@ -410,7 +496,8 @@ const translations={
   offlineStatus:"آفلاین",unknownStatus:"نامشخص",
   resultLoading:"سرورها دارن بارگذاری می‌شن...",
   unableToLoad:"بارگذاری سرورها ممکن نشد.",
-  allModesLabel:"همه گیم مودها"
+  allModesLabel:"همه گیم مودها",
+  themeColor:"رنگ اصلی سایت",resetColor:"رنگ پیش‌فرض"
  },
  en:{
   navServers:"Servers",menuButton:"Menu ▾",directory:"SERVER DIRECTORY",
@@ -448,7 +535,8 @@ const translations={
   offlineStatus:"Offline",unknownStatus:"Unknown",
   resultLoading:"Loading servers...",
   unableToLoad:"Unable to load servers.",
-  allModesLabel:"All Game Modes"
+  allModesLabel:"All Game Modes",
+  themeColor:"Website Accent Color",resetColor:"Reset Color"
  }
 };
 
@@ -460,7 +548,7 @@ function applyLanguage(){
  const isFa=currentLanguage==="fa";
  document.documentElement.lang=currentLanguage;
  document.documentElement.dir=isFa?"rtl":"ltr";
- document.body.dir=isFa?"rtl":"ltr";
+ document.body.dir=currentLanguage==="fa"?"rtl":"ltr";
 
  document.querySelectorAll("[data-i18n]").forEach(el=>{
   const key=el.dataset.i18n;
@@ -478,11 +566,7 @@ function applyLanguage(){
  $("modeFilter").innerHTML=`<option value="">${t("allModes")}</option>`;
  populateModes(modeValue);
 
- if(loading){
-  $("refreshButton").textContent=t("loading");
- }else{
-  $("refreshButton").textContent=t("refresh");
- }
+ $("refreshButton").textContent=loading?t("loading"):t("refresh");
 
  if(allServers.length){
   updateStats();
@@ -613,7 +697,6 @@ async function loadServers(){
    return detail;
   }));
 
-  // فقط سرورهایی نمایش داده می‌شن که API نوعشون رو java اعلام کرده.
   allServers=enriched
    .filter(s=>String(s.type||"").toLowerCase()==="java")
    .map((s,i)=>({...s,originalIndex:i}));
@@ -874,7 +957,7 @@ function feedback(msg){
 
  Object.assign(b.style,{
   position:"fixed",bottom:"22px",left:"50%",
-  transform:"translateX(-50%)",background:"#5141b8",
+  transform:"translateX(-50%)",background:"var(--dark)",
   color:"#fff",padding:"12px 18px",borderRadius:"8px",
   fontSize:"13px",zIndex:"200"
  });
@@ -955,6 +1038,14 @@ function closeModal(){
 
 $("languageButton").addEventListener("click",toggleLanguage);
 
+$("themeColorPicker").addEventListener("input",e=>{
+ applyThemeColor(e.target.value);
+});
+
+$("resetThemeColor").addEventListener("click",()=>{
+ applyThemeColor(DEFAULT_THEME_COLOR);
+});
+
 $("menuButton").addEventListener("click",()=>{
  $("dropdown").classList.toggle("show");
 });
@@ -989,6 +1080,7 @@ document.addEventListener("keydown",e=>{
 
 /* Start */
 
+initializeThemeColor();
 applyLanguage();
 loadServers();
 </script>
