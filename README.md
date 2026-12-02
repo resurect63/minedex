@@ -1,4 +1,3 @@
-
 <div align="center">
 
 <img src="logo.png" width="130" alt="MINEDEX Logo">
