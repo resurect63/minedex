@@ -3,32 +3,37 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#6856d9">
+<meta name="theme-color" content="#09090d">
 <title>MINEDEX</title>
 
 <style>
 :root{
  --purple:#6856d9;
  --dark:#5141b8;
- --text:#252936;
- --muted:#858b99;
- --border:#e7e9ee;
- --soft:#f7f6fc;
- --green:#16834a;
- --red:#c13b45;
+ --text:#eeeeF5;
+ --muted:#9292a3;
+ --border:#292932;
+ --soft:#17171f;
+ --background:#09090d;
+ --surface:#111117;
+ --green:#35c77a;
+ --red:#ed626c;
  --logo-glow:rgba(104,86,217,.5);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:#fff;color:var(--text);font-family:Arial,sans-serif}
+body{
+ margin:0;background:var(--background);color:var(--text);
+ font-family:Arial,sans-serif
+}
 button,input,select{font:inherit}
-button{cursor:pointer}
+button{cursor:pointer;color:inherit}
 a{text-decoration:none;color:inherit}
 .wrap{width:min(1150px,94%);margin:auto}
 
 header{
  height:75px;border-bottom:1px solid var(--border);
- background:#fff;position:sticky;top:0;z-index:20
+ background:var(--surface);position:sticky;top:0;z-index:20
 }
 .header-inner{
  height:100%;display:flex;align-items:center;
@@ -48,15 +53,16 @@ nav{display:flex;align-items:center;gap:18px;font-size:13px}
 nav>a:hover{color:var(--purple)}
 .menu{position:relative}
 .menu-btn,.lang-btn{
- border:1px solid var(--border);background:white;
+ border:1px solid var(--border);background:var(--soft);
  padding:10px 14px;border-radius:8px
 }
+.menu-btn:hover,.lang-btn:hover{border-color:var(--purple)}
 .lang-btn{color:var(--purple);font-weight:bold;min-width:48px}
 .dropdown{
  display:none;position:absolute;inset-inline-end:0;top:44px;
- width:245px;background:white;border:1px solid var(--border);
+ width:245px;background:var(--surface);border:1px solid var(--border);
  border-radius:10px;padding:8px;z-index:30;
- box-shadow:0 12px 30px #0001
+ box-shadow:0 12px 30px #0008
 }
 .dropdown.show{display:block}
 .dropdown a{
@@ -77,7 +83,7 @@ nav>a:hover{color:var(--purple)}
 #themeColorPicker{
  width:42px;height:34px;padding:2px;
  border:1px solid var(--border);border-radius:7px;
- background:white;cursor:pointer
+ background:var(--soft);cursor:pointer
 }
 #resetThemeColor{
  flex:1;border:1px solid var(--border);
@@ -97,10 +103,17 @@ nav>a:hover{color:var(--purple)}
 }
 .btn-primary{background:var(--purple);color:white}
 .btn-primary:hover{background:var(--dark)}
-.btn-light{background:var(--soft);color:var(--purple);border:1px solid var(--border)}
+.btn-light{
+ background:var(--soft);color:var(--purple);
+ border:1px solid var(--border)
+}
+.btn-light:hover{border-color:var(--purple)}
 
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0 35px}
-.stat{border:1px solid var(--border);border-radius:10px;padding:16px}
+.stat{
+ border:1px solid var(--border);border-radius:10px;
+ padding:16px;background:var(--surface)
+}
 .stat strong{display:block;font-size:22px;color:var(--purple);margin-bottom:5px}
 .stat span{font-size:11px;color:var(--muted)}
 
@@ -114,19 +127,22 @@ nav>a:hover{color:var(--purple)}
 .tools{display:flex;gap:10px;margin:18px 0;flex-wrap:wrap}
 .tools input,.tools select{
  padding:12px;border:1px solid var(--border);
- border-radius:8px;background:#fff;outline:none
+ border-radius:8px;background:var(--surface);
+ color:var(--text);outline:none
 }
 .tools input{flex:1;min-width:190px}
+.tools input::placeholder{color:var(--muted)}
 .tools input:focus,.tools select:focus{border-color:var(--purple)}
+.tools select option{background:var(--surface);color:var(--text)}
 
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .server{
  border:1px solid var(--border);border-radius:11px;
- padding:16px;background:white;min-width:0;transition:.2s
+ padding:16px;background:var(--surface);min-width:0;transition:.2s
 }
 .server:hover{
  border-color:var(--purple);
- box-shadow:0 7px 22px #0000000d;
+ box-shadow:0 7px 22px #0005;
  transform:translateY(-2px)
 }
 .server-head{display:flex;align-items:center;gap:12px}
@@ -139,7 +155,10 @@ nav>a:hover{color:var(--purple)}
 .server-name{flex:1;min-width:0}
 .server-name h3{margin:0 0 5px;font-size:16px}
 .server-ip{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
-.rank{font-size:12px;color:var(--purple);font-weight:bold;background:var(--soft);padding:6px 8px;border-radius:6px}
+.rank{
+ font-size:12px;color:var(--purple);font-weight:bold;
+ background:var(--soft);padding:6px 8px;border-radius:6px
+}
 .description{color:var(--muted);font-size:12px;line-height:1.7;min-height:38px;margin:13px 0}
 .player-row{
  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
@@ -148,30 +167,33 @@ nav>a:hover{color:var(--purple)}
 }
 .player-value{font-size:14px;font-weight:bold}
 .status{font-size:11px;display:flex;align-items:center;gap:6px;color:var(--muted)}
-.dot{width:7px;height:7px;border-radius:50%;background:#a0a4ad}
+.dot{width:7px;height:7px;border-radius:50%;background:#777}
 .status.online{color:var(--green)}
 .status.online .dot{background:var(--green)}
 .status.offline{color:var(--red)}
 .status.offline .dot{background:var(--red)}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0;min-height:22px}
-.tag{background:var(--soft);color:var(--dark);border-radius:5px;padding:5px 8px;font-size:10px}
+.tag{background:var(--soft);color:var(--purple);border-radius:5px;padding:5px 8px;font-size:10px}
 .server-meta{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin:10px 0}
 .card-actions{display:flex;gap:8px;margin-top:13px}
 .card-actions button{
  flex:1;border:1px solid var(--border);border-radius:7px;
- background:white;padding:9px;font-size:11px
+ background:var(--soft);color:var(--text);padding:9px;font-size:11px
 }
 .card-actions button:hover{border-color:var(--purple);color:var(--purple)}
 .card-actions .details-btn{background:var(--purple);color:white;border-color:var(--purple)}
 
 .pager{display:flex;justify-content:center;align-items:center;gap:8px;margin:25px 0 40px;flex-wrap:wrap}
-.pager button{border:1px solid var(--border);background:white;border-radius:7px;padding:9px 13px;font-size:12px}
+.pager button{
+ border:1px solid var(--border);background:var(--surface);
+ color:var(--text);border-radius:7px;padding:9px 13px;font-size:12px
+}
 .pager button.active{background:var(--purple);color:white;border-color:var(--purple)}
 .pager button:disabled{opacity:.4;cursor:not-allowed}
 .message{
  padding:40px 15px;text-align:center;color:var(--muted);
  border:1px dashed var(--border);border-radius:10px;
- grid-column:1/-1;font-size:13px;line-height:1.8
+ background:var(--surface);grid-column:1/-1;font-size:13px;line-height:1.8
 }
 .beta{
  display:inline-block;color:var(--purple);background:var(--soft);
@@ -180,17 +202,19 @@ nav>a:hover{color:var(--purple)}
 }
 
 .modal-backdrop{
- display:none;position:fixed;inset:0;background:#17142699;
+ display:none;position:fixed;inset:0;background:#000b;
  z-index:50;align-items:center;justify-content:center;padding:16px
 }
 .modal-backdrop.show{display:flex}
 .modal{
- background:white;border-radius:13px;width:min(620px,100%);
+ background:var(--surface);border:1px solid var(--border);
+ border-radius:13px;width:min(620px,100%);
  max-height:88vh;overflow:auto;padding:23px;position:relative
 }
 .modal-close{
  position:absolute;inset-inline-end:15px;top:12px;
- border:0;background:var(--soft);border-radius:7px;padding:7px 11px
+ border:1px solid var(--border);background:var(--soft);
+ border-radius:7px;padding:7px 11px
 }
 .modal-server-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
 .modal-server-head h3{margin:0 0 5px}
@@ -203,26 +227,30 @@ nav>a:hover{color:var(--purple)}
 .modal-tags{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0}
 .modal-tags span{font-size:11px;background:var(--soft);color:var(--purple);padding:7px 9px;border-radius:6px}
 
-footer{border-top:1px solid var(--border);margin-top:45px;padding:30px 0 20px}
+footer{border-top:1px solid var(--border);margin-top:45px;padding:30px 0 20px;background:var(--surface)}
 .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:25px}
 .footer-brand{font-size:20px}
 .footer-brand img{width:42px;height:42px;object-fit:contain}
 footer h3{font-size:13px;margin:0 0 13px}
 footer p{font-size:11px;color:var(--muted);line-height:1.8}
 .socials{display:flex;gap:12px;flex-wrap:wrap}
-.social{display:flex;align-items:center;gap:9px;border:1px solid var(--border);border-radius:9px;padding:10px 12px;font-size:12px}
+.social{
+ display:flex;align-items:center;gap:9px;
+ border:1px solid var(--border);border-radius:9px;
+ padding:10px 12px;font-size:12px;background:var(--background)
+}
 .social svg{width:23px;height:23px;fill:var(--purple)}
 .social small{display:block;color:var(--muted);font-size:9px;margin-top:3px}
 .copyright{border-top:1px solid var(--border);margin-top:25px;padding-top:18px;text-align:center;color:var(--muted);font-size:11px}
 
 #loader{
- position:fixed;inset:0;background:white;z-index:100;
+ position:fixed;inset:0;background:var(--background);z-index:100;
  display:flex;align-items:center;justify-content:center;
  flex-direction:column;gap:15px;transition:opacity .3s
 }
 .loader-logo{width:105px;height:105px;object-fit:contain}
 .loader-title{font-size:27px;font-weight:900;letter-spacing:4px;color:var(--purple)}
-.loader-line{width:130px;height:3px;background:#eee;border-radius:5px;overflow:hidden}
+.loader-line{width:130px;height:3px;background:var(--border);border-radius:5px;overflow:hidden}
 .loader-line:after{
  content:"";display:block;width:45%;height:100%;
  background:var(--purple);animation:load 1s infinite
@@ -259,7 +287,7 @@ footer p{font-size:11px;color:var(--muted);line-height:1.8}
  <img src="logo.png" class="loader-logo" alt="MINEDEX" onerror="this.style.display='none'">
  <div class="loader-title">MINEDEX</div>
  <div class="loader-line"></div>
- <small id="loadingText" style="color:#858b99">Loading Java servers...</small>
+ <small id="loadingText" style="color:var(--muted)">Loading Java servers...</small>
 </div>
 
 <header>
@@ -443,7 +471,7 @@ function applyThemeColor(color){
  );
 
  const themeMeta=document.querySelector('meta[name="theme-color"]');
- if(themeMeta)themeMeta.content=color;
+ if(themeMeta)themeMeta.content="#09090d";
 
  const picker=$("themeColorPicker");
  if(picker)picker.value=color;
