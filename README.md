@@ -1,166 +1,176 @@
+<div align="center"><img src="logo.png" width="160" alt="MineDex Logo">MineDex
 
-<div align="center">
+DISCOVER · EXPLORE · CONNECT
 
-<img src="logo.png" width="130" alt="MINEDEX Logo">
+A Modern Minecraft Java Server Directory
 
-# MineDex
+<br><a href="https://resurect63.github.io/minedex/">
+  <img src="https://img.shields.io/badge/🌐_VISIT_WEBSITE-MineDex-6856d9?style=for-the-badge" alt="Visit Website">
+</a><br><br>
 
-**Discover. Explore. Connect.**
-
-A modern Minecraft Java server directory with a clean interface, dark background, and customizable purple holographic aesthetic.
-
-<br>
-
-<img src="https://img.shields.io/badge/PROJECT-MINEDEX-6856d9?style=for-the-badge">
-<img src="https://img.shields.io/badge/VERSION-1.1.0-8B5CF6?style=for-the-badge">
+<img src="https://img.shields.io/badge/PROJECT-MineDex-6856d9?style=for-the-badge">
+<img src="https://img.shields.io/badge/VERSION-1.2.0-8B5CF6?style=for-the-badge">
 <img src="https://img.shields.io/badge/STATUS-BETA-A78BFA?style=for-the-badge">
+<img src="https://img.shields.io/badge/EDITION-JAVA-5141b8?style=for-the-badge"></div>---
 
-<br><br>
+✦ Overview
 
-</div>
+MineDex is an independent Minecraft Java server directory built to make discovering and exploring Minecraft servers easier.
 
-## About
+Featuring a modern dark interface, customizable purple accents, live server information, and community-oriented functionality, MineDex brings server discovery into one clean and accessible experience.
 
-MINEDEX is a web-based directory designed to help Minecraft Java Edition players discover and explore Minecraft servers.
+✦ Key Features
 
-The project focuses on simplicity, performance, and user experience, combining a modern dark interface with a customizable holographic-inspired visual identity.
+<table>
+<tr>
+<td width="50%">Server Discovery
 
-## Features
-
-- Minecraft Java server directory
-- Live server status information
+- Java server directory
+- Live server status
 - Online player statistics
-- Server search by name or IP
-- Game mode filtering
+- Server search
+- Game mode filters
 - Server sorting
-- Server pagination
-- Detailed server information modal
-- Copy server IP functionality
+- Pagination
+- Server details
+
+</td>
+<td width="50%">User Experience
+
+- Modern dark interface
+- Responsive layout
+- Persian and English support
+- Custom accent colors
+- Persistent preferences
+- Dynamic logo glow
+- Copy server IP
 - Server refresh
-- Ping information
-- Customizable website accent color
-- Persistent theme color settings
+
+</td>
+</tr>
+<tr>
+<td width="50%">Community
+
+- User authentication
+- Discord account integration
+- User profiles
+- Community comments
+- Server voting
+- Favorites
+- Comment reporting
+
+</td>
+<td width="50%">Customization
+
+- Purple holographic aesthetic
+- Custom color selector
+- Saved color preferences
 - Reset to default color
-- Dynamic logo glow matching the selected color
-- Responsive interface
-- Dark background design
-- Persian and English language support
+- Dynamic interface accents
+- Consistent visual styling
 
-## What's New in 1.1.0
+</td>
+</tr>
+</table>✦ Latest Update — 1.2.0
 
-- Added customizable accent color selector
-- Added color preference saving with LocalStorage
-- Added reset-to-default color option
-- Added dynamic logo glow based on the selected color
-- Updated the website to a dark background theme
-- Improved visual consistency and interface styling
+Authentication & Community Update
 
-## Built With
+- Introduced Supabase authentication infrastructure.
+- Added user profile integration.
+- Added Discord OAuth authentication support.
+- Improved authentication session management.
+- Expanded community functionality.
+- Improved interface consistency.
+- Updated project structure.
 
-| Technology | Purpose |
-|---|---|
-| HTML5 | Website structure |
-| CSS3 | Styling, layouts and animations |
-| JavaScript | Functionality and interactions |
-| Fetch API | Server data retrieval |
-| LocalStorage | Saving language and theme preferences |
+✦ Technology Stack
 
-## Design
+<div align="center"><img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white">
+<img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white">
+<img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black">
+<img src="https://img.shields.io/badge/Supabase-3FCF8E?style=for-the-badge&logo=supabase&logoColor=white">
+<img src="https://img.shields.io/badge/Discord_OAuth2-5865F2?style=for-the-badge&logo=discord&logoColor=white"></div>Technology| Usage
+HTML5| Structure
+CSS3| Design and animations
+JavaScript| Application functionality
+Fetch API| External server data
+LocalStorage| Persistent preferences
+Supabase| Authentication and database
+Discord OAuth2| Account authentication
+MCTracker API| Server information
 
-**Visual Identity:** Dark Holographic
+✦ Visual Identity
 
-**Default Primary Color:** `#6856d9`
+<div align="center">Color| Hex
+Primary Purple| "#6856d9"
+Secondary Purple| "#5141b8"
+Accent Lavender| "#A78BFA"
+Dark Background| "#09090d"
 
-**Default Secondary Color:** `#5141b8`
+Design Language: Dark Holographic
 
-**Accent Color:** `#A78BFA`
+</div>✦ Project Structure
 
-**Background:** `#09090d`
-
-The interface combines a dark background, subtle gradients, purple accents, and customizable visual elements.
-
-## Project Structure
-
-```text
-MINEDEX/
+MineDex/
 │
 ├── index.html
 ├── logo.png
 └── README.md
-```
 
-## Installation
+✦ Getting Started
 
-1. Clone or download the repository.
-2. Place `logo.png` next to `index.html`.
-3. Run the project using a local development server.
-4. Open the website in your browser.
+1. Clone the repository:
+   
+   git clone https://github.com/resurect63/minedex.git
 
-A local server or HTTPS connection is recommended.
+2. Open the project directory.
 
-## Customization
+3. Configure the required Supabase authentication settings.
 
-MINEDEX includes a built-in accent color selector.
+4. Run the project through a local development server.
 
-Users can:
+5. Open MineDex in your browser.
 
-- Choose a custom website accent color
-- Customize the visual appearance
-- Automatically update matching interface accents
-- Synchronize the logo glow with the selected color
-- Save their selected color between visits
-- Restore the default purple color at any time
+✦ Server Data
 
-The background remains dark regardless of the selected accent color.
+MineDex retrieves Minecraft Java server information through an external API.
 
-## Server Data
+API Endpoint
 
-Server information is retrieved through an external API.
+"https://mctracker.ir/api/servers"
 
-**API:** `https://mctracker.ir/api/servers`
+Server information can include:
 
-Available information may include:
-
-- Server name
-- IP address
-- Online player count
-- Maximum players
+- Server name and IP
+- Online and maximum players
 - Server version
-- Ping
+- Ping information
 - Game modes
 - Server icon
 
-## Roadmap
+✦ Roadmap
 
-- [ ] Improved server discovery
-- [ ] Favorites system
-- [ ] Server voting
-- [ ] Advanced filters
+- [ ] Advanced server discovery
+- [ ] Improved filtering system
 - [ ] Server comparison
-- [ ] Community features
+- [ ] Enhanced voting features
+- [ ] Community profile improvements
+- [ ] Additional community features
 
-## Disclaimer
+✦ Disclaimer
 
-MINEDEX is an independent project and is not affiliated with Mojang Studios or Microsoft.
+MineDex is an independent community project and is not affiliated with, endorsed by, or officially connected to Mojang Studios or Microsoft.
 
 Minecraft is a trademark of Mojang Studios.
 
-## Credits
-
-**Project:** MINEDEX
-
-**Developer:** PKDEV
-
-**Version:** 1.1.0 BETA
-
 ---
 
-<div align="center">
-
-**MINEDEX**
+<div align="center"><img src="logo.png" width="90" alt="MineDex">MineDex
 
 Discover. Explore. Connect.
 
-*Powered by PKDEV*
+<br><sub>Designed & Developed by <b>Pooya Khodabkhsh</b></sub>
 
-</div>
+<br><br>
+
+<img src="https://img.shields.io/badge/MADE_WITH-PASSION-6856d9?style=flat-square"></div>
