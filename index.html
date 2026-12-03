@@ -1,282 +1,354 @@
+
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#09090d">
-<title>MINEDEX</title>
+<meta name="description" content="Discover Minecraft Java servers with MINEDEX.">
+<title>MineDex</title>
 
 <style>
 :root{
- --purple:#6856d9;
- --dark:#5141b8;
- --text:#eeeeF5;
- --muted:#9292a3;
- --border:#292932;
- --soft:#17171f;
+ --purple:#8067ed;
+ --dark:#624bc8;
  --background:#09090d;
  --surface:#111117;
+ --soft:#191922;
+ --border:#292932;
+ --text:#f1f0f7;
+ --muted:#9292a3;
  --green:#35c77a;
  --red:#ed626c;
- --logo-glow:rgba(104,86,217,.5);
+ --glow:rgba(128,103,237,.25);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{
  margin:0;background:var(--background);color:var(--text);
- font-family:Arial,sans-serif
+ font-family:Arial,sans-serif;
 }
 button,input,select{font:inherit}
 button{cursor:pointer;color:inherit}
 a{text-decoration:none;color:inherit}
-.wrap{width:min(1150px,94%);margin:auto}
+.wrap{width:min(1160px,93%);margin:auto}
+img{max-width:100%}
 
 header{
- height:75px;border-bottom:1px solid var(--border);
- background:var(--surface);position:sticky;top:0;z-index:20
+ height:76px;position:sticky;top:0;z-index:30;
+ background:rgba(9,9,13,.92);
+ backdrop-filter:blur(16px);
+ border-bottom:1px solid var(--border);
 }
 .header-inner{
  height:100%;display:flex;align-items:center;
- justify-content:space-between
+ justify-content:space-between;gap:15px;
 }
-.brand,.footer-brand{
+.brand{
  display:flex;align-items:center;gap:10px;
  color:var(--purple);font-size:23px;font-weight:900;
- letter-spacing:2px
+ letter-spacing:2px;white-space:nowrap;
 }
 .brand img{width:39px;height:39px;object-fit:contain}
-.brand img,.footer-brand img,.loader-logo{
- filter:drop-shadow(0 0 7px var(--logo-glow));
- transition:filter .2s ease
-}
-nav{display:flex;align-items:center;gap:18px;font-size:13px}
+nav{display:flex;align-items:center;gap:21px;font-size:13px}
+nav>a{color:#c3c0d0;transition:.2s}
 nav>a:hover{color:var(--purple)}
-.menu{position:relative}
-.menu-btn,.lang-btn{
+.nav-actions{display:flex;align-items:center;gap:9px}
+.lang-btn,.menu-btn,.login-btn{
  border:1px solid var(--border);background:var(--soft);
- padding:10px 14px;border-radius:8px
+ padding:10px 13px;border-radius:8px;
 }
-.menu-btn:hover,.lang-btn:hover{border-color:var(--purple)}
-.lang-btn{color:var(--purple);font-weight:bold;min-width:48px}
+.lang-btn{color:var(--purple);font-weight:bold}
+.menu{position:relative}
 .dropdown{
- display:none;position:absolute;inset-inline-end:0;top:44px;
- width:245px;background:var(--surface);border:1px solid var(--border);
- border-radius:10px;padding:8px;z-index:30;
- box-shadow:0 12px 30px #0008
+ display:none;position:absolute;inset-inline-end:0;top:45px;
+ width:240px;background:var(--surface);
+ border:1px solid var(--border);border-radius:11px;
+ padding:9px;box-shadow:0 15px 40px #0009;
 }
 .dropdown.show{display:block}
 .dropdown a{
- display:block;padding:11px;border-radius:7px;font-size:12px
+ display:block;padding:11px;border-radius:7px;
+ font-size:12px;color:#c5c2d0;
 }
 .dropdown a:hover{background:var(--soft);color:var(--purple)}
 .dropdown-label{
  padding:8px 11px 5px;color:var(--muted);
- font-size:10px;letter-spacing:1px
+ font-size:10px;letter-spacing:1px;
 }
 .menu-divider{height:1px;background:var(--border);margin:5px}
-
-.theme-settings{padding:10px 11px}
-.theme-settings-title{
- color:var(--muted);font-size:11px;margin-bottom:10px
-}
-.theme-color-row{display:flex;align-items:center;gap:9px}
+.theme-settings{padding:10px}
+.theme-settings-title{font-size:11px;color:var(--muted);margin-bottom:10px}
+.theme-color-row{display:flex;gap:9px;align-items:center}
 #themeColorPicker{
  width:42px;height:34px;padding:2px;
- border:1px solid var(--border);border-radius:7px;
- background:var(--soft);cursor:pointer
+ border:1px solid var(--border);border-radius:7px;background:var(--soft);
 }
 #resetThemeColor{
- flex:1;border:1px solid var(--border);
- background:var(--soft);color:var(--purple);
- border-radius:7px;padding:9px 7px;font-size:11px
+ flex:1;border:1px solid var(--border);background:var(--soft);
+ color:var(--purple);padding:9px;border-radius:7px;font-size:11px;
 }
-#resetThemeColor:hover{border-color:var(--purple)}
+.login-btn{color:var(--purple);font-weight:bold}
+.login-btn:hover,.menu-btn:hover,.lang-btn:hover{border-color:var(--purple)}
 
-.hero{padding:48px 0 25px}
-.eyebrow{color:var(--purple);font-size:12px;font-weight:bold;letter-spacing:2px}
-.hero h1{font-size:40px;margin:12px 0}
-.hero p{color:var(--muted);max-width:660px;line-height:1.8;font-size:14px}
-.hero-actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.hero{
+ position:relative;overflow:hidden;
+ min-height:365px;margin-top:27px;
+ border:1px solid #342c53;border-radius:18px;
+ background:
+ linear-gradient(90deg,rgba(9,9,13,.97) 0%,rgba(9,9,13,.82) 48%,rgba(9,9,13,.28) 100%),
+ url("https://images.unsplash.com/photo-1607513746994-51f730a44832?auto=format&fit=crop&w=1600&q=85") center/cover;
+ display:flex;align-items:center;padding:45px;
+}
+.hero-content{max-width:590px;position:relative;z-index:1}
+.eyebrow{
+ display:inline-flex;align-items:center;gap:8px;
+ color:#b5a8ff;font-size:11px;font-weight:bold;letter-spacing:2px;
+}
+.eyebrow:before{
+ content:"";width:20px;height:2px;background:var(--purple);
+}
+.hero h1{font-size:clamp(34px,5vw,57px);line-height:1.13;margin:19px 0 12px}
+.hero h1 span{color:var(--purple)}
+.hero p{font-size:14px;color:#b1adbd;line-height:1.9;max-width:520px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}
 .btn{
- border:0;border-radius:8px;padding:12px 17px;
- font-size:13px;font-weight:bold
+ display:inline-flex;align-items:center;justify-content:center;
+ border:0;border-radius:8px;padding:12px 18px;
+ font-size:12px;font-weight:bold;transition:.2s;
 }
 .btn-primary{background:var(--purple);color:white}
-.btn-primary:hover{background:var(--dark)}
-.btn-light{
- background:var(--soft);color:var(--purple);
- border:1px solid var(--border)
-}
+.btn-primary:hover{background:var(--dark);transform:translateY(-2px)}
+.btn-light{background:#ffffff0b;border:1px solid #ffffff20;color:white}
 .btn-light:hover{border-color:var(--purple)}
+.hero-note{font-size:10px;color:#aaa5b7;margin-top:17px}
 
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0 35px}
+.stats{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:13px;margin:20px 0 45px;
+}
 .stat{
- border:1px solid var(--border);border-radius:10px;
- padding:16px;background:var(--surface)
+ background:var(--surface);border:1px solid var(--border);
+ border-radius:11px;padding:17px;
 }
-.stat strong{display:block;font-size:22px;color:var(--purple);margin-bottom:5px}
-.stat span{font-size:11px;color:var(--muted)}
-
-.section-title{
- display:flex;justify-content:space-between;align-items:end;
- gap:12px;margin:30px 0 15px
+.stat-top{display:flex;justify-content:space-between;align-items:center}
+.stat strong{font-size:24px;color:var(--purple)}
+.stat-icon{
+ width:34px;height:34px;border-radius:8px;
+ display:grid;place-items:center;background:#8067ed18;color:var(--purple);
+ font-size:16px;
 }
-.section-title h2{margin:0;font-size:22px}
-.section-title p{margin:5px 0 0;color:var(--muted);font-size:12px}
+.stat span{display:block;color:var(--muted);font-size:10px;margin-top:7px;letter-spacing:1px}
 
-.tools{display:flex;gap:10px;margin:18px 0;flex-wrap:wrap}
+.section{margin:43px 0}
+.section-head{
+ display:flex;align-items:end;justify-content:space-between;
+ gap:12px;margin-bottom:17px;
+}
+.section-head h2{font-size:21px;margin:0}
+.section-head p{font-size:11px;color:var(--muted);margin:6px 0 0}
+.section-link{color:var(--purple);font-size:11px;font-weight:bold}
+
+.featured-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:13px}
+.featured{
+ position:relative;overflow:hidden;min-height:180px;
+ border-radius:12px;border:1px solid var(--border);
+ background:var(--surface);
+}
+.featured img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;opacity:.42;transition:.35s}
+.featured:hover img{transform:scale(1.05);opacity:.55}
+.featured-content{position:absolute;inset:0;padding:17px;display:flex;flex-direction:column;justify-content:end;background:linear-gradient(0deg,#09090df2,transparent 90%)}
+.featured small{color:#b4a5ff;font-size:10px;letter-spacing:1px}
+.featured h3{margin:8px 0 5px;font-size:17px}
+.featured p{margin:0;color:#aaa7b5;font-size:11px}
+
+.mode-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.mode-card{
+ min-height:125px;position:relative;overflow:hidden;
+ border:1px solid var(--border);border-radius:11px;
+ background:var(--surface);padding:16px;
+ display:flex;flex-direction:column;justify-content:end;
+ transition:.2s;
+}
+.mode-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.23;transition:.3s}
+.mode-card:hover{border-color:var(--purple);transform:translateY(-3px)}
+.mode-card:hover img{opacity:.4;transform:scale(1.06)}
+.mode-card strong,.mode-card small{position:relative}
+.mode-card strong{font-size:15px}
+.mode-card small{color:#aaa7b5;font-size:10px;margin-top:5px}
+
+.tools{
+ display:flex;gap:9px;flex-wrap:wrap;margin:17px 0;
+}
 .tools input,.tools select{
  padding:12px;border:1px solid var(--border);
  border-radius:8px;background:var(--surface);
- color:var(--text);outline:none
+ color:var(--text);outline:none;font-size:12px;
 }
 .tools input{flex:1;min-width:190px}
 .tools input::placeholder{color:var(--muted)}
 .tools input:focus,.tools select:focus{border-color:var(--purple)}
-.tools select option{background:var(--surface);color:var(--text)}
-
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tools select option{background:var(--surface)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
 .server{
- border:1px solid var(--border);border-radius:11px;
- padding:16px;background:var(--surface);min-width:0;transition:.2s
+ min-width:0;background:var(--surface);
+ border:1px solid var(--border);border-radius:12px;
+ padding:16px;transition:.2s;
 }
-.server:hover{
- border-color:var(--purple);
- box-shadow:0 7px 22px #0005;
- transform:translateY(-2px)
-}
+.server:hover{border-color:var(--purple);box-shadow:0 8px 30px #0005;transform:translateY(-2px)}
 .server-head{display:flex;align-items:center;gap:12px}
 .server-logo,.logo-fallback{
- width:48px;height:48px;border:1px solid var(--border);
- border-radius:9px;background:var(--soft);flex-shrink:0
+ width:48px;height:48px;border-radius:9px;
+ border:1px solid var(--border);background:var(--soft);flex-shrink:0;
 }
 .server-logo{object-fit:cover}
 .logo-fallback{display:grid;place-items:center;color:var(--purple);font-weight:bold}
 .server-name{flex:1;min-width:0}
-.server-name h3{margin:0 0 5px;font-size:16px}
-.server-ip{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
-.rank{
- font-size:12px;color:var(--purple);font-weight:bold;
- background:var(--soft);padding:6px 8px;border-radius:6px
-}
-.description{color:var(--muted);font-size:12px;line-height:1.7;min-height:38px;margin:13px 0}
+.server-name h3{font-size:15px;margin:0 0 5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.server-ip{font-size:11px;color:var(--muted);overflow-wrap:anywhere}
+.rank{font-size:11px;color:var(--purple);background:var(--soft);padding:6px 8px;border-radius:6px}
+.description{font-size:11px;color:var(--muted);line-height:1.8;min-height:37px;margin:13px 0}
 .player-row{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:8px;flex-wrap:wrap;padding:11px 0;
  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
- padding:11px 0;display:flex;justify-content:space-between;
- align-items:center;gap:8px;flex-wrap:wrap;font-size:12px
+ font-size:11px;
 }
-.player-value{font-size:14px;font-weight:bold}
-.status{font-size:11px;display:flex;align-items:center;gap:6px;color:var(--muted)}
+.player-value{font-size:13px;font-weight:bold}
+.status{display:flex;align-items:center;gap:6px;color:var(--muted)}
 .dot{width:7px;height:7px;border-radius:50%;background:#777}
 .status.online{color:var(--green)}
 .status.online .dot{background:var(--green)}
 .status.offline{color:var(--red)}
 .status.offline .dot{background:var(--red)}
-.tags{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0;min-height:22px}
-.tag{background:var(--soft);color:var(--purple);border-radius:5px;padding:5px 8px;font-size:10px}
-.server-meta{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin:10px 0}
-.card-actions{display:flex;gap:8px;margin-top:13px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0;min-height:21px}
+.tag{background:var(--soft);color:#aa99ff;border-radius:5px;padding:5px 8px;font-size:9px}
+.server-meta{display:flex;gap:13px;flex-wrap:wrap;color:var(--muted);font-size:10px;margin:10px 0}
+.card-actions{display:flex;gap:7px;margin-top:12px}
 .card-actions button{
  flex:1;border:1px solid var(--border);border-radius:7px;
- background:var(--soft);color:var(--text);padding:9px;font-size:11px
+ background:var(--soft);color:var(--text);padding:9px 5px;font-size:10px;
 }
 .card-actions button:hover{border-color:var(--purple);color:var(--purple)}
 .card-actions .details-btn{background:var(--purple);color:white;border-color:var(--purple)}
-
-.pager{display:flex;justify-content:center;align-items:center;gap:8px;margin:25px 0 40px;flex-wrap:wrap}
+.message{
+ grid-column:1/-1;padding:35px;text-align:center;
+ border:1px dashed var(--border);border-radius:10px;
+ color:var(--muted);font-size:12px;line-height:1.8;
+}
+.pager{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:24px 0}
 .pager button{
  border:1px solid var(--border);background:var(--surface);
- color:var(--text);border-radius:7px;padding:9px 13px;font-size:12px
+ border-radius:7px;padding:9px 12px;font-size:11px;
 }
-.pager button.active{background:var(--purple);color:white;border-color:var(--purple)}
+.pager button.active{background:var(--purple);border-color:var(--purple)}
 .pager button:disabled{opacity:.4;cursor:not-allowed}
-.message{
- padding:40px 15px;text-align:center;color:var(--muted);
- border:1px dashed var(--border);border-radius:10px;
- background:var(--surface);grid-column:1/-1;font-size:13px;line-height:1.8
+
+.guide-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.guide{
+ background:var(--surface);border:1px solid var(--border);
+ border-radius:11px;overflow:hidden;transition:.2s;
 }
-.beta{
- display:inline-block;color:var(--purple);background:var(--soft);
- border:1px solid var(--border);border-radius:5px;padding:6px 9px;
- font-size:10px;font-weight:bold;letter-spacing:1px
+.guide:hover{border-color:var(--purple);transform:translateY(-3px)}
+.guide img{width:100%;height:145px;object-fit:cover;display:block}
+.guide-content{padding:15px}
+.guide-content small{color:var(--purple);font-size:9px;letter-spacing:1px}
+.guide-content h3{font-size:14px;margin:8px 0}
+.guide-content p{color:var(--muted);font-size:11px;line-height:1.8;margin:0}
+
+.community{
+ background:linear-gradient(110deg,#17132a,#111117);
+ border:1px solid #392e60;border-radius:13px;
+ padding:25px;display:flex;justify-content:space-between;
+ align-items:center;gap:20px;
 }
+.community h2{font-size:19px;margin:0 0 8px}
+.community p{color:var(--muted);font-size:11px;line-height:1.7;margin:0}
+
+footer{
+ border-top:1px solid var(--border);margin-top:55px;
+ padding:35px 0 20px;background:#0d0d13;
+}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:25px}
+.footer-brand{display:flex;align-items:center;gap:10px;color:var(--purple);font-size:20px;font-weight:900;letter-spacing:2px}
+.footer-brand img{width:40px;height:40px;object-fit:contain}
+footer h3{font-size:12px;margin:0 0 14px}
+footer p{font-size:11px;color:var(--muted);line-height:1.9}
+footer a:hover{color:var(--purple)}
+.socials{display:flex;gap:8px;flex-wrap:wrap}
+.social{
+ border:1px solid var(--border);border-radius:8px;
+ background:var(--surface);padding:10px 12px;
+ color:var(--muted);font-size:11px;
+}
+.social small{display:block;font-size:9px;margin-top:4px}
+.beta{display:inline-block;color:var(--purple);border:1px solid var(--border);border-radius:5px;padding:6px 9px;font-size:9px;letter-spacing:1px}
+.copyright{
+ border-top:1px solid var(--border);margin-top:25px;padding-top:18px;
+ text-align:center;color:var(--muted);font-size:10px;line-height:2;
+}
+.creator{color:var(--purple);font-weight:bold;letter-spacing:.5px}
 
 .modal-backdrop{
- display:none;position:fixed;inset:0;background:#000b;
- z-index:50;align-items:center;justify-content:center;padding:16px
+ display:none;position:fixed;inset:0;background:#000c;
+ z-index:60;align-items:center;justify-content:center;padding:15px;
 }
 .modal-backdrop.show{display:flex}
 .modal{
  background:var(--surface);border:1px solid var(--border);
  border-radius:13px;width:min(620px,100%);
- max-height:88vh;overflow:auto;padding:23px;position:relative
+ max-height:88vh;overflow:auto;padding:23px;position:relative;
 }
-.modal-close{
- position:absolute;inset-inline-end:15px;top:12px;
- border:1px solid var(--border);background:var(--soft);
- border-radius:7px;padding:7px 11px
-}
-.modal-server-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.modal-close{position:absolute;inset-inline-end:14px;top:12px;border:1px solid var(--border);background:var(--soft);border-radius:7px;padding:7px 11px}
+.modal-server-head{display:flex;align-items:center;gap:12px;margin:18px 0}
 .modal-server-head h3{margin:0 0 5px}
-.detail-row{
- padding:11px 0;border-bottom:1px solid var(--border);
- font-size:12px;display:flex;justify-content:space-between;gap:15px
-}
+.detail-row{padding:11px 0;border-bottom:1px solid var(--border);font-size:11px;display:flex;justify-content:space-between;gap:15px}
 .detail-row span:first-child{color:var(--muted)}
 .detail-row span:last-child{text-align:end;overflow-wrap:anywhere}
 .modal-tags{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0}
-.modal-tags span{font-size:11px;background:var(--soft);color:var(--purple);padding:7px 9px;border-radius:6px}
-
-footer{border-top:1px solid var(--border);margin-top:45px;padding:30px 0 20px;background:var(--surface)}
-.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:25px}
-.footer-brand{font-size:20px}
-.footer-brand img{width:42px;height:42px;object-fit:contain}
-footer h3{font-size:13px;margin:0 0 13px}
-footer p{font-size:11px;color:var(--muted);line-height:1.8}
-.socials{display:flex;gap:12px;flex-wrap:wrap}
-.social{
- display:flex;align-items:center;gap:9px;
- border:1px solid var(--border);border-radius:9px;
- padding:10px 12px;font-size:12px;background:var(--background)
-}
-.social svg{width:23px;height:23px;fill:var(--purple)}
-.social small{display:block;color:var(--muted);font-size:9px;margin-top:3px}
-.copyright{border-top:1px solid var(--border);margin-top:25px;padding-top:18px;text-align:center;color:var(--muted);font-size:11px}
+.modal-tags span{font-size:10px;background:var(--soft);color:var(--purple);padding:7px 9px;border-radius:6px}
 
 #loader{
  position:fixed;inset:0;background:var(--background);z-index:100;
  display:flex;align-items:center;justify-content:center;
- flex-direction:column;gap:15px;transition:opacity .3s
+ flex-direction:column;gap:14px;transition:opacity .3s;
 }
-.loader-logo{width:105px;height:105px;object-fit:contain}
-.loader-title{font-size:27px;font-weight:900;letter-spacing:4px;color:var(--purple)}
-.loader-line{width:130px;height:3px;background:var(--border);border-radius:5px;overflow:hidden}
-.loader-line:after{
- content:"";display:block;width:45%;height:100%;
- background:var(--purple);animation:load 1s infinite
-}
-@keyframes load{
- from{transform:translateX(-100%)}
- to{transform:translateX(300%)}
-}
+.loader-logo{width:90px;height:90px;object-fit:contain}
+.loader-title{font-size:26px;font-weight:900;letter-spacing:4px;color:var(--purple)}
+.loader-line{width:120px;height:3px;background:var(--border);border-radius:5px;overflow:hidden}
+.loader-line:after{content:"";display:block;width:45%;height:100%;background:var(--purple);animation:load 1s infinite}
+@keyframes load{from{transform:translateX(-100%)}to{transform:translateX(300%)}}
 
-[dir="rtl"] .hero h1,[dir="rtl"] .hero p{text-align:right}
-[dir="rtl"] .dropdown,[dir="ltr"] .dropdown{inset-inline-end:0;inset-inline-start:auto}
+[dir="rtl"] .hero-content,[dir="rtl"] .section-head{text-align:right}
 [dir="rtl"] .detail-row span:last-child{text-align:left}
 [dir="ltr"] .detail-row span:last-child{text-align:right}
 
-@media(max-width:750px){
- nav{gap:9px}
- .grid{grid-template-columns:1fr}
- .stats{grid-template-columns:repeat(2,1fr)}
- .footer-grid{grid-template-columns:1fr 1fr}
- .hero h1{font-size:32px}
+@media(max-width:850px){
+ nav{gap:11px}
+ .featured-grid{grid-template-columns:1fr 1fr}
+ .featured:first-child{grid-column:1/-1}
+ .mode-grid{grid-template-columns:repeat(2,1fr)}
 }
-@media(max-width:450px){
+@media(max-width:650px){
+ .header-inner{gap:8px}
+ nav>a{display:none}
+ .brand{font-size:19px}
+ .brand img{width:33px;height:33px}
+ .hero{padding:28px;min-height:340px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .grid{grid-template-columns:1fr}
+ .guide-grid{grid-template-columns:1fr}
+ .footer-grid{grid-template-columns:1fr 1fr}
+ .community{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:430px){
  .tools{display:grid;grid-template-columns:1fr}
  .tools input,.tools select{width:100%}
  .footer-grid{grid-template-columns:1fr}
- .hero h1{font-size:29px}
+ .hero{padding:23px}
+ .hero h1{font-size:34px}
+ .featured-grid{grid-template-columns:1fr}
+ .featured:first-child{grid-column:auto}
 }
 </style>
 </head>
@@ -298,23 +370,28 @@ footer p{font-size:11px;color:var(--muted);line-height:1.8}
 
   <nav>
    <a href="#servers" data-i18n="navServers">Servers</a>
-   <button class="lang-btn" id="languageButton" aria-label="Change language">FA</button>
-
-   <div class="menu">
-    <button class="menu-btn" id="menuButton" data-i18n="menuButton">Menu ▾</button>
-    <div class="dropdown" id="dropdown">
-     <div class="dropdown-label" data-i18n="directory">SERVER DIRECTORY</div>
-     <a href="#servers" data-i18n="allServers">All Java Servers</a>
-     <div class="menu-divider"></div>
-     <div class="dropdown-label" data-i18n="more">MORE</div>
-     <a href="#contact" data-i18n="contact">Contact Us</a>
-
-     <div class="menu-divider"></div>
-     <div class="theme-settings">
-      <div class="theme-settings-title" data-i18n="themeColor">Website Accent Color</div>
-      <div class="theme-color-row">
-       <input type="color" id="themeColorPicker" value="#6856d9" aria-label="Choose website color">
-       <button type="button" id="resetThemeColor" data-i18n="resetColor">Reset Color</button>
+   <a href="#gamemodes" data-i18n="navModes">Game Modes</a>
+   <a href="#guides" data-i18n="navGuides">Guides</a>
+   <div class="nav-actions">
+    <button class="lang-btn" id="languageButton">FA</button>
+    <button class="login-btn" id="loginButton" title="Account">Login</button>
+    <div class="menu">
+     <button class="menu-btn" id="menuButton">Menu ▾</button>
+     <div class="dropdown" id="dropdown">
+      <div class="dropdown-label" data-i18n="directory">SERVER DIRECTORY</div>
+      <a href="#servers" data-i18n="allServers">All Java Servers</a>
+      <a href="#featured" data-i18n="popularServers">Popular Servers</a>
+      <div class="menu-divider"></div>
+      <div class="dropdown-label" data-i18n="more">MORE</div>
+      <a href="#guides" data-i18n="navGuides">Guides</a>
+      <a href="#contact" data-i18n="contact">Contact Us</a>
+      <div class="menu-divider"></div>
+      <div class="theme-settings">
+       <div class="theme-settings-title" data-i18n="themeColor">Website Accent Color</div>
+       <div class="theme-color-row">
+        <input type="color" id="themeColorPicker" value="#8067ed">
+        <button id="resetThemeColor" data-i18n="resetColor">Reset Color</button>
+       </div>
       </div>
      </div>
     </div>
@@ -325,59 +402,112 @@ footer p{font-size:11px;color:var(--muted);line-height:1.8}
 
 <main class="wrap">
 
- <section class="hero">
+<section class="hero">
+ <div class="hero-content">
   <div class="eyebrow" data-i18n="eyebrow">MINECRAFT JAVA SERVER DIRECTORY</div>
-  <h1>
-   <span data-i18n="heroTitle">Find Your Next</span>
-   <span style="color:var(--purple)" data-i18n="heroHighlight">Adventure.</span>
-  </h1>
-  <p data-i18n="heroDescription">
-   Discover Minecraft Java Edition servers, explore their game modes, check server status and find your next place to play.
-  </p>
+  <h1><span data-i18n="heroTitle">Find Your Next</span><br><span data-i18n="heroHighlight">Adventure.</span></h1>
+  <p data-i18n="heroDescription">Discover Minecraft Java Edition servers, explore game modes, check server status and find your next place to play.</p>
   <div class="hero-actions">
-   <a class="btn btn-primary" href="#servers" data-i18n="explore">Explore Servers</a>
+   <a href="#servers" class="btn btn-primary" data-i18n="explore">Explore Servers</a>
    <button class="btn btn-light" id="refreshButton" data-i18n="refresh">Refresh Servers</button>
   </div>
- </section>
+  <div class="hero-note" data-i18n="heroNote">Discover. Connect. Play.</div>
+ </div>
+</section>
 
- <section class="stats">
-  <div class="stat"><strong id="totalServers">—</strong><span data-i18n="statServers">JAVA SERVERS</span></div>
-  <div class="stat"><strong id="onlineServers">—</strong><span data-i18n="statOnline">ONLINE SERVERS</span></div>
-  <div class="stat"><strong id="totalPlayers">—</strong><span data-i18n="statPlayers">PLAYERS ONLINE</span></div>
-  <div class="stat"><strong id="totalModes">—</strong><span data-i18n="statModes">GAME MODES</span></div>
- </section>
+<section class="stats">
+ <div class="stat"><div class="stat-top"><strong id="totalServers">—</strong><div class="stat-icon">▦</div></div><span data-i18n="statServers">JAVA SERVERS</span></div>
+ <div class="stat"><div class="stat-top"><strong id="onlineServers">—</strong><div class="stat-icon">◉</div></div><span data-i18n="statOnline">ONLINE SERVERS</span></div>
+ <div class="stat"><div class="stat-top"><strong id="totalPlayers">—</strong><div class="stat-icon">♟</div></div><span data-i18n="statPlayers">PLAYERS ONLINE</span></div>
+ <div class="stat"><div class="stat-top"><strong id="totalModes">—</strong><div class="stat-icon">◇</div></div><span data-i18n="statModes">GAME MODES</span></div>
+</section>
 
- <section id="servers">
-  <div class="section-title">
-   <div>
-    <h2 data-i18n="serverHeading">Minecraft Java Servers</h2>
-    <p id="resultText">Loading servers...</p>
-   </div>
-  </div>
+<section class="section" id="featured">
+ <div class="section-head">
+  <div><h2 data-i18n="featuredHeading">Explore Minecraft</h2><p data-i18n="featuredSub">Find your next favorite world</p></div>
+ </div>
+ <div class="featured-grid">
+  <a href="#servers" class="featured">
+   <img src="https://images.unsplash.com/photo-1607513746994-51f730a44832?auto=format&fit=crop&w=900&q=80" alt="Minecraft world">
+   <div class="featured-content"><small>DISCOVER</small><h3 data-i18n="featureOne">Find your next server</h3><p data-i18n="featureOneSub">Explore the Java server directory</p></div>
+  </a>
+  <a href="#gamemodes" class="featured">
+   <img src="https://images.unsplash.com/photo-1614294149010-950b698f72c0?auto=format&fit=crop&w=700&q=80" alt="Gaming">
+   <div class="featured-content"><small>EXPLORE</small><h3 data-i18n="featureTwo">Game Modes</h3><p data-i18n="featureTwoSub">Find your play style</p></div>
+  </a>
+  <a href="#guides" class="featured">
+   <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=700&q=80" alt="Gaming setup">
+   <div class="featured-content"><small>LEARN</small><h3 data-i18n="featureThree">Guides & Tips</h3><p data-i18n="featureThreeSub">Start your adventure</p></div>
+  </a>
+ </div>
+</section>
 
-  <div class="tools">
-   <input id="searchInput" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Search server name or IP...">
-   <select id="modeFilter">
-    <option value="" data-i18n="allModes">All Game Modes</option>
-   </select>
-   <select id="statusFilter">
-    <option value="" data-i18n="allStatus">All Status</option>
-    <option value="online" data-i18n="online">Online</option>
-    <option value="offline" data-i18n="offline">Offline</option>
-    <option value="unknown" data-i18n="unknown">Unknown</option>
-   </select>
-   <select id="sortSelect">
-    <option value="players" data-i18n="mostPlayers">Most Players</option>
-    <option value="rank" data-i18n="originalRanking">Original Ranking</option>
-    <option value="name" data-i18n="nameSort">Name</option>
-   </select>
-  </div>
+<section class="section" id="gamemodes">
+ <div class="section-head">
+  <div><h2 data-i18n="modesHeading">Explore Game Modes</h2><p data-i18n="modesSub">Choose the experience you enjoy</p></div>
+ </div>
+ <div class="mode-grid">
+  <a class="mode-card" href="#servers" data-mode="survival"><img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=500&q=75" alt=""><strong>Survival</strong><small data-i18n="modeExplore">Explore servers →</small></a>
+  <a class="mode-card" href="#servers" data-mode="smp"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=500&q=75" alt=""><strong>SMP</strong><small data-i18n="modeExplore">Explore servers →</small></a>
+  <a class="mode-card" href="#servers" data-mode="bedwars"><img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=500&q=75" alt=""><strong>BedWars</strong><small data-i18n="modeExplore">Explore servers →</small></a>
+  <a class="mode-card" href="#servers" data-mode="skyblock"><img src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=500&q=75" alt=""><strong>SkyBlock</strong><small data-i18n="modeExplore">Explore servers →</small></a>
+ </div>
+</section>
 
-  <div class="grid" id="serverGrid">
-   <div class="message" data-i18n="loadingServers">Loading Java servers...</div>
-  </div>
-  <div class="pager" id="pagination"></div>
- </section>
+<section class="section" id="servers">
+ <div class="section-head">
+  <div><h2 data-i18n="serverHeading">Minecraft Java Servers</h2><p id="resultText">Loading servers...</p></div>
+  <span class="beta">JAVA EDITION</span>
+ </div>
+
+ <div class="tools">
+  <input id="searchInput" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Search server name or IP...">
+  <select id="modeFilter"><option value="" data-i18n="allModes">All Game Modes</option></select>
+  <select id="statusFilter">
+   <option value="" data-i18n="allStatus">All Status</option>
+   <option value="online" data-i18n="online">Online</option>
+   <option value="offline" data-i18n="offline">Offline</option>
+   <option value="unknown" data-i18n="unknown">Unknown</option>
+  </select>
+  <select id="sortSelect">
+   <option value="players" data-i18n="mostPlayers">Most Players</option>
+   <option value="rank" data-i18n="originalRanking">Original Ranking</option>
+   <option value="name" data-i18n="nameSort">Name</option>
+  </select>
+ </div>
+
+ <div class="grid" id="serverGrid">
+  <div class="message" data-i18n="loadingServers">Loading Java servers...</div>
+ </div>
+ <div class="pager" id="pagination"></div>
+</section>
+
+<section class="section" id="guides">
+ <div class="section-head">
+  <div><h2 data-i18n="guidesHeading">Getting Started</h2><p data-i18n="guidesSub">Helpful guides for your Minecraft journey</p></div>
+ </div>
+ <div class="guide-grid">
+  <article class="guide">
+   <img src="https://images.unsplash.com/photo-1587573089734-09cb69c0f2c5?auto=format&fit=crop&w=700&q=80" alt="Computer">
+   <div class="guide-content"><small>GUIDE 01</small><h3 data-i18n="guideOne">How to Join a Server</h3><p data-i18n="guideOneSub">Learn how to connect to a Minecraft Java server.</p></div>
+  </article>
+  <article class="guide">
+   <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=700&q=80" alt="Computer screen">
+   <div class="guide-content"><small>GUIDE 02</small><h3 data-i18n="guideTwo">Minecraft Java Setup</h3><p data-i18n="guideTwoSub">Get ready to explore multiplayer worlds.</p></div>
+  </article>
+  <article class="guide">
+   <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=700&q=80" alt="Teamwork">
+   <div class="guide-content"><small>GUIDE 03</small><h3 data-i18n="guideThree">Find Your Game Mode</h3><p data-i18n="guideThreeSub">Discover the style of gameplay you love.</p></div>
+  </article>
+ </div>
+</section>
+
+<section class="section">
+ <div class="community">
+  <div><h2 data-i18n="communityHeading">Your next adventure starts here.</h2><p data-i18n="communitySub">Explore servers, discover new communities and find your next favorite world.</p></div>
+  <a href="#servers" class="btn btn-primary" data-i18n="explore">Explore Servers</a>
+ </div>
+</section>
 
 </main>
 
@@ -389,29 +519,24 @@ footer p{font-size:11px;color:var(--muted);line-height:1.8}
     <p data-i18n="footerDescription">Minecraft Java Edition Server Directory. Find servers and discover new adventures.</p>
     <span class="beta">BETA VERSION</span>
    </div>
-
    <div>
     <h3 data-i18n="quickAccess">Quick Access</h3>
     <p><a href="#servers" data-i18n="javaServers">Java Servers</a></p>
+    <p><a href="#gamemodes" data-i18n="navModes">Game Modes</a></p>
+    <p><a href="#guides" data-i18n="navGuides">Guides</a></p>
    </div>
-
    <div>
-    <h3 data-i18n="contact">Contact Us</h3>
+    <h3 data-i18n="contact">Contact</h3>
     <div class="socials">
-     <div class="social">
-      <svg viewBox="0 0 24 24"><path d="M19.7 5.3A18.4 18.4 0 0 0 15.2 4l-.6 1.2a17 17 0 0 0-5.2 0L8.8 4a18.4 18.4 0 0 0-4.5 1.3C1.5 9.5.7 13.6 1.1 17.6a18.5 18.5 0 0 0 5.5 2.8l1.2-2a11.8 11.8 0 0 1-1.9-.9l.5-.4a13.2 13.2 0 0 0 11.2 0l.5.4a11.8 11.8 0 0 1-1.9.9l1.2 2a18.5 18.5 0 0 0 5.5-2.8c.5-4.6-.8-8.6-3.2-12.3ZM8.6 14.7c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.8 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>
-      <div>Discord<small data-i18n="comingSoon">Coming Soon</small></div>
-     </div>
-
-     <div class="social">
-      <svg viewBox="0 0 24 24"><path d="M21.9 4.6 18.7 20c-.2 1.1-.8 1.4-1.7.9l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8 8.7-7.9c.4-.3-.1-.5-.6-.2L6.6 14.1 2 12.7c-1-.3-1-1 .2-1.5L20 4.3c.8-.3 1.6.2 1.9.3Z"/></svg>
-      <div>Telegram<small data-i18n="comingSoon">Coming Soon</small></div>
-     </div>
+     <div class="social">Discord<small data-i18n="comingSoon">Coming Soon</small></div>
+     <div class="social">Telegram<small data-i18n="comingSoon">Coming Soon</small></div>
     </div>
    </div>
   </div>
-
-  <div class="copyright">© 2026 MINEDEX · Powered by PKDEV · BETA VERSION</div>
+  <div class="copyright">
+   © 2026 MINEDEX · Powered by PKDEV · BETA VERSION
+   <br><span class="creator">Created by Pooya Khodabkhsh</span>
+  </div>
  </div>
 </footer>
 
@@ -434,176 +559,124 @@ let filteredServers=[];
 let currentPage=1;
 let loading=false;
 let currentLanguage=localStorage.getItem("minedex_language")||"en";
-
 const $=id=>document.getElementById(id);
 
-/* Theme Color Selector */
-
-const DEFAULT_THEME_COLOR="#6856d9";
+const DEFAULT_THEME_COLOR="#8067ed";
 const THEME_STORAGE_KEY="minedex_theme_color";
 
 function hexToRgb(hex){
- const value=hex.replace("#","");
- return {
-  r:parseInt(value.substring(0,2),16),
-  g:parseInt(value.substring(2,4),16),
-  b:parseInt(value.substring(4,6),16)
- };
+ const v=hex.replace("#","");
+ return {r:parseInt(v.slice(0,2),16),g:parseInt(v.slice(2,4),16),b:parseInt(v.slice(4,6),16)};
 }
-
 function darkenColor(hex,amount=.18){
  const {r,g,b}=hexToRgb(hex);
- const f=n=>Math.max(0,Math.round(n*(1-amount)));
- return "#"+[f(r),f(g),f(b)]
-  .map(n=>n.toString(16).padStart(2,"0")).join("");
+ return "#"+[r,g,b].map(n=>Math.max(0,Math.round(n*(1-amount))).toString(16).padStart(2,"0")).join("");
 }
-
 function applyThemeColor(color){
  if(!/^#[0-9a-fA-F]{6}$/.test(color))return;
-
- const dark=darkenColor(color);
  const {r,g,b}=hexToRgb(color);
-
  document.documentElement.style.setProperty("--purple",color);
- document.documentElement.style.setProperty("--dark",dark);
- document.documentElement.style.setProperty(
-  "--logo-glow",`rgba(${r},${g},${b},.5)`
- );
-
- const themeMeta=document.querySelector('meta[name="theme-color"]');
- if(themeMeta)themeMeta.content="#09090d";
-
- const picker=$("themeColorPicker");
- if(picker)picker.value=color;
-
+ document.documentElement.style.setProperty("--dark",darkenColor(color));
+ document.documentElement.style.setProperty("--glow",`rgba(${r},${g},${b},.25)`);
+ $("themeColorPicker").value=color;
  localStorage.setItem(THEME_STORAGE_KEY,color);
 }
-
 function initializeThemeColor(){
  const saved=localStorage.getItem(THEME_STORAGE_KEY);
- const color=saved&&/^#[0-9a-fA-F]{6}$/.test(saved)
-  ?saved:DEFAULT_THEME_COLOR;
-
- applyThemeColor(color);
+ applyThemeColor(saved&&/^#[0-9a-fA-F]{6}$/.test(saved)?saved:DEFAULT_THEME_COLOR);
 }
 
 const translations={
- fa:{
-  navServers:"سرورها",menuButton:"منو ▾",directory:"لیست سرورها",
-  allServers:"همه سرورهای جاوا",more:"بیشتر",contact:"ارتباط با ما",
-  eyebrow:"لیست سرورهای ماینکرفت جاوا",
-  heroTitle:"ماجراجویی بعدیت رو",heroHighlight:"پیدا کن.",
-  heroDescription:"سرورهای ماینکرفت جاوا رو پیدا کن، گیم مودهای سرورها رو ببین، وضعیت سرورها رو بررسی کن و جای بعدیت برای بازی رو انتخاب کن.",
-  explore:"دیدن سرورها",refresh:"رفرش سرورها",
-  statServers:"تعداد سرورها",statOnline:"سرورهای آنلاین",
-  statPlayers:"پلیرهای آنلاین",statModes:"گیم مودهای سرور",
-  serverHeading:"سرورهای ماینکرفت جاوا",
-  searchPlaceholder:"اسم سرور یا IP رو جست‌وجو کن...",
-  allModes:"همه گیم مودها",allStatus:"همه وضعیت‌ها",
-  online:"آنلاین",offline:"آفلاین",unknown:"نامشخص",
-  mostPlayers:"بیشترین پلیر",originalRanking:"رتبه اصلی",nameSort:"اسم سرور",
-  loadingServers:"سرورها دارن بارگذاری می‌شن...",
-  footerDescription:"مرجع سرورهای ماینکرفت جاوا. سرورهای جدید پیدا کن و ماجراجویی‌های تازه رو شروع کن.",
-  quickAccess:"دسترسی سریع",javaServers:"سرورهای جاوا",
-  comingSoon:"به‌زودی",unknownValue:"نامشخص",
-  noDescription:"برای این سرور دیسکریپشنی ثبت نشده.",
-  unknownModes:"گیم مود مشخص نیست",players:"پلیر",
-  version:"نسخه",ping:"پینگ",copyIP:"کپی IP",
-  viewDetails:"جزئیات سرور",copied:"IP کپی شد!",
-  copyFailed:"کپی کردن IP انجام نشد.",
-  noServers:"هیچ سروری پیدا نشد.",
-  previous:"قبلی",next:"بعدی",page:"صفحه",
-  serversFound:"سرور پیدا شد",javaServersFound:"سرور جاوا",
-  noJavaServers:"هیچ سرور جاوایی پیدا نشد. API باید برای سرورهای جاوا مقدار type=java رو برگردونه.",
-  loadError:"بارگذاری سرورها با مشکل مواجه شد.",
-  tryAgain:"تلاش دوباره",loading:"در حال بارگذاری...",
-  status:"وضعیت",ipAddress:"IP",maximumPlayers:"ظرفیت پلیر",
-  latency:"پینگ",description:"دیسکریپشن",gameModes:"گیم مودهای سرور",
-  notSpecified:"نامشخص",serverDetails:"جزئیات سرور",
-  playersUnknown:"نامشخص",onlineStatus:"آنلاین",
-  offlineStatus:"آفلاین",unknownStatus:"نامشخص",
-  resultLoading:"سرورها دارن بارگذاری می‌شن...",
-  unableToLoad:"بارگذاری سرورها ممکن نشد.",
-  allModesLabel:"همه گیم مودها",
-  themeColor:"رنگ اصلی سایت",resetColor:"رنگ پیش‌فرض"
- },
  en:{
-  navServers:"Servers",menuButton:"Menu ▾",directory:"SERVER DIRECTORY",
-  allServers:"All Java Servers",more:"MORE",contact:"Contact Us",
-  eyebrow:"MINECRAFT JAVA SERVER DIRECTORY",
-  heroTitle:"Find Your Next",heroHighlight:"Adventure.",
-  heroDescription:"Discover Minecraft Java Edition servers, explore their game modes, check server status and find your next place to play.",
-  explore:"Explore Servers",refresh:"Refresh Servers",
-  statServers:"JAVA SERVERS",statOnline:"ONLINE SERVERS",
-  statPlayers:"PLAYERS ONLINE",statModes:"GAME MODES",
-  serverHeading:"Minecraft Java Servers",
-  searchPlaceholder:"Search server name or IP...",
-  allModes:"All Game Modes",allStatus:"All Status",
-  online:"Online",offline:"Offline",unknown:"Unknown",
+  navServers:"Servers",navModes:"Game Modes",navGuides:"Guides",
+  directory:"SERVER DIRECTORY",allServers:"All Java Servers",popularServers:"Popular Servers",
+  more:"MORE",contact:"Contact Us",themeColor:"Website Accent Color",resetColor:"Reset Color",
+  eyebrow:"MINECRAFT JAVA SERVER DIRECTORY",heroTitle:"Find Your Next",heroHighlight:"Adventure.",
+  heroDescription:"Discover Minecraft Java Edition servers, explore game modes, check server status and find your next place to play.",
+  heroNote:"Discover. Connect. Play.",explore:"Explore Servers",refresh:"Refresh Servers",
+  statServers:"JAVA SERVERS",statOnline:"ONLINE SERVERS",statPlayers:"PLAYERS ONLINE",statModes:"GAME MODES",
+  featuredHeading:"Explore Minecraft",featuredSub:"Find your next favorite world",
+  featureOne:"Find your next server",featureOneSub:"Explore the Java server directory",
+  featureTwo:"Game Modes",featureTwoSub:"Find your play style",
+  featureThree:"Guides & Tips",featureThreeSub:"Start your adventure",
+  modesHeading:"Explore Game Modes",modesSub:"Choose the experience you enjoy",modeExplore:"Explore servers →",
+  serverHeading:"Minecraft Java Servers",searchPlaceholder:"Search server name or IP...",
+  allModes:"All Game Modes",allStatus:"All Status",online:"Online",offline:"Offline",unknown:"Unknown",
   mostPlayers:"Most Players",originalRanking:"Original Ranking",nameSort:"Name",
-  loadingServers:"Loading Java servers...",
-  footerDescription:"Minecraft Java Edition Server Directory. Find servers and discover new adventures.",
-  quickAccess:"Quick Access",javaServers:"Java Servers",
-  comingSoon:"Coming Soon",unknownValue:"Unknown",
-  noDescription:"No description available.",
-  unknownModes:"Unknown Game Modes",players:"Players",
-  version:"Version",ping:"Ping",copyIP:"Copy IP",
-  viewDetails:"View Details",copied:"IP copied!",
-  copyFailed:"Could not copy IP.",
-  noServers:"No servers found.",
-  previous:"Previous",next:"Next",page:"Page",
-  serversFound:"servers found",javaServersFound:"Java servers",
+  loadingServers:"Loading Java servers...",footerDescription:"Minecraft Java Edition Server Directory. Find servers and discover new adventures.",
+  quickAccess:"Quick Access",javaServers:"Java Servers",comingSoon:"Coming Soon",
+  guidesHeading:"Getting Started",guidesSub:"Helpful guides for your Minecraft journey",
+  guideOne:"How to Join a Server",guideOneSub:"Learn how to connect to a Minecraft Java server.",
+  guideTwo:"Minecraft Java Setup",guideTwoSub:"Get ready to explore multiplayer worlds.",
+  guideThree:"Find Your Game Mode",guideThreeSub:"Discover the style of gameplay you love.",
+  communityHeading:"Your next adventure starts here.",communitySub:"Explore servers, discover new communities and find your next favorite world.",
+  unknownValue:"Unknown",noDescription:"No description available.",unknownModes:"Unknown Game Modes",
+  players:"Players",version:"Version",ping:"Ping",copyIP:"Copy IP",viewDetails:"Details",
+  copied:"IP copied!",copyFailed:"Could not copy IP.",noServers:"No servers found.",
+  previous:"Previous",next:"Next",page:"Page",javaServersFound:"Java servers",
   noJavaServers:"No Java servers found. The API must provide type=java for Java servers.",
-  loadError:"Could not load servers.",
-  tryAgain:"Try Again",loading:"Loading...",
-  status:"Status",ipAddress:"IP",maximumPlayers:"Maximum Players",
-  latency:"Ping",description:"Description",gameModes:"Game Modes",
-  notSpecified:"Not specified",serverDetails:"Server Details",
-  playersUnknown:"Unknown",onlineStatus:"Online",
-  offlineStatus:"Offline",unknownStatus:"Unknown",
-  resultLoading:"Loading servers...",
-  unableToLoad:"Unable to load servers.",
-  allModesLabel:"All Game Modes",
-  themeColor:"Website Accent Color",resetColor:"Reset Color"
+  loadError:"Could not load servers.",tryAgain:"Try Again",loading:"Loading...",
+  status:"Status",ipAddress:"IP",maximumPlayers:"Maximum Players",latency:"Ping",
+  description:"Description",gameModes:"Game Modes",notSpecified:"Not specified",
+  serverDetails:"Server Details",playersUnknown:"Unknown",onlineStatus:"Online",
+  offlineStatus:"Offline",unknownStatus:"Unknown",resultLoading:"Loading servers...",
+  unableToLoad:"Unable to load servers.",login:"Login",accountDemo:"Account login will be available soon."
+ },
+ fa:{
+  navServers:"سرورها",navModes:"گیم مودها",navGuides:"راهنماها",
+  directory:"لیست سرورها",allServers:"همه سرورهای جاوا",popularServers:"سرورهای محبوب",
+  more:"بیشتر",contact:"ارتباط با ما",themeColor:"رنگ اصلی سایت",resetColor:"رنگ پیش‌فرض",
+  eyebrow:"مرجع سرورهای ماینکرفت جاوا",heroTitle:"ماجراجویی بعدیت رو",heroHighlight:"پیدا کن.",
+  heroDescription:"سرورهای ماینکرفت جاوا رو پیدا کن، گیم مودها رو بررسی کن و سرور موردعلاقه‌ات رو انتخاب کن.",
+  heroNote:"پیدا کن. وصل شو. بازی کن.",explore:"دیدن سرورها",refresh:"رفرش سرورها",
+  statServers:"تعداد سرورها",statOnline:"سرورهای آنلاین",statPlayers:"پلیرهای آنلاین",statModes:"گیم مودها",
+  featuredHeading:"دنیای ماینکرفت رو کشف کن",featuredSub:"دنیای بعدی موردعلاقه‌ات رو پیدا کن",
+  featureOne:"سرور بعدیت رو پیدا کن",featureOneSub:"سرورهای جاوا رو بررسی کن",
+  featureTwo:"گیم مودها",featureTwoSub:"سبک بازی موردعلاقه‌ات رو پیدا کن",
+  featureThree:"راهنما و آموزش",featureThreeSub:"ماجراجویی رو شروع کن",
+  modesHeading:"گیم مودها رو کشف کن",modesSub:"تجربه موردعلاقه‌ات رو انتخاب کن",modeExplore:"دیدن سرورها ←",
+  serverHeading:"سرورهای ماینکرفت جاوا",searchPlaceholder:"اسم سرور یا IP رو جست‌وجو کن...",
+  allModes:"همه گیم مودها",allStatus:"همه وضعیت‌ها",online:"آنلاین",offline:"آفلاین",unknown:"نامشخص",
+  mostPlayers:"بیشترین پلیر",originalRanking:"رتبه اصلی",nameSort:"اسم سرور",
+  loadingServers:"سرورها دارن بارگذاری می‌شن...",footerDescription:"مرجع سرورهای ماینکرفت جاوا. سرورهای جدید پیدا کن و ماجراجویی تازه‌ای شروع کن.",
+  quickAccess:"دسترسی سریع",javaServers:"سرورهای جاوا",comingSoon:"به‌زودی",
+  guidesHeading:"از اینجا شروع کن",guidesSub:"راهنماهای مفید برای ماینکرفت",
+  guideOne:"چطور وارد سرور بشیم؟",guideOneSub:"یاد بگیر چطور به سرورهای جاوا وصل بشی.",
+  guideTwo:"آماده‌سازی ماینکرفت جاوا",guideTwoSub:"برای ورود به دنیای چندنفره آماده شو.",
+  guideThree:"انتخاب گیم مود",guideThreeSub:"سبک بازی موردعلاقه‌ات رو پیدا کن.",
+  communityHeading:"ماجراجویی بعدیت از اینجا شروع می‌شه.",communitySub:"سرورها رو کشف کن و کامیونیتی جدید پیدا کن.",
+  unknownValue:"نامشخص",noDescription:"برای این سرور دیسکریپشنی ثبت نشده.",
+  unknownModes:"گیم مود نامشخص",players:"پلیر",version:"نسخه",ping:"پینگ",
+  copyIP:"کپی IP",viewDetails:"جزئیات",copied:"IP کپی شد!",copyFailed:"کپی IP انجام نشد.",
+  noServers:"سروری پیدا نشد.",previous:"قبلی",next:"بعدی",page:"صفحه",
+  javaServersFound:"سرور جاوا",noJavaServers:"هیچ سرور جاوایی پیدا نشد.",
+  loadError:"بارگذاری سرورها با مشکل مواجه شد.",tryAgain:"تلاش دوباره",loading:"در حال بارگذاری...",
+  status:"وضعیت",ipAddress:"IP",maximumPlayers:"ظرفیت پلیر",latency:"پینگ",
+  description:"دیسکریپشن",gameModes:"گیم مودها",notSpecified:"ثبت نشده",
+  serverDetails:"جزئیات سرور",playersUnknown:"نامشخص",onlineStatus:"آنلاین",
+  offlineStatus:"آفلاین",unknownStatus:"نامشخص",resultLoading:"سرورها در حال بارگذاری هستند...",
+  unableToLoad:"بارگذاری سرورها ممکن نشد.",login:"ورود",accountDemo:"ورود به حساب کاربری به‌زودی فعال می‌شه."
  }
 };
 
-function t(key){
- return translations[currentLanguage][key]||translations.en[key]||key;
-}
-
+function t(key){return translations[currentLanguage][key]||translations.en[key]||key}
 function applyLanguage(){
- const isFa=currentLanguage==="fa";
+ const fa=currentLanguage==="fa";
  document.documentElement.lang=currentLanguage;
- document.documentElement.dir=isFa?"rtl":"ltr";
- document.body.dir=currentLanguage==="fa"?"rtl":"ltr";
-
+ document.documentElement.dir=fa?"rtl":"ltr";
  document.querySelectorAll("[data-i18n]").forEach(el=>{
   const key=el.dataset.i18n;
   if(translations[currentLanguage][key])el.textContent=t(key);
  });
-
- document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{
-  el.placeholder=t(el.dataset.i18nPlaceholder);
- });
-
- $("languageButton").textContent=isFa?"EN":"FA";
+ document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>el.placeholder=t(el.dataset.i18nPlaceholder));
+ $("languageButton").textContent=fa?"EN":"FA";
+ $("loginButton").textContent=t("login");
  $("loadingText").textContent=t("loadingServers");
-
- const modeValue=$("modeFilter").value;
- $("modeFilter").innerHTML=`<option value="">${t("allModes")}</option>`;
- populateModes(modeValue);
-
+ const old=$("modeFilter").value;
+ populateModes(old);
  $("refreshButton").textContent=loading?t("loading"):t("refresh");
-
- if(allServers.length){
-  updateStats();
-  renderServers();
- }else if(!loading){
-  $("resultText").textContent=t("resultLoading");
- }
+ if(allServers.length){updateStats();renderServers()}
 }
-
 function toggleLanguage(){
  currentLanguage=currentLanguage==="fa"?"en":"fa";
  localStorage.setItem("minedex_language",currentLanguage);
@@ -611,71 +684,34 @@ function toggleLanguage(){
 }
 
 const MODE_NAMES={
- survival:"Survival",smp:"SMP",roleplay:"RolePlay",
- bedwars:"BedWars",skymine:"SkyMine",skyblock:"SkyBlock",
- parkour:"Parkour",arcade:"Arcade",lifesteal:"LifeSteal",
- practicepvp:"Practice PvP",kitpvp:"KitPvP",
+ survival:"Survival",smp:"SMP",roleplay:"RolePlay",bedwars:"BedWars",
+ skymine:"SkyMine",skyblock:"SkyBlock",parkour:"Parkour",arcade:"Arcade",
+ lifesteal:"LifeSteal",practicepvp:"Practice PvP",kitpvp:"KitPvP",
  prison:"Prison",creative:"Creative"
 };
-
-function text(v,f=t("unknownValue")){
- return v===null||v===undefined||v===""?f:String(v);
-}
-function number(v){
- if(v===null||v===undefined||v==="")return null;
- const n=Number(v);
- return Number.isFinite(n)?n:null;
-}
-function fmt(v){
- const n=number(v);
- return n===null?"—":n.toLocaleString(currentLanguage==="fa"?"fa-IR":"en-US");
-}
-function esc(v){
- return String(v??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
- }[c]));
-}
+function text(v,f=t("unknownValue")){return v===null||v===undefined||v===""?f:String(v)}
+function number(v){if(v===null||v===undefined||v==="")return null;const n=Number(v);return Number.isFinite(n)?n:null}
+function fmt(v){const n=number(v);return n===null?"—":n.toLocaleString(currentLanguage==="fa"?"fa-IR":"en-US")}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
 function unwrap(v){return v&&v.data!==undefined?v.data:v}
 
 function getModes(s){
  const v=s.gamemodes??s.game_modes??s.modes??[];
- if(Array.isArray(v)){
-  return v.map(x=>typeof x==="string"?x:x?.name||x?.title||"").filter(Boolean);
- }
- if(typeof v==="string"){
-  return v.split(/[,|]/).map(x=>x.trim()).filter(Boolean);
- }
- if(v&&typeof v==="object"){
-  return Object.entries(v)
-   .filter(([,x])=>x===true||(number(x)??0)>0)
-   .map(([k])=>k);
- }
+ if(Array.isArray(v))return v.map(x=>typeof x==="string"?x:x?.name||x?.title||"").filter(Boolean);
+ if(typeof v==="string")return v.split(/[,|]/).map(x=>x.trim()).filter(Boolean);
+ if(v&&typeof v==="object")return Object.entries(v).filter(([,x])=>x===true||(number(x)??0)>0).map(([k])=>k);
  return [];
 }
-
 function modeLabel(m){
  const k=String(m).toLowerCase().replace(/[^a-z0-9]/g,"");
  return MODE_NAMES[k]||(String(m).charAt(0).toUpperCase()+String(m).slice(1));
 }
-
-function getPlayers(s){
- return number(s.current_players??s.players?.online??s.players_online);
-}
-function getMax(s){
- return number(s.max_players??s.players?.max??s.maxPlayers);
-}
-function getIP(s){
- return text(s.address,text(s.ip,currentLanguage==="fa"?"IP ثبت نشده":"IP unavailable"));
-}
-function getVersion(s){
- return text(s.latest_version??s.version??s.minecraft_version);
-}
-function getLogo(s){
- return s.favicon||s.icon||s.logo||"";
-}
-function getLatency(s){
- return number(s.latest_latency??s.latency);
-}
+function getPlayers(s){return number(s.current_players??s.players?.online??s.players_online)}
+function getMax(s){return number(s.max_players??s.players?.max??s.maxPlayers)}
+function getIP(s){return text(s.address,text(s.ip,"IP unavailable"))}
+function getVersion(s){return text(s.latest_version??s.version??s.minecraft_version)}
+function getLogo(s){return s.favicon||s.icon||s.logo||""}
+function getLatency(s){return number(s.latest_latency??s.latency)}
 function getStatus(s){
  const latency=getLatency(s);
  if(latency!==null)return latency>=0?"online":"offline";
@@ -684,67 +720,42 @@ function getStatus(s){
  if(typeof s.online==="boolean")return s.online?"online":"offline";
  return "unknown";
 }
-function getDescription(s){
- return text(s.description,t("noDescription"));
-}
+function getDescription(s){return text(s.description,t("noDescription"))}
 
 async function fetchJSON(url){
- const r=await fetch(url,{
-  cache:"no-store",
-  headers:{"Accept":"application/json"}
- });
+ const r=await fetch(url,{cache:"no-store",headers:{"Accept":"application/json"}});
  if(!r.ok)throw new Error("API request failed: "+r.status);
  return unwrap(await r.json());
 }
 
 async function loadServers(){
  if(loading)return;
-
  loading=true;
  $("refreshButton").disabled=true;
  $("refreshButton").textContent=t("loading");
  $("serverGrid").innerHTML=`<div class="message">${t("loadingServers")}</div>`;
-
  try{
   const result=await fetchJSON(API_URL);
-  const list=Array.isArray(result)?result:
-   Array.isArray(result?.servers)?result.servers:[];
-
+  const list=Array.isArray(result)?result:Array.isArray(result?.servers)?result.servers:[];
   if(!list.length)throw new Error("The API returned an empty server list.");
-
   const enriched=await Promise.all(list.map(async s=>{
-   let detail=s;
-   if(s.id!==undefined&&s.id!==null){
-    try{
-     const d=await fetchJSON(DETAIL_URL+encodeURIComponent(s.id));
-     if(d&&typeof d==="object")detail={...s,...d};
-    }catch(e){
-     console.warn("Could not load server details",s.name,e);
-    }
-   }
-   return detail;
+   if(s.id===undefined||s.id===null)return s;
+   try{
+    const d=await fetchJSON(DETAIL_URL+encodeURIComponent(s.id));
+    return d&&typeof d==="object"?{...s,...d}:s;
+   }catch(e){console.warn("Could not load server details",s.name,e);return s}
   }));
-
-  allServers=enriched
-   .filter(s=>String(s.type||"").toLowerCase()==="java")
-   .map((s,i)=>({...s,originalIndex:i}));
-
+  allServers=enriched.filter(s=>String(s.type||"").toLowerCase()==="java").map((s,i)=>({...s,originalIndex:i}));
   updateStats();
   populateModes();
   applyFilters();
-
   if(!allServers.length){
    $("serverGrid").innerHTML=`<div class="message">${t("noJavaServers")}</div>`;
    $("resultText").textContent=t("noJavaServers");
   }
-
  }catch(e){
   console.error(e);
-  $("serverGrid").innerHTML=`
-   <div class="message">
-    ${t("loadError")}<br>${esc(e.message)}<br><br>
-    <button class="btn btn-light" onclick="loadServers()">${t("tryAgain")}</button>
-   </div>`;
+  $("serverGrid").innerHTML=`<div class="message">${t("loadError")}<br>${esc(e.message)}<br><br><button class="btn btn-light" onclick="loadServers()">${t("tryAgain")}</button></div>`;
   $("resultText").textContent=t("unableToLoad");
  }finally{
   loading=false;
@@ -759,9 +770,7 @@ function updateStats(){
  const online=allServers.filter(s=>getStatus(s)==="online");
  const players=allServers.reduce((a,s)=>a+(getPlayers(s)||0),0);
  const modes=new Set();
-
  allServers.forEach(s=>getModes(s).forEach(m=>modes.add(m.toLowerCase())));
-
  $("totalServers").textContent=fmt(allServers.length);
  $("onlineServers").textContent=fmt(online.length);
  $("totalPlayers").textContent=fmt(players);
@@ -772,21 +781,13 @@ function populateModes(previousValue=""){
  const el=$("modeFilter");
  const selected=previousValue||el.value;
  const modes=new Set();
-
  allServers.forEach(s=>getModes(s).forEach(m=>modes.add(m)));
-
  el.innerHTML=`<option value="">${t("allModes")}</option>`;
-
  [...modes].sort().forEach(m=>{
   const o=document.createElement("option");
-  o.value=m.toLowerCase();
-  o.textContent=modeLabel(m);
-  el.appendChild(o);
+  o.value=m.toLowerCase();o.textContent=modeLabel(m);el.appendChild(o);
  });
-
- if([...modes].some(m=>m.toLowerCase()===selected)){
-  el.value=selected;
- }
+ if([...modes].some(m=>m.toLowerCase()===selected))el.value=selected;
 }
 
 function applyFilters(){
@@ -794,90 +795,41 @@ function applyFilters(){
  const mode=$("modeFilter").value;
  const status=$("statusFilter").value;
  const sort=$("sortSelect").value;
-
  filteredServers=allServers.filter(s=>{
   const modes=getModes(s).map(x=>x.toLowerCase());
-
-  return (
-   (!q||text(s.name,"").toLowerCase().includes(q)||getIP(s).toLowerCase().includes(q))&&
-   (!mode||modes.includes(mode))&&
-   (!status||getStatus(s)===status)
-  );
+  return (!q||text(s.name,"").toLowerCase().includes(q)||getIP(s).toLowerCase().includes(q))
+   &&(!mode||modes.includes(mode))&&(!status||getStatus(s)===status);
  });
-
- if(sort==="players"){
-  filteredServers.sort((a,b)=>(getPlayers(b)??-1)-(getPlayers(a)??-1));
- }else if(sort==="name"){
-  filteredServers.sort((a,b)=>text(a.name,"").localeCompare(text(b.name,"")));
- }else{
-  filteredServers.sort((a,b)=>a.originalIndex-b.originalIndex);
- }
-
- currentPage=1;
- renderServers();
+ if(sort==="players")filteredServers.sort((a,b)=>(getPlayers(b)??-1)-(getPlayers(a)??-1));
+ else if(sort==="name")filteredServers.sort((a,b)=>text(a.name,"").localeCompare(text(b.name,"")));
+ else filteredServers.sort((a,b)=>a.originalIndex-b.originalIndex);
+ currentPage=1;renderServers();
 }
 
 function logoHTML(s){
  const logo=getLogo(s);
  const fallback=esc(text(s.name,"M").charAt(0).toUpperCase());
-
- if(logo){
-  return `<img class="server-logo" src="${esc(logo)}" alt="Server logo"
-   loading="lazy" referrerpolicy="no-referrer"
-   onerror="this.outerHTML='<div class=&quot;logo-fallback&quot;>${fallback}</div>'">`;
- }
-
+ if(logo)return `<img class="server-logo" src="${esc(logo)}" alt="Server logo" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=&quot;logo-fallback&quot;>${fallback}</div>'">`;
  return `<div class="logo-fallback">${fallback}</div>`;
 }
 
 function createCard(s,index){
- const status=getStatus(s);
- const players=getPlayers(s);
- const max=getMax(s);
- const latency=getLatency(s);
- const modes=getModes(s);
-
- const tags=modes.length
-  ?modes.slice(0,5).map(m=>`<span class="tag">${esc(modeLabel(m))}</span>`).join("")
-  :`<span class="tag">${t("unknownModes")}</span>`;
-
- const playerText=players===null
-  ?t("playersUnknown")
-  :`${fmt(players)} / ${max===null?"?":fmt(max)}`;
-
- const statusText=status==="online"
-  ?t("onlineStatus")
-  :status==="offline"
-   ?t("offlineStatus")
-   :t("unknownStatus");
-
- return `
- <article class="server">
-  <div class="server-head">
-   ${logoHTML(s)}
-   <div class="server-name">
-    <h3>${esc(text(s.name))}</h3>
-    <div class="server-ip">${esc(getIP(s))}</div>
-   </div>
+ const status=getStatus(s),players=getPlayers(s),max=getMax(s),latency=getLatency(s),modes=getModes(s);
+ const tags=modes.length?modes.slice(0,5).map(m=>`<span class="tag">${esc(modeLabel(m))}</span>`).join(""):`<span class="tag">${t("unknownModes")}</span>`;
+ const playerText=players===null?t("playersUnknown"):`${fmt(players)} / ${max===null?"?":fmt(max)}`;
+ const statusText=status==="online"?t("onlineStatus"):status==="offline"?t("offlineStatus"):t("unknownStatus");
+ return `<article class="server">
+  <div class="server-head">${logoHTML(s)}
+   <div class="server-name"><h3>${esc(text(s.name))}</h3><div class="server-ip">${esc(getIP(s))}</div></div>
    <div class="rank">#${index+1}</div>
   </div>
-
   <p class="description">${esc(getDescription(s))}</p>
-
   <div class="player-row">
-   <div class="status ${status}">
-    <span class="dot"></span>${statusText}
-   </div>
+   <div class="status ${status}"><span class="dot"></span>${statusText}</div>
    <div class="player-value">${esc(playerText)} ${t("players")}</div>
   </div>
-
   <div class="tags">${tags}</div>
-
-  <div class="server-meta">
-   <span>${t("version")}: ${esc(getVersion(s))}</span>
-   <span>${t("ping")}: ${latency===null?"—":latency+" ms"}</span>
-  </div>
-
+  <div class="server-meta"><span>${t("version")}: ${esc(getVersion(s))}</span><span>${t("ping")}: ${latency===null?"—":latency+" ms"}</span></div>
   <div class="card-actions">
    <button onclick="copyIP(${s.originalIndex})">${t("copyIP")}</button>
    <button class="details-btn" onclick="showDetails(${s.originalIndex})">${t("viewDetails")}</button>
@@ -887,226 +839,102 @@ function createCard(s,index){
 
 function renderServers(){
  const pages=Math.ceil(filteredServers.length/PAGE_SIZE);
-
  if(!filteredServers.length){
   $("serverGrid").innerHTML=`<div class="message">${t("noServers")}</div>`;
-  $("pagination").innerHTML="";
-  $("resultText").textContent=`0 ${t("serversFound")}`;
-  return;
+  $("pagination").innerHTML="";$("resultText").textContent=`0 ${t("javaServersFound")}`;return;
  }
-
  const start=(currentPage-1)*PAGE_SIZE;
-
- $("serverGrid").innerHTML=filteredServers
-  .slice(start,start+PAGE_SIZE)
-  .map((s,i)=>createCard(s,start+i))
-  .join("");
-
- $("resultText").textContent=
-  `${fmt(filteredServers.length)} ${t("javaServersFound")} · ${t("page")} ${fmt(currentPage)} ${currentLanguage==="fa"?"از":"of"} ${fmt(pages)}`;
-
+ $("serverGrid").innerHTML=filteredServers.slice(start,start+PAGE_SIZE).map((s,i)=>createCard(s,start+i)).join("");
+ $("resultText").textContent=`${fmt(filteredServers.length)} ${t("javaServersFound")} · ${t("page")} ${fmt(currentPage)} ${currentLanguage==="fa"?"از":"of"} ${fmt(pages)}`;
  renderPagination(pages);
 }
 
 function renderPagination(total){
  const c=$("pagination");
  if(total<=1){c.innerHTML="";return}
-
- let h=`
-  <button ${currentPage===1?"disabled":""} onclick="changePage(${currentPage-1})">
-   ${t("previous")}
-  </button>`;
-
- const a=Math.max(1,currentPage-2);
- const b=Math.min(total,currentPage+2);
-
- if(a>1){
-  h+='<button onclick="changePage(1)">1</button>';
-  if(a>2)h+="<span>...</span>";
- }
-
- for(let p=a;p<=b;p++){
-  h+=`<button class="${p===currentPage?"active":""}" onclick="changePage(${p})">${p}</button>`;
- }
-
- if(b<total){
-  if(b<total-1)h+="<span>...</span>";
-  h+=`<button onclick="changePage(${total})">${total}</button>`;
- }
-
- h+=`
-  <button ${currentPage===total?"disabled":""} onclick="changePage(${currentPage+1})">
-   ${t("next")}
-  </button>`;
-
+ let h=`<button ${currentPage===1?"disabled":""} onclick="changePage(${currentPage-1})">${t("previous")}</button>`;
+ const a=Math.max(1,currentPage-2),b=Math.min(total,currentPage+2);
+ if(a>1){h+='<button onclick="changePage(1)">1</button>';if(a>2)h+="<span>...</span>"}
+ for(let p=a;p<=b;p++)h+=`<button class="${p===currentPage?"active":""}" onclick="changePage(${p})">${p}</button>`;
+ if(b<total){if(b<total-1)h+="<span>...</span>";h+=`<button onclick="changePage(${total})">${total}</button>`}
+ h+=`<button ${currentPage===total?"disabled":""} onclick="changePage(${currentPage+1})">${t("next")}</button>`;
  c.innerHTML=h;
 }
-
 function changePage(p){
  const total=Math.ceil(filteredServers.length/PAGE_SIZE);
  if(p<1||p>total)return;
-
- currentPage=p;
- renderServers();
- $("servers").scrollIntoView({behavior:"smooth"});
+ currentPage=p;renderServers();$("servers").scrollIntoView({behavior:"smooth"});
 }
 
 async function copyIP(index){
  const s=allServers.find(x=>x.originalIndex===index);
  if(!s)return;
-
  try{
-  await navigator.clipboard.writeText(getIP(s));
-  feedback(t("copied"));
+  await navigator.clipboard.writeText(getIP(s));feedback(t("copied"));
  }catch{
-  const temp=document.createElement("textarea");
-  temp.value=getIP(s);
-  document.body.appendChild(temp);
-  temp.select();
-
-  try{
-   document.execCommand("copy");
-   feedback(t("copied"));
-  }catch{
-   feedback(t("copyFailed"));
-  }
-
+  const temp=document.createElement("textarea");temp.value=getIP(s);
+  document.body.appendChild(temp);temp.select();
+  try{document.execCommand("copy");feedback(t("copied"))}catch{feedback(t("copyFailed"))}
   temp.remove();
  }
 }
-
 function feedback(msg){
- const old=$("copyFeedback");
- if(old)old.remove();
-
- const b=document.createElement("div");
- b.id="copyFeedback";
- b.textContent=msg;
-
- Object.assign(b.style,{
-  position:"fixed",bottom:"22px",left:"50%",
-  transform:"translateX(-50%)",background:"var(--dark)",
-  color:"#fff",padding:"12px 18px",borderRadius:"8px",
-  fontSize:"13px",zIndex:"200"
- });
-
- document.body.appendChild(b);
- setTimeout(()=>b.remove(),1800);
+ const old=$("copyFeedback");if(old)old.remove();
+ const b=document.createElement("div");b.id="copyFeedback";b.textContent=msg;
+ Object.assign(b.style,{position:"fixed",bottom:"22px",left:"50%",transform:"translateX(-50%)",background:"var(--dark)",color:"#fff",padding:"12px 18px",borderRadius:"8px",fontSize:"13px",zIndex:"200"});
+ document.body.appendChild(b);setTimeout(()=>b.remove(),1800);
 }
 
 function showDetails(index){
- const s=allServers.find(x=>x.originalIndex===index);
- if(!s)return;
-
- const modes=getModes(s);
- const players=getPlayers(s);
- const max=getMax(s);
- const latency=getLatency(s);
- const status=getStatus(s);
-
- const statusText=status==="online"
-  ?t("onlineStatus")
-  :status==="offline"
-   ?t("offlineStatus")
-   :t("unknownStatus");
-
+ const s=allServers.find(x=>x.originalIndex===index);if(!s)return;
+ const modes=getModes(s),players=getPlayers(s),max=getMax(s),latency=getLatency(s),status=getStatus(s);
+ const statusText=status==="online"?t("onlineStatus"):status==="offline"?t("offlineStatus"):t("unknownStatus");
  const rows=[
-  [t("status"),statusText],
-  [t("ipAddress"),getIP(s)],
+  [t("status"),statusText],[t("ipAddress"),getIP(s)],
   [t("players"),players===null?t("playersUnknown"):fmt(players)],
   [t("maximumPlayers"),max===null?t("playersUnknown"):fmt(max)],
-  [t("version"),getVersion(s)],
-  [t("latency"),latency===null?t("playersUnknown"):latency+" ms"]
+  [t("version"),getVersion(s)],[t("latency"),latency===null?t("playersUnknown"):latency+" ms"]
  ];
-
- $("modalContent").innerHTML=`
-  <h2>${t("serverDetails")}</h2>
-
-  <div class="modal-server-head">
-   ${logoHTML(s)}
-   <div>
-    <h3>${esc(text(s.name))}</h3>
-    <div class="server-ip">${esc(getIP(s))}</div>
-   </div>
-  </div>
-
-  ${rows.map(([k,v])=>`
-   <div class="detail-row">
-    <span>${esc(k)}</span>
-    <span>${esc(v)}</span>
-   </div>
-  `).join("")}
-
+ $("modalContent").innerHTML=`<h2>${t("serverDetails")}</h2>
+  <div class="modal-server-head">${logoHTML(s)}<div><h3>${esc(text(s.name))}</h3><div class="server-ip">${esc(getIP(s))}</div></div></div>
+  ${rows.map(([k,v])=>`<div class="detail-row"><span>${esc(k)}</span><span>${esc(v)}</span></div>`).join("")}
   <h3 style="font-size:14px;margin:20px 0 10px">${t("description")}</h3>
-  <p style="font-size:12px;color:var(--muted);line-height:1.8">
-   ${esc(getDescription(s))}
-  </p>
-
+  <p style="font-size:12px;color:var(--muted);line-height:1.8">${esc(getDescription(s))}</p>
   <h3 style="font-size:14px;margin:20px 0 10px">${t("gameModes")}</h3>
-
-  <div class="modal-tags">
-   ${modes.length
-    ?modes.map(m=>`<span>${esc(modeLabel(m))}</span>`).join("")
-    :`<span>${t("notSpecified")}</span>`}
-  </div>
-
-  <button class="btn btn-primary" onclick="copyIP(${s.originalIndex})">
-   ${t("copyIP")}
-  </button>
- `;
-
+  <div class="modal-tags">${modes.length?modes.map(m=>`<span>${esc(modeLabel(m))}</span>`).join(""):`<span>${t("notSpecified")}</span>`}</div>
+  <button class="btn btn-primary" onclick="copyIP(${s.originalIndex})">${t("copyIP")}</button>`;
  $("serverModal").classList.add("show");
 }
-
-function closeModal(){
- $("serverModal").classList.remove("show");
-}
-
-/* Event listeners */
+function closeModal(){$("serverModal").classList.remove("show")}
 
 $("languageButton").addEventListener("click",toggleLanguage);
-
-$("themeColorPicker").addEventListener("input",e=>{
- applyThemeColor(e.target.value);
-});
-
-$("resetThemeColor").addEventListener("click",()=>{
- applyThemeColor(DEFAULT_THEME_COLOR);
-});
-
-$("menuButton").addEventListener("click",()=>{
- $("dropdown").classList.toggle("show");
-});
-
+$("themeColorPicker").addEventListener("input",e=>applyThemeColor(e.target.value));
+$("resetThemeColor").addEventListener("click",()=>applyThemeColor(DEFAULT_THEME_COLOR));
+$("menuButton").addEventListener("click",()=>$("dropdown").classList.toggle("show"));
 document.addEventListener("click",e=>{
- if(
-  !$("menuButton").contains(e.target)&&
-  !$("dropdown").contains(e.target)
- ){
-  $("dropdown").classList.remove("show");
- }
+ if(!$("menuButton").contains(e.target)&&!$("dropdown").contains(e.target))$("dropdown").classList.remove("show");
 });
-
-$("dropdown").querySelectorAll("a").forEach(link=>{
- link.addEventListener("click",()=>$("dropdown").classList.remove("show"));
-});
-
+$("dropdown").querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>$("dropdown").classList.remove("show")));
 $("searchInput").addEventListener("input",applyFilters);
 $("modeFilter").addEventListener("change",applyFilters);
 $("statusFilter").addEventListener("change",applyFilters);
 $("sortSelect").addEventListener("change",applyFilters);
 $("refreshButton").addEventListener("click",loadServers);
 $("modalClose").addEventListener("click",closeModal);
+$("serverModal").addEventListener("click",e=>{if(e.target===$("serverModal"))closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
 
-$("serverModal").addEventListener("click",e=>{
- if(e.target===$("serverModal"))closeModal();
+$("loginButton").addEventListener("click",()=>{
+ feedback(t("accountDemo"));
 });
 
-document.addEventListener("keydown",e=>{
- if(e.key==="Escape")closeModal();
+document.querySelectorAll(".mode-card").forEach(card=>{
+ card.addEventListener("click",()=>{
+  const mode=card.dataset.mode;
+  const option=[...$("modeFilter").options].find(o=>o.value===mode);
+  if(option){$("modeFilter").value=mode;applyFilters()}
+ });
 });
-
-/* Start */
 
 initializeThemeColor();
 applyLanguage();
