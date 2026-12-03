@@ -3,41 +3,34 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#ffffff">
-<title>MINEDEX</title>
-
+<meta name="theme-color" content="#6856d9">
+<title>MineDex</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 :root{
- --purple:#6856d9;--dark:#5141b8;--text:#252936;--muted:#858b99;
- --border:#e7e9ee;--soft:#f7f6fc;--green:#16834a;--red:#c13b45;
- --bg:#fff;--surface:#fff;--input:#fff;--logo-glow:rgba(104,86,217,.5);
-}
-body.dark{
- --text:#f1f0f7;--muted:#a3a5b2;--border:#292932;
- --soft:#17171f;--bg:#09090d;--surface:#111117;--input:#111117;
- --green:#48c987;--red:#ff6975;--logo-glow:rgba(104,86,217,.5);
+ --purple:#6856d9;--dark:#5141b8;--text:#252936;
+ --muted:#858b99;--border:#e7e9ee;--soft:#f7f6fc;
+ --green:#16834a;--red:#c13b45;--logo-glow:rgba(104,86,217,.5);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;transition:background .2s,color .2s}
+body{margin:0;background:#fff;color:var(--text);font-family:Arial,sans-serif}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 a{text-decoration:none;color:inherit}
 .wrap{width:min(1150px,94%);margin:auto}
-header{height:75px;border-bottom:1px solid var(--border);background:var(--surface);position:sticky;top:0;z-index:20}
+header{height:75px;border-bottom:1px solid var(--border);background:#fff;position:sticky;top:0;z-index:20}
 .header-inner{height:100%;display:flex;align-items:center;justify-content:space-between}
 .brand,.footer-brand{display:flex;align-items:center;gap:10px;color:var(--purple);font-size:23px;font-weight:900;letter-spacing:2px}
 .brand img{width:39px;height:39px;object-fit:contain}
-.brand img,.footer-brand img,.loader-logo{filter:drop-shadow(0 0 7px var(--logo-glow));transition:filter .2s}
+.brand img,.footer-brand img,.loader-logo{filter:drop-shadow(0 0 7px var(--logo-glow))}
 nav{display:flex;align-items:center;gap:12px;font-size:13px}
 nav>a:hover{color:var(--purple)}
 .menu{position:relative}
-.menu-btn,.lang-btn,.theme-btn,.login-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);padding:10px 12px;border-radius:8px}
-.lang-btn{color:var(--purple);font-weight:bold;min-width:45px}
-.login-btn{background:var(--purple);color:white;border-color:var(--purple);font-weight:bold}
-.dropdown{display:none;position:absolute;inset-inline-end:0;top:44px;width:245px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px;z-index:30;box-shadow:0 12px 30px #0001}
+.menu-btn,.lang-btn{border:1px solid var(--border);background:white;padding:10px 14px;border-radius:8px}
+.lang-btn{color:var(--purple);font-weight:bold;min-width:48px}
+.dropdown{display:none;position:absolute;inset-inline-end:0;top:44px;width:245px;background:white;border:1px solid var(--border);border-radius:10px;padding:8px;z-index:30;box-shadow:0 12px 30px #0001}
 .dropdown.show{display:block}
 .dropdown a{display:block;padding:11px;border-radius:7px;font-size:12px}
 .dropdown a:hover{background:var(--soft);color:var(--purple)}
@@ -46,8 +39,16 @@ nav>a:hover{color:var(--purple)}
 .theme-settings{padding:10px 11px}
 .theme-settings-title{color:var(--muted);font-size:11px;margin-bottom:10px}
 .theme-color-row{display:flex;align-items:center;gap:9px}
-#themeColorPicker{width:42px;height:34px;padding:2px;border:1px solid var(--border);border-radius:7px;background:var(--surface);cursor:pointer}
+#themeColorPicker{width:42px;height:34px;padding:2px;border:1px solid var(--border);border-radius:7px;background:white;cursor:pointer}
 #resetThemeColor{flex:1;border:1px solid var(--border);background:var(--soft);color:var(--purple);border-radius:7px;padding:9px 7px;font-size:11px}
+#monoButton{width:100%;margin-top:9px;border:1px solid var(--border);background:var(--soft);color:var(--text);border-radius:7px;padding:9px;font-size:11px}
+.auth-area{display:flex;align-items:center;gap:8px}
+.auth-btn{border:0;background:var(--purple);color:white;padding:10px 13px;border-radius:8px;font-size:12px;font-weight:bold}
+.auth-btn:hover{background:var(--dark)}
+.user-chip{display:none;align-items:center;gap:8px;border:1px solid var(--border);border-radius:9px;padding:5px 8px;max-width:180px}
+.user-chip img{width:29px;height:29px;border-radius:50%;object-fit:cover}
+.user-chip span{font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.user-chip button{border:0;background:var(--soft);border-radius:6px;padding:7px;font-size:10px}
 .hero{padding:48px 0 25px}
 .eyebrow{color:var(--purple);font-size:12px;font-weight:bold;letter-spacing:2px}
 .hero h1{font-size:40px;margin:12px 0}
@@ -65,11 +66,11 @@ nav>a:hover{color:var(--purple)}
 .section-title h2{margin:0;font-size:22px}
 .section-title p{margin:5px 0 0;color:var(--muted);font-size:12px}
 .tools{display:flex;gap:10px;margin:18px 0;flex-wrap:wrap}
-.tools input,.tools select{padding:12px;border:1px solid var(--border);border-radius:8px;background:var(--input);color:var(--text);outline:none}
+.tools input,.tools select{padding:12px;border:1px solid var(--border);border-radius:8px;background:#fff;outline:none}
 .tools input{flex:1;min-width:190px}
 .tools input:focus,.tools select:focus{border-color:var(--purple)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.server{border:1px solid var(--border);border-radius:11px;padding:16px;background:var(--surface);min-width:0;transition:.2s}
+.server{border:1px solid var(--border);border-radius:11px;padding:16px;background:white;min-width:0;transition:.2s}
 .server:hover{border-color:var(--purple);box-shadow:0 7px 22px #0000000d;transform:translateY(-2px)}
 .server-head{display:flex;align-items:center;gap:12px}
 .server-logo,.logo-fallback{width:48px;height:48px;border:1px solid var(--border);border-radius:9px;background:var(--soft);flex-shrink:0}
@@ -90,19 +91,19 @@ nav>a:hover{color:var(--purple)}
 .tag{background:var(--soft);color:var(--dark);border-radius:5px;padding:5px 8px;font-size:10px}
 .server-meta{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin:10px 0}
 .card-actions{display:flex;gap:8px;margin-top:13px}
-.card-actions button{flex:1;border:1px solid var(--border);border-radius:7px;background:var(--surface);color:var(--text);padding:9px;font-size:11px}
+.card-actions button{flex:1;border:1px solid var(--border);border-radius:7px;background:white;padding:9px;font-size:11px}
 .card-actions button:hover{border-color:var(--purple);color:var(--purple)}
 .card-actions .details-btn{background:var(--purple);color:white;border-color:var(--purple)}
 .pager{display:flex;justify-content:center;align-items:center;gap:8px;margin:25px 0 40px;flex-wrap:wrap}
-.pager button{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:7px;padding:9px 13px;font-size:12px}
+.pager button{border:1px solid var(--border);background:white;border-radius:7px;padding:9px 13px;font-size:12px}
 .pager button.active{background:var(--purple);color:white;border-color:var(--purple)}
 .pager button:disabled{opacity:.4;cursor:not-allowed}
 .message{padding:40px 15px;text-align:center;color:var(--muted);border:1px dashed var(--border);border-radius:10px;grid-column:1/-1;font-size:13px;line-height:1.8}
 .beta{display:inline-block;color:var(--purple);background:var(--soft);border:1px solid var(--border);border-radius:5px;padding:6px 9px;font-size:10px;font-weight:bold;letter-spacing:1px}
 .modal-backdrop{display:none;position:fixed;inset:0;background:#17142699;z-index:50;align-items:center;justify-content:center;padding:16px}
 .modal-backdrop.show{display:flex}
-.modal{background:var(--surface);border:1px solid var(--border);border-radius:13px;width:min(620px,100%);max-height:88vh;overflow:auto;padding:23px;position:relative}
-.modal-close{position:absolute;inset-inline-end:15px;top:12px;border:0;background:var(--soft);color:var(--text);border-radius:7px;padding:7px 11px}
+.modal{background:white;border-radius:13px;width:min(620px,100%);max-height:88vh;overflow:auto;padding:23px;position:relative}
+.modal-close{position:absolute;inset-inline-end:15px;top:12px;border:0;background:var(--soft);border-radius:7px;padding:7px 11px}
 .modal-server-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
 .modal-server-head h3{margin:0 0 5px}
 .detail-row{padding:11px 0;border-bottom:1px solid var(--border);font-size:12px;display:flex;justify-content:space-between;gap:15px}
@@ -110,18 +111,22 @@ nav>a:hover{color:var(--purple)}
 .detail-row span:last-child{text-align:end;overflow-wrap:anywhere}
 .modal-tags{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0}
 .modal-tags span{font-size:11px;background:var(--soft);color:var(--purple);padding:7px 9px;border-radius:6px}
-.comments-area{border-top:1px solid var(--border);margin-top:24px;padding-top:18px}
-.comments-area h3{font-size:16px}
-.comment-form textarea{width:100%;min-height:85px;resize:vertical;padding:12px;border:1px solid var(--border);border-radius:8px;background:var(--input);color:var(--text);margin:8px 0;outline:none}
+.community{border-top:1px solid var(--border);margin-top:22px;padding-top:18px}
+.community h3{font-size:16px;margin:0 0 12px}
+.vote-row{display:flex;align-items:center;gap:10px;margin:12px 0}
+.vote-btn{border:1px solid var(--border);background:var(--soft);border-radius:8px;padding:9px 13px;color:var(--text)}
+.vote-btn:hover{border-color:var(--purple);color:var(--purple)}
+.vote-count{font-size:12px;color:var(--muted)}
+.comment-form textarea{width:100%;min-height:85px;resize:vertical;border:1px solid var(--border);border-radius:8px;padding:11px;outline:none;font-size:12px;background:white;color:var(--text)}
 .comment-form textarea:focus{border-color:var(--purple)}
-.comment-item{border:1px solid var(--border);border-radius:8px;padding:12px;margin:9px 0}
-.comment-user{font-size:12px;font-weight:bold;color:var(--purple);margin-bottom:7px}
-.comment-content{font-size:13px;line-height:1.7;overflow-wrap:anywhere}
-.comment-date{font-size:10px;color:var(--muted);margin-top:7px}
-.vote-row{display:flex;align-items:center;gap:10px;margin:15px 0}
-.vote-button{background:var(--soft);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:10px 14px}
-.vote-button:hover{border-color:var(--purple);color:var(--purple)}
-.auth-note{font-size:12px;color:var(--muted);line-height:1.7;margin:10px 0}
+.comment-form button{margin-top:8px}
+.comment{border:1px solid var(--border);border-radius:8px;padding:11px;margin:9px 0}
+.comment-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.comment-head img{width:27px;height:27px;border-radius:50%;object-fit:cover}
+.comment-head strong{font-size:11px}
+.comment-head small{color:var(--muted);font-size:10px}
+.comment p{font-size:12px;line-height:1.7;margin:0;overflow-wrap:anywhere}
+.login-note{font-size:11px;color:var(--muted);line-height:1.7}
 footer{border-top:1px solid var(--border);margin-top:45px;padding:30px 0 20px}
 .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:25px}
 .footer-brand{font-size:20px}
@@ -133,27 +138,37 @@ footer p{font-size:11px;color:var(--muted);line-height:1.8}
 .social svg{width:23px;height:23px;fill:var(--purple)}
 .social small{display:block;color:var(--muted);font-size:9px;margin-top:3px}
 .copyright{border-top:1px solid var(--border);margin-top:25px;padding-top:18px;text-align:center;color:var(--muted);font-size:11px}
-#loader{position:fixed;inset:0;background:var(--bg);z-index:100;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:15px;transition:opacity .3s}
+#loader{position:fixed;inset:0;background:white;z-index:100;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:15px;transition:opacity .3s}
 .loader-logo{width:105px;height:105px;object-fit:contain}
 .loader-title{font-size:27px;font-weight:900;letter-spacing:4px;color:var(--purple)}
-.loader-line{width:130px;height:3px;background:var(--border);border-radius:5px;overflow:hidden}
+.loader-line{width:130px;height:3px;background:#eee;border-radius:5px;overflow:hidden}
 .loader-line:after{content:"";display:block;width:45%;height:100%;background:var(--purple);animation:load 1s infinite}
 @keyframes load{from{transform:translateX(-100%)}to{transform:translateX(300%)}}
 [dir="rtl"] .hero h1,[dir="rtl"] .hero p{text-align:right}
-[dir="rtl"] .dropdown,[dir="ltr"] .dropdown{inset-inline-end:0;inset-inline-start:auto}
 [dir="rtl"] .detail-row span:last-child{text-align:left}
 [dir="ltr"] .detail-row span:last-child{text-align:right}
-@media(max-width:750px){nav{gap:7px}.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.footer-grid{grid-template-columns:1fr 1fr}.hero h1{font-size:32px}}
-@media(max-width:500px){nav>a{display:none}.tools{display:grid;grid-template-columns:1fr}.tools input,.tools select{width:100%}.footer-grid{grid-template-columns:1fr}.hero h1{font-size:29px}.brand{font-size:18px}.login-btn,.theme-btn{padding:9px 8px;font-size:11px}}
+body.monochrome{--purple:#222;--dark:#000;--logo-glow:rgba(0,0,0,.25)}
+body.monochrome .btn-primary,body.monochrome .details-btn,body.monochrome .pager button.active{background:#222;border-color:#222}
+body.monochrome .beta,body.monochrome .tag{color:#222}
+@media(max-width:750px){
+ nav{gap:7px}.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}
+ .footer-grid{grid-template-columns:1fr 1fr}.hero h1{font-size:32px}
+ .user-chip{max-width:120px}.brand{font-size:18px}
+}
+@media(max-width:450px){
+ .tools{display:grid;grid-template-columns:1fr}.tools input,.tools select{width:100%}
+ .footer-grid{grid-template-columns:1fr}.hero h1{font-size:29px}
+ nav>a{display:none}.auth-btn{padding:9px;font-size:11px}
+}
 </style>
 </head>
-
 <body>
+
 <div id="loader">
  <img src="logo.png" class="loader-logo" alt="MINEDEX" onerror="this.style.display='none'">
  <div class="loader-title">MINEDEX</div>
  <div class="loader-line"></div>
- <small id="loadingText" style="color:var(--muted)">Loading Java servers...</small>
+ <small id="loadingText" style="color:#858b99">Loading Java servers...</small>
 </div>
 
 <header>
@@ -161,9 +176,15 @@ footer p{font-size:11px;color:var(--muted);line-height:1.8}
   <a class="brand" href="#"><img src="logo.png" alt="MINEDEX">MINEDEX</a>
   <nav>
    <a href="#servers" data-i18n="navServers">Servers</a>
-   <button class="theme-btn" id="themeButton" aria-label="Toggle theme">☾</button>
+   <div class="auth-area">
+    <button class="auth-btn" id="loginButton">Login with Discord</button>
+    <div class="user-chip" id="userChip">
+     <img id="userAvatar" src="" alt="Avatar">
+     <span id="userName"></span>
+     <button id="logoutButton">Logout</button>
+    </div>
+   </div>
    <button class="lang-btn" id="languageButton">FA</button>
-   <button class="login-btn" id="loginButton">Login with Discord</button>
    <div class="menu">
     <button class="menu-btn" id="menuButton" data-i18n="menuButton">Menu ▾</button>
     <div class="dropdown" id="dropdown">
@@ -179,6 +200,7 @@ footer p{font-size:11px;color:var(--muted);line-height:1.8}
        <input type="color" id="themeColorPicker" value="#6856d9">
        <button id="resetThemeColor" data-i18n="resetColor">Reset Color</button>
       </div>
+      <button id="monoButton">Black & White: Off</button>
      </div>
     </div>
    </div>
@@ -249,7 +271,7 @@ footer p{font-size:11px;color:var(--muted);line-height:1.8}
     </div>
    </div>
   </div>
-  <div class="copyright">© 2026 MINEDEX · BETA VERSION<br><br>Created by Pooya Khodabkhsh</div>
+  <div class="copyright">© 2026 MINEDEX · BETA VERSION<br>Created by Pooya Khodabkhsh</div>
  </div>
 </footer>
 
@@ -263,132 +285,114 @@ footer p{font-size:11px;color:var(--muted);line-height:1.8}
 <script>
 "use strict";
 
-/* API */
+/* Supabase configuration */
+const SUPABASE_URL="https://szgokowkhwwowofqzikd.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_b71bKxEp9eFMwadMe3WoA_Tp2tn1CB";
+const SITE_URL="https://resurect63.github.io/minedex/";
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+
 const API_URL="https://mctracker.ir/api/servers";
 const DETAIL_URL="https://mctracker.ir/api/server/";
 const PAGE_SIZE=10;
 
-/* Supabase */
-const SUPABASE_URL="https://szgokowkhwwowofqzikd.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY="sb_publishable_b71kBMxEp9eFMwadMe3WoA_Tp2tn1CB";
-const SITE_URL="https://resurect63.github.io/minedex/";
-const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
-
-let currentUser=null;
-let currentProfile=null;
-let currentServer=null;
-let allServers=[];
-let filteredServers=[];
-let currentPage=1;
-let loading=false;
+let allServers=[],filteredServers=[],currentPage=1,loading=false;
 let currentLanguage=localStorage.getItem("minedex_language")||"en";
-
+let currentUser=null,currentProfile=null,currentServer=null;
 const $=id=>document.getElementById(id);
 
-/* Theme color */
 const DEFAULT_THEME_COLOR="#6856d9";
 const THEME_STORAGE_KEY="minedex_theme_color";
 
 function hexToRgb(hex){
- const value=hex.replace("#","");
- return {r:parseInt(value.substring(0,2),16),g:parseInt(value.substring(2,4),16),b:parseInt(value.substring(4,6),16)};
+ const v=hex.replace("#","");
+ return {r:parseInt(v.slice(0,2),16),g:parseInt(v.slice(2,4),16),b:parseInt(v.slice(4,6),16)};
 }
 function darkenColor(hex,amount=.18){
  const {r,g,b}=hexToRgb(hex);
- const f=n=>Math.max(0,Math.round(n*(1-amount)));
- return "#"+[f(r),f(g),f(b)].map(n=>n.toString(16).padStart(2,"0")).join("");
+ return "#"+[r,g,b].map(n=>Math.max(0,Math.round(n*(1-amount))).toString(16).padStart(2,"0")).join("");
 }
 function applyThemeColor(color){
  if(!/^#[0-9a-fA-F]{6}$/.test(color))return;
- const dark=darkenColor(color),{r,g,b}=hexToRgb(color);
+ const {r,g,b}=hexToRgb(color);
  document.documentElement.style.setProperty("--purple",color);
- document.documentElement.style.setProperty("--dark",dark);
+ document.documentElement.style.setProperty("--dark",darkenColor(color));
  document.documentElement.style.setProperty("--logo-glow",`rgba(${r},${g},${b},.5)`);
  const meta=document.querySelector('meta[name="theme-color"]');
  if(meta)meta.content=color;
- if($("themeColorPicker"))$("themeColorPicker").value=color;
+ $("themeColorPicker").value=color;
  localStorage.setItem(THEME_STORAGE_KEY,color);
 }
 function initializeThemeColor(){
- const saved=localStorage.getItem(THEME_STORAGE_KEY);
- applyThemeColor(saved&&/^#[0-9a-fA-F]{6}$/.test(saved)?saved:DEFAULT_THEME_COLOR);
+ applyThemeColor(localStorage.getItem(THEME_STORAGE_KEY)||DEFAULT_THEME_COLOR);
+}
+function toggleMonochrome(){
+ document.body.classList.toggle("monochrome");
+ const enabled=document.body.classList.contains("monochrome");
+ localStorage.setItem("minedex_monochrome",enabled?"1":"0");
+ $("monoButton").textContent=enabled?"Black & White: On":"Black & White: Off";
+}
+function initializeMonochrome(){
+ if(localStorage.getItem("minedex_monochrome")==="1")document.body.classList.add("monochrome");
+ $("monoButton").textContent=document.body.classList.contains("monochrome")?"Black & White: On":"Black & White: Off";
 }
 
-/* Light / dark mode */
-function setTheme(mode){
- document.body.classList.toggle("dark",mode==="dark");
- localStorage.setItem("minedex_theme",mode);
- $("themeButton").textContent=mode==="dark"?"☀":"☾";
-}
-function initializeTheme(){
- setTheme(localStorage.getItem("minedex_theme")||"light");
-}
-$("themeButton").addEventListener("click",()=>{
- setTheme(document.body.classList.contains("dark")?"light":"dark");
-});
-
-/* Language */
 const translations={
  fa:{
-  navServers:"سرورها",menuButton:"منو ▾",directory:"لیست سرورها",allServers:"همه سرورهای جاوا",more:"بیشتر",contact:"ارتباط با ما",
-  eyebrow:"لیست سرورهای ماینکرفت جاوا",heroTitle:"ماجراجویی بعدیت رو",heroHighlight:"پیدا کن.",
-  heroDescription:"سرورهای ماینکرفت جاوا رو پیدا کن، گیم مودهای سرورها رو ببین، وضعیت سرورها رو بررسی کن و جای بعدیت برای بازی رو انتخاب کن.",
-  explore:"دیدن سرورها",refresh:"رفرش سرورها",statServers:"تعداد سرورها",statOnline:"سرورهای آنلاین",statPlayers:"پلیرهای آنلاین",statModes:"گیم مودهای سرور",
-  serverHeading:"سرورهای ماینکرفت جاوا",searchPlaceholder:"اسم سرور یا IP رو جست‌وجو کن...",allModes:"همه گیم مودها",allStatus:"همه وضعیت‌ها",
-  online:"آنلاین",offline:"آفلاین",unknown:"نامشخص",mostPlayers:"بیشترین پلیر",originalRanking:"رتبه اصلی",nameSort:"اسم سرور",
-  loadingServers:"سرورها دارن بارگذاری می‌شن...",footerDescription:"مرجع سرورهای ماینکرفت جاوا. سرورهای جدید پیدا کن و ماجراجویی‌های تازه رو شروع کن.",
-  quickAccess:"دسترسی سریع",javaServers:"سرورهای جاوا",comingSoon:"به‌زودی",unknownValue:"نامشخص",
-  noDescription:"برای این سرور دیسکریپشنی ثبت نشده.",unknownModes:"گیم مود مشخص نیست",players:"پلیر",version:"نسخه",ping:"پینگ",
-  copyIP:"کپی IP",viewDetails:"جزئیات سرور",copied:"IP کپی شد!",copyFailed:"کپی کردن IP انجام نشد.",
-  noServers:"هیچ سروری پیدا نشد.",previous:"قبلی",next:"بعدی",page:"صفحه",serversFound:"سرور پیدا شد",javaServersFound:"سرور جاوا",
-  noJavaServers:"هیچ سرور جاوایی پیدا نشد. API باید برای سرورهای جاوا مقدار type=java رو برگردونه.",
-  loadError:"بارگذاری سرورها با مشکل مواجه شد.",tryAgain:"تلاش دوباره",loading:"در حال بارگذاری...",
-  status:"وضعیت",ipAddress:"IP",maximumPlayers:"ظرفیت پلیر",latency:"پینگ",description:"دیسکریپشن",gameModes:"گیم مودهای سرور",
-  notSpecified:"نامشخص",serverDetails:"جزئیات سرور",playersUnknown:"نامشخص",onlineStatus:"آنلاین",offlineStatus:"آفلاین",
-  unknownStatus:"نامشخص",resultLoading:"سرورها دارن بارگذاری می‌شن...",unableToLoad:"بارگذاری سرورها ممکن نشد.",
-  themeColor:"رنگ اصلی سایت",resetColor:"رنگ پیش‌فرض",login:"ورود با Discord",logout:"خروج",vote:"رأی دادن",
-  comments:"نظرهای کاربران",writeComment:"نظر خودت رو بنویس...",sendComment:"ثبت نظر",loginToComment:"برای ثبت نظر یا رأی دادن، با Discord وارد شو.",
-  noComments:"هنوز نظری ثبت نشده.",voteSuccess:"رأی تو ثبت شد!",alreadyVoted:"قبلاً به این سرور رأی دادی.",
-  commentSuccess:"نظرت ثبت شد.",commentError:"ثبت نظر انجام نشد.",loginRequired:"ابتدا با Discord وارد شو."
+ navServers:"سرورها",menuButton:"منو ▾",directory:"لیست سرورها",allServers:"همه سرورهای جاوا",more:"بیشتر",contact:"ارتباط با ما",
+ eyebrow:"لیست سرورهای ماینکرفت جاوا",heroTitle:"ماجراجویی بعدیت رو",heroHighlight:"پیدا کن.",
+ heroDescription:"سرورهای ماینکرفت جاوا رو پیدا کن، گیم مودها رو ببین، وضعیت سرورها رو بررسی کن و جای بعدیت برای بازی رو انتخاب کن.",
+ explore:"دیدن سرورها",refresh:"رفرش سرورها",statServers:"تعداد سرورها",statOnline:"سرورهای آنلاین",statPlayers:"پلیرهای آنلاین",statModes:"گیم مودها",
+ serverHeading:"سرورهای ماینکرفت جاوا",searchPlaceholder:"اسم سرور یا IP رو جست‌وجو کن...",allModes:"همه گیم مودها",allStatus:"همه وضعیت‌ها",
+ online:"آنلاین",offline:"آفلاین",unknown:"نامشخص",mostPlayers:"بیشترین پلیر",originalRanking:"رتبه اصلی",nameSort:"اسم سرور",
+ loadingServers:"سرورها دارن بارگذاری می‌شن...",footerDescription:"مرجع سرورهای ماینکرفت جاوا. سرورهای جدید پیدا کن و ماجراجویی‌های تازه رو شروع کن.",
+ quickAccess:"دسترسی سریع",javaServers:"سرورهای جاوا",comingSoon:"به‌زودی",unknownValue:"نامشخص",noDescription:"برای این سرور دیسکریپشنی ثبت نشده.",
+ unknownModes:"گیم مود مشخص نیست",players:"پلیر",version:"نسخه",ping:"پینگ",copyIP:"کپی IP",viewDetails:"جزئیات سرور",
+ copied:"IP کپی شد!",copyFailed:"کپی IP انجام نشد.",noServers:"هیچ سروری پیدا نشد.",previous:"قبلی",next:"بعدی",page:"صفحه",
+ serversFound:"سرور پیدا شد",javaServersFound:"سرور جاوا",noJavaServers:"هیچ سرور جاوایی پیدا نشد.",loadError:"بارگذاری سرورها با مشکل مواجه شد.",
+ tryAgain:"تلاش دوباره",loading:"در حال بارگذاری...",status:"وضعیت",ipAddress:"IP",maximumPlayers:"ظرفیت پلیر",
+ latency:"پینگ",description:"دیسکریپشن",gameModes:"گیم مودهای سرور",notSpecified:"نامشخص",serverDetails:"جزئیات سرور",
+ playersUnknown:"نامشخص",onlineStatus:"آنلاین",offlineStatus:"آفلاین",unknownStatus:"نامشخص",resultLoading:"سرورها دارن بارگذاری می‌شن...",
+ unableToLoad:"بارگذاری سرورها ممکن نشد.",themeColor:"رنگ اصلی سایت",resetColor:"رنگ پیش‌فرض",
+ login:"ورود با دیسکورد",logout:"خروج",vote:"رأی مثبت",votes:"رأی",comments:"نظرات",writeComment:"نظرت رو بنویس...",
+ sendComment:"ثبت نظر",loginToComment:"برای ثبت نظر یا رأی دادن اول با دیسکورد وارد شو.",noComments:"هنوز نظری ثبت نشده.",
+ commentSuccess:"نظرت ثبت شد.",voteSuccess:"رأی تو ثبت شد.",alreadyVoted:"قبلاً به این سرور رأی دادی.",
+ loginError:"ورود ناموفق بود.",commentError:"ثبت نظر انجام نشد.",voteError:"ثبت رأی انجام نشد."
  },
  en:{
-  navServers:"Servers",menuButton:"Menu ▾",directory:"SERVER DIRECTORY",allServers:"All Java Servers",more:"MORE",contact:"Contact Us",
-  eyebrow:"MINECRAFT JAVA SERVER DIRECTORY",heroTitle:"Find Your Next",heroHighlight:"Adventure.",
-  heroDescription:"Discover Minecraft Java Edition servers, explore their game modes, check server status and find your next place to play.",
-  explore:"Explore Servers",refresh:"Refresh Servers",statServers:"JAVA SERVERS",statOnline:"ONLINE SERVERS",statPlayers:"PLAYERS ONLINE",statModes:"GAME MODES",
-  serverHeading:"Minecraft Java Servers",searchPlaceholder:"Search server name or IP...",allModes:"All Game Modes",allStatus:"All Status",
-  online:"Online",offline:"Offline",unknown:"Unknown",mostPlayers:"Most Players",originalRanking:"Original Ranking",nameSort:"Name",
-  loadingServers:"Loading Java servers...",footerDescription:"Minecraft Java Edition Server Directory. Find servers and discover new adventures.",
-  quickAccess:"Quick Access",javaServers:"Java Servers",comingSoon:"Coming Soon",unknownValue:"Unknown",
-  noDescription:"No description available.",unknownModes:"Unknown Game Modes",players:"Players",version:"Version",ping:"Ping",
-  copyIP:"Copy IP",viewDetails:"View Details",copied:"IP copied!",copyFailed:"Could not copy IP.",
-  noServers:"No servers found.",previous:"Previous",next:"Next",page:"Page",serversFound:"servers found",javaServersFound:"Java servers",
-  noJavaServers:"No Java servers found. The API must provide type=java for Java servers.",
-  loadError:"Could not load servers.",tryAgain:"Try Again",loading:"Loading...",
-  status:"Status",ipAddress:"IP",maximumPlayers:"Maximum Players",latency:"Ping",description:"Description",gameModes:"Game Modes",
-  notSpecified:"Not specified",serverDetails:"Server Details",playersUnknown:"Unknown",onlineStatus:"Online",offlineStatus:"Offline",
-  unknownStatus:"Unknown",resultLoading:"Loading servers...",unableToLoad:"Unable to load servers.",
-  themeColor:"Website Accent Color",resetColor:"Reset Color",login:"Login with Discord",logout:"Logout",vote:"Vote for this server",
-  comments:"Community Comments",writeComment:"Write your comment...",sendComment:"Post Comment",loginToComment:"Login with Discord to vote or post a comment.",
-  noComments:"No comments yet.",voteSuccess:"Your vote was submitted!",alreadyVoted:"You have already voted for this server.",
-  commentSuccess:"Your comment was posted.",commentError:"Could not post your comment.",loginRequired:"Please login with Discord first."
+ navServers:"Servers",menuButton:"Menu ▾",directory:"SERVER DIRECTORY",allServers:"All Java Servers",more:"MORE",contact:"Contact Us",
+ eyebrow:"MINECRAFT JAVA SERVER DIRECTORY",heroTitle:"Find Your Next",heroHighlight:"Adventure.",
+ heroDescription:"Discover Minecraft Java Edition servers, explore their game modes, check server status and find your next place to play.",
+ explore:"Explore Servers",refresh:"Refresh Servers",statServers:"JAVA SERVERS",statOnline:"ONLINE SERVERS",statPlayers:"PLAYERS ONLINE",statModes:"GAME MODES",
+ serverHeading:"Minecraft Java Servers",searchPlaceholder:"Search server name or IP...",allModes:"All Game Modes",allStatus:"All Status",
+ online:"Online",offline:"Offline",unknown:"Unknown",mostPlayers:"Most Players",originalRanking:"Original Ranking",nameSort:"Name",
+ loadingServers:"Loading Java servers...",footerDescription:"Minecraft Java Edition Server Directory. Find servers and discover new adventures.",
+ quickAccess:"Quick Access",javaServers:"Java Servers",comingSoon:"Coming Soon",unknownValue:"Unknown",noDescription:"No description available.",
+ unknownModes:"Unknown Game Modes",players:"Players",version:"Version",ping:"Ping",copyIP:"Copy IP",viewDetails:"View Details",
+ copied:"IP copied!",copyFailed:"Could not copy IP.",noServers:"No servers found.",previous:"Previous",next:"Next",page:"Page",
+ serversFound:"servers found",javaServersFound:"Java servers",noJavaServers:"No Java servers found.",loadError:"Could not load servers.",
+ tryAgain:"Try Again",loading:"Loading...",status:"Status",ipAddress:"IP",maximumPlayers:"Maximum Players",latency:"Ping",
+ description:"Description",gameModes:"Game Modes",notSpecified:"Not specified",serverDetails:"Server Details",playersUnknown:"Unknown",
+ onlineStatus:"Online",offlineStatus:"Offline",unknownStatus:"Unknown",resultLoading:"Loading servers...",unableToLoad:"Unable to load servers.",
+ themeColor:"Website Accent Color",resetColor:"Reset Color",login:"Login with Discord",logout:"Logout",vote:"Upvote",votes:"Votes",
+ comments:"Comments",writeComment:"Write a comment...",sendComment:"Post Comment",loginToComment:"Login with Discord to comment or vote.",
+ noComments:"No comments yet.",commentSuccess:"Comment posted.",voteSuccess:"Your vote has been recorded.",
+ alreadyVoted:"You have already voted for this server.",loginError:"Login failed.",commentError:"Could not post comment.",voteError:"Could not submit vote."
  }
 };
-function t(key){return translations[currentLanguage][key]||translations.en[key]||key}
+function t(k){return translations[currentLanguage][k]||translations.en[k]||k}
 function applyLanguage(){
- const isFa=currentLanguage==="fa";
+ const fa=currentLanguage==="fa";
  document.documentElement.lang=currentLanguage;
- document.documentElement.dir=isFa?"rtl":"ltr";
- document.body.dir=currentLanguage;
+ document.documentElement.dir=fa?"rtl":"ltr";
  document.querySelectorAll("[data-i18n]").forEach(el=>{if(translations[currentLanguage][el.dataset.i18n])el.textContent=t(el.dataset.i18n)});
  document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>el.placeholder=t(el.dataset.i18nPlaceholder));
- $("languageButton").textContent=isFa?"EN":"FA";
+ $("languageButton").textContent=fa?"EN":"FA";
  $("loadingText").textContent=t("loadingServers");
+ $("loginButton").textContent=t("login");
+ $("logoutButton").textContent=t("logout");
  const old=$("modeFilter").value;
  $("modeFilter").innerHTML=`<option value="">${t("allModes")}</option>`;
  populateModes(old);
- $("refreshButton").textContent=loading?t("loading"):t("refresh");
- updateLoginButton();
  if(allServers.length){updateStats();renderServers()}
 }
 function toggleLanguage(){
@@ -413,13 +417,13 @@ function getModes(s){
 function modeLabel(m){const k=String(m).toLowerCase().replace(/[^a-z0-9]/g,"");return MODE_NAMES[k]||(String(m).charAt(0).toUpperCase()+String(m).slice(1))}
 function getPlayers(s){return number(s.current_players??s.players?.online??s.players_online)}
 function getMax(s){return number(s.max_players??s.players?.max??s.maxPlayers)}
-function getIP(s){return text(s.address,text(s.ip,currentLanguage==="fa"?"IP ثبت نشده":"IP unavailable"))}
+function getIP(s){return text(s.address,text(s.ip,"IP unavailable"))}
 function getVersion(s){return text(s.latest_version??s.version??s.minecraft_version)}
 function getLogo(s){return s.favicon||s.icon||s.logo||""}
 function getLatency(s){return number(s.latest_latency??s.latency)}
 function getStatus(s){
- const latency=getLatency(s);if(latency!==null)return latency>=0?"online":"offline";
- const up=number(s.up_from);if(up!==null)return up>=0?"online":"offline";
+ const l=getLatency(s);if(l!==null)return l>=0?"online":"offline";
+ const u=number(s.up_from);if(u!==null)return u>=0?"online":"offline";
  if(typeof s.online==="boolean")return s.online?"online":"offline";
  return "unknown";
 }
@@ -430,7 +434,6 @@ async function fetchJSON(url){
  return unwrap(await r.json());
 }
 
-/* Load servers */
 async function loadServers(){
  if(loading)return;
  loading=true;$("refreshButton").disabled=true;$("refreshButton").textContent=t("loading");
@@ -440,12 +443,9 @@ async function loadServers(){
   const list=Array.isArray(result)?result:Array.isArray(result?.servers)?result.servers:[];
   if(!list.length)throw new Error("The API returned an empty server list.");
   const enriched=await Promise.all(list.map(async s=>{
-   let detail=s;
-   if(s.id!==undefined&&s.id!==null){
-    try{const d=await fetchJSON(DETAIL_URL+encodeURIComponent(s.id));if(d&&typeof d==="object")detail={...s,...d}}
-    catch(e){console.warn("Could not load server details",s.name,e)}
-   }
-   return detail;
+   if(s.id===undefined||s.id===null)return s;
+   try{const d=await fetchJSON(DETAIL_URL+encodeURIComponent(s.id));if(d&&typeof d==="object")return {...s,...d}}catch(e){console.warn("Server detail request failed",e)}
+   return s;
   }));
   allServers=enriched.filter(s=>String(s.type||"").toLowerCase()==="java").map((s,i)=>({...s,originalIndex:i}));
   updateStats();populateModes();applyFilters();
@@ -518,7 +518,8 @@ function renderPagination(total){
  if(a>1){h+='<button onclick="changePage(1)">1</button>';if(a>2)h+="<span>...</span>"}
  for(let p=a;p<=b;p++)h+=`<button class="${p===currentPage?"active":""}" onclick="changePage(${p})">${p}</button>`;
  if(b<total){if(b<total-1)h+="<span>...</span>";h+=`<button onclick="changePage(${total})">${total}</button>`}
- h+=`<button ${currentPage===total?"disabled":""} onclick="changePage(${currentPage+1})">${t("next")}</button>`;c.innerHTML=h;
+ h+=`<button ${currentPage===total?"disabled":""} onclick="changePage(${currentPage+1})">${t("next")}</button>`;
+ c.innerHTML=h;
 }
 function changePage(p){
  const total=Math.ceil(filteredServers.length/PAGE_SIZE);if(p<1||p>total)return;
@@ -540,59 +541,110 @@ function feedback(msg){
  document.body.appendChild(b);setTimeout(()=>b.remove(),2200);
 }
 
-/* Discord authentication */
-function updateLoginButton(){
- const b=$("loginButton");
- if(currentUser){
-  const name=currentProfile?.username||currentUser.user_metadata?.global_name||currentUser.user_metadata?.name||"Account";
-  b.textContent=`${name} · ${t("logout")}`;
- }else b.textContent=t("login");
-}
+/* Discord login and profile */
 async function loginWithDiscord(){
  const {error}=await supabaseClient.auth.signInWithOAuth({
   provider:"discord",
-  options:{redirectTo:SITE_URL}
+  options:{redirectTo:SITE_URL,scopes:"identify email"}
  });
- if(error){console.error(error);feedback(error.message)}
+ if(error){console.error(error);feedback(t("loginError"))}
 }
 async function logout(){
  const {error}=await supabaseClient.auth.signOut();
- if(error){feedback(error.message);return}
- currentUser=null;currentProfile=null;updateLoginButton();
+ if(error)console.error(error);
+ currentUser=null;currentProfile=null;updateAuthUI();
 }
 async function loadProfile(){
- if(!currentUser){currentProfile=null;return}
+ if(!currentUser)return;
  const {data,error}=await supabaseClient.from("profiles").select("*").eq("id",currentUser.id).maybeSingle();
- if(error)console.error("Profile error:",error);
- currentProfile=data||null;
+ if(error){console.error("Profile error:",error);return}
+ currentProfile=data;
+ if(!data){
+  const meta=currentUser.user_metadata||{};
+  const username=meta.global_name||meta.name||meta.preferred_username||"Player_"+currentUser.id.slice(0,6);
+  const avatar=meta.avatar_url||meta.picture||null;
+  const {data:created,error:createError}=await supabaseClient.from("profiles").insert({
+   id:currentUser.id,username,avatar_url:avatar
+  }).select().maybeSingle();
+  if(createError)console.warn("Could not create profile:",createError);
+  currentProfile=created||null;
+ }
+ updateAuthUI();
 }
-async function handleAuthChange(user){
- currentUser=user||null;
- if(currentUser)await loadProfile();
- else currentProfile=null;
- updateLoginButton();
+function updateAuthUI(){
+ const logged=!!currentUser;
+ $("loginButton").style.display=logged?"none":"inline-block";
+ $("userChip").style.display=logged?"flex":"none";
+ if(logged){
+  const meta=currentUser.user_metadata||{};
+  $("userName").textContent=currentProfile?.username||meta.global_name||meta.name||"Player";
+  $("userAvatar").src=currentProfile?.avatar_url||meta.avatar_url||meta.picture||"https://cdn.discordapp.com/embed/avatars/0.png";
+ }
 }
 async function initializeAuth(){
  const {data:{session}}=await supabaseClient.auth.getSession();
- await handleAuthChange(session?.user||null);
- supabaseClient.auth.onAuthStateChange((_event,session)=>{
-  setTimeout(()=>handleAuthChange(session?.user||null),0);
+ currentUser=session?.user||null;
+ if(currentUser)await loadProfile();
+ updateAuthUI();
+ supabaseClient.auth.onAuthStateChange(async(_event,session)=>{
+  currentUser=session?.user||null;
+  if(currentUser)await loadProfile();
+  else{currentProfile=null;updateAuthUI()}
  });
 }
-$("loginButton").addEventListener("click",()=>currentUser?logout():loginWithDiscord());
 
-/* Server detail + comments + votes */
-async function showDetails(index){
+/* Server details, votes and comments */
+async function loadCommunity(ip){
+ const commentsBox=$("commentsList"),voteCount=$("voteCount");
+ commentsBox.innerHTML=`<p class="login-note">${t("loading")}</p>`;
+ const [votesResult,commentsResult]=await Promise.all([
+  supabaseClient.from("votes").select("user_id",{count:"exact",head:true}).eq("server_ip",ip),
+  supabaseClient.from("comments").select("id,user_id,content,created_at").eq("server_ip",ip).order("created_at",{ascending:false}).limit(30)
+ ]);
+ if(votesResult.error)console.warn(votesResult.error);
+ voteCount.textContent=`${votesResult.count||0} ${t("votes")}`;
+ if(commentsResult.error){commentsBox.innerHTML=`<p class="login-note">${t("noComments")}</p>`;console.warn(commentsResult.error);return}
+ const comments=commentsResult.data||[];
+ if(!comments.length){commentsBox.innerHTML=`<p class="login-note">${t("noComments")}</p>`;return}
+ const ids=[...new Set(comments.map(c=>c.user_id))];
+ const {data:profiles}=await supabaseClient.from("profiles").select("id,username,avatar_url").in("id",ids);
+ const profileMap=new Map((profiles||[]).map(p=>[p.id,p]));
+ commentsBox.innerHTML=comments.map(c=>{
+  const p=profileMap.get(c.user_id)||{};
+  const avatar=p.avatar_url||"https://cdn.discordapp.com/embed/avatars/0.png";
+  const date=new Date(c.created_at).toLocaleDateString();
+  return `<div class="comment"><div class="comment-head"><img src="${esc(avatar)}" alt=""><strong>${esc(p.username||"Player")}</strong><small>${esc(date)}</small></div><p>${esc(c.content)}</p></div>`;
+ }).join("");
+}
+async function submitVote(){
+ if(!currentUser){feedback(t("loginToComment"));return}
+ const ip=getIP(currentServer);
+ const {error}=await supabaseClient.from("votes").insert({user_id:currentUser.id,server_ip:ip});
+ if(error){
+  if(error.code==="23505")feedback(t("alreadyVoted"));
+  else{console.error(error);feedback(t("voteError"))}
+  return;
+ }
+ feedback(t("voteSuccess"));await loadCommunity(ip);
+}
+async function submitComment(){
+ if(!currentUser){feedback(t("loginToComment"));return}
+ const input=$("commentInput"),content=input.value.trim();
+ if(!content){input.focus();return}
+ if(content.length>1000){feedback("Maximum 1000 characters");return}
+ const {error}=await supabaseClient.rpc("post_comment",{
+  target_server_ip:getIP(currentServer),
+  comment_content:content
+ });
+ if(error){console.error(error);feedback(t("commentError"));return}
+ input.value="";feedback(t("commentSuccess"));await loadCommunity(getIP(currentServer));
+}
+function showDetails(index){
  const s=allServers.find(x=>x.originalIndex===index);if(!s)return;
  currentServer=s;
  const modes=getModes(s),players=getPlayers(s),max=getMax(s),latency=getLatency(s),status=getStatus(s);
  const statusText=status==="online"?t("onlineStatus"):status==="offline"?t("offlineStatus"):t("unknownStatus");
- const rows=[
-  [t("status"),statusText],[t("ipAddress"),getIP(s)],
-  [t("players"),players===null?t("playersUnknown"):fmt(players)],
-  [t("maximumPlayers"),max===null?t("playersUnknown"):fmt(max)],
-  [t("version"),getVersion(s)],[t("latency"),latency===null?t("playersUnknown"):latency+" ms"]
- ];
+ const rows=[[t("status"),statusText],[t("ipAddress"),getIP(s)],[t("players"),players===null?t("playersUnknown"):fmt(players)],[t("maximumPlayers"),max===null?t("playersUnknown"):fmt(max)],[t("version"),getVersion(s)],[t("latency"),latency===null?t("playersUnknown"):latency+" ms"]];
  $("modalContent").innerHTML=`
   <h2>${t("serverDetails")}</h2>
   <div class="modal-server-head">${logoHTML(s)}<div><h3>${esc(text(s.name))}</h3><div class="server-ip">${esc(getIP(s))}</div></div></div>
@@ -602,81 +654,31 @@ async function showDetails(index){
   <h3 style="font-size:14px;margin:20px 0 10px">${t("gameModes")}</h3>
   <div class="modal-tags">${modes.length?modes.map(m=>`<span>${esc(modeLabel(m))}</span>`).join(""):`<span>${t("notSpecified")}</span>`}</div>
   <button class="btn btn-primary" onclick="copyIP(${s.originalIndex})">${t("copyIP")}</button>
-  <div class="vote-row"><button class="vote-button" id="voteButton" onclick="voteForCurrentServer()">♡ ${t("vote")}</button><span id="voteCount">...</span></div>
-  <section class="comments-area">
-   <h3>${t("comments")}</h3>
-   <div id="commentsList" class="auth-note">${t("loading")}</div>
-   <div class="comment-form" id="commentForm">
-    <p class="auth-note" id="commentAuthNote">${currentUser?"":t("loginToComment")}</p>
-    <textarea id="commentInput" maxlength="1000" placeholder="${esc(t("writeComment"))}" ${currentUser?"":"disabled"}></textarea>
-    <button class="btn btn-primary" id="postCommentButton" onclick="postComment()" ${currentUser?"":"disabled"}>${t("sendComment")}</button>
-   </div>
+  <section class="community">
+   <h3>${t("comments")} & ${t("vote")}</h3>
+   <div class="vote-row"><button class="vote-btn" id="voteButton">${t("vote")}</button><span class="vote-count" id="voteCount">—</span></div>
+   ${currentUser?`<div class="comment-form"><textarea id="commentInput" maxlength="1000" placeholder="${t("writeComment")}"></textarea><button class="btn btn-primary" id="commentButton">${t("sendComment")}</button></div>`:`<p class="login-note">${t("loginToComment")}</p>`}
+   <div id="commentsList"></div>
   </section>`;
+ $("voteButton").addEventListener("click",submitVote);
+ if(currentUser)$("commentButton").addEventListener("click",submitComment);
  $("serverModal").classList.add("show");
- await loadServerComments(getIP(s));
- await loadVoteCount(getIP(s));
+ loadCommunity(getIP(s));
 }
-async function loadServerComments(ip){
- const list=$("commentsList");if(!list)return;
- const {data:comments,error}=await supabaseClient.from("comments").select("id,user_id,server_ip,content,created_at").eq("server_ip",ip).order("created_at",{ascending:false}).limit(50);
- if(error){console.error(error);list.textContent=t("commentError");return}
- if(!comments?.length){list.textContent=t("noComments");return}
- const ids=[...new Set(comments.map(c=>c.user_id))];
- const {data:profiles}=await supabaseClient.from("profiles").select("id,username,avatar_url").in("id",ids);
- const profileMap=new Map((profiles||[]).map(p=>[p.id,p]));
- list.innerHTML=comments.map(c=>{
-  const p=profileMap.get(c.user_id);
-  const username=p?.username||"Minecraft Player";
-  const date=new Date(c.created_at).toLocaleString(currentLanguage==="fa"?"fa-IR":"en-US");
-  return `<div class="comment-item"><div class="comment-user">${esc(username)}</div><div class="comment-content">${esc(c.content)}</div><div class="comment-date">${esc(date)}</div></div>`;
- }).join("");
-}
-async function loadVoteCount(ip){
- const el=$("voteCount");if(!el)return;
- const {count,error}=await supabaseClient.from("votes").select("*",{count:"exact",head:true}).eq("server_ip",ip);
- el.textContent=error?"":`${count||0} votes`;
-}
-async function voteForCurrentServer(){
- if(!currentUser){feedback(t("loginRequired"));return}
- if(!currentServer)return;
- const ip=getIP(currentServer);
- const {error}=await supabaseClient.from("votes").insert({user_id:currentUser.id,server_ip:ip});
- if(error){
-  if(error.code==="23505")feedback(t("alreadyVoted"));
-  else{console.error(error);feedback(error.message||t("commentError"))}
-  return;
- }
- feedback(t("voteSuccess"));await loadVoteCount(ip);
-}
-async function postComment(){
- if(!currentUser){feedback(t("loginRequired"));return}
- if(!currentServer)return;
- const input=$("commentInput"),content=input.value.trim();
- if(!content){input.focus();return}
- const button=$("postCommentButton");button.disabled=true;
- const {error}=await supabaseClient.rpc("post_comment",{
-  target_server_ip:getIP(currentServer),
-  comment_content:content
- });
- button.disabled=false;
- if(error){console.error(error);feedback(error.message||t("commentError"));return}
- input.value="";feedback(t("commentSuccess"));
- await loadServerComments(getIP(currentServer));
-}
-function closeModal(){
- $("serverModal").classList.remove("show");
- currentServer=null;
-}
+function closeModal(){$("serverModal").classList.remove("show");currentServer=null}
 
 /* Event listeners */
 $("languageButton").addEventListener("click",toggleLanguage);
 $("themeColorPicker").addEventListener("input",e=>applyThemeColor(e.target.value));
 $("resetThemeColor").addEventListener("click",()=>applyThemeColor(DEFAULT_THEME_COLOR));
+$("monoButton").addEventListener("click",toggleMonochrome);
+$("loginButton").addEventListener("click",loginWithDiscord);
+$("logoutButton").addEventListener("click",logout);
 $("menuButton").addEventListener("click",()=>$("dropdown").classList.toggle("show"));
 document.addEventListener("click",e=>{
  if(!$("menuButton").contains(e.target)&&!$("dropdown").contains(e.target))$("dropdown").classList.remove("show");
 });
-$("dropdown").querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>$("dropdown").classList.remove("show")));
+$("dropdown").querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>$("dropdown").classList.remove("show")));
 $("searchInput").addEventListener("input",applyFilters);
 $("modeFilter").addEventListener("change",applyFilters);
 $("statusFilter").addEventListener("change",applyFilters);
@@ -688,7 +690,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
 
 /* Start */
 initializeThemeColor();
-initializeTheme();
+initializeMonochrome();
 applyLanguage();
 initializeAuth();
 loadServers();
