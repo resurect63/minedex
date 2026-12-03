@@ -112,6 +112,7 @@ footer h3{font-size:13px;margin:0 0 13px}footer p{font-size:11px;color:var(--mut
 .social{display:flex;align-items:center;gap:9px;border:1px solid var(--border);border-radius:9px;padding:10px 12px;font-size:12px}
 .social svg{width:23px;height:23px;fill:var(--purple)}.social small{display:block;color:var(--muted);font-size:9px;margin-top:3px}
 .copyright{border-top:1px solid var(--border);margin-top:25px;padding-top:18px;text-align:center;color:var(--muted);font-size:11px}
+.creator-credit{margin-top:10px;color:#9275ff;font-weight:700;font-size:12px}
 #loader{position:fixed;inset:0;background:var(--bg);z-index:100;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:15px;transition:opacity .3s}
 .loader-logo{width:105px;height:105px;object-fit:contain}.loader-title{font-size:27px;font-weight:900;letter-spacing:4px;color:var(--purple)}
 .loader-line{width:130px;height:3px;background:var(--border);border-radius:5px;overflow:hidden}
@@ -131,7 +132,7 @@ body.dark-mode{--bg:#080808;--surface:#111;--input:#151515;--text:#f1f1f4;--mute
 <a class="brand" href="#"><img src="logo.png" alt="MINEDEX">MINEDEX</a>
 <nav>
 <a href="#servers" data-i18n="navServers">Servers</a>
-<div class="auth-area"><button class="auth-btn" id="loginButton">Login with Discord</button><div class="user-chip" id="userChip"><img id="userAvatar" src="" alt="Avatar"><span id="userName"></span><button id="logoutButton">Logout</button></div></div>
+<div class="auth-area"><button class="auth-btn" id="loginButton">Login with Discord</button><div class="user-chip" id="userChip"><img id="userAvatar" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Avatar"><span id="userName"></span><button id="logoutButton">Logout</button></div></div>
 <button class="lang-btn" id="languageButton">FA</button>
 <div class="menu"><button class="menu-btn" id="menuButton" data-i18n="menuButton">Menu ▾</button><div class="dropdown" id="dropdown">
 <div class="dropdown-label" data-i18n="directory">SERVER DIRECTORY</div><a href="#servers" data-i18n="allServers">All Java Servers</a><div class="menu-divider"></div>
@@ -156,17 +157,18 @@ body.dark-mode{--bg:#080808;--surface:#111;--input:#151515;--text:#f1f1f4;--mute
 <div><h3 data-i18n="contact">Contact Us</h3><div class="socials">
 <div class="social"><svg viewBox="0 0 24 24"><path d="M19.7 5.3A18.4 18.4 0 0 0 15.2 4l-.6 1.2a17 17 0 0 0-5.2 0L8.8 4a18.4 18.4 0 0 0-4.5 1.3C1.5 9.5.7 13.6 1.1 17.6a18.5 18.5 0 0 0 5.5 2.8l1.2-2a11.8 11.8 0 0 1-1.9-.9l.5-.4a13.2 13.2 0 0 0 11.2 0l.5.4a11.8 11.8 0 0 1-1.9.9l1.2 2a18.5 18.5 0 0 0 5.5-2.8c.5-4.6-.8-8.6-3.2-12.3ZM8.6 14.7c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.8 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg><div>Discord<small data-i18n="comingSoon">Coming Soon</small></div></div>
 <div class="social"><svg viewBox="0 0 24 24"><path d="M21.9 4.6 18.7 20c-.2 1.1-.8 1.4-1.7.9l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8 8.7-7.9c.4-.3-.1-.5-.6-.2L6.6 14.1 2 12.7c-1-.3-1-1 .2-1.5L20 4.3c.8-.3 1.6.2 1.9.3Z"/></svg><div>Telegram<small data-i18n="comingSoon">Coming Soon</small></div></div>
-</div></div></div><div class="copyright">© 2026 MINEDEX · BETA VERSION</div></div></footer>
+</div></div></div><div class="copyright">© 2026 MINEDEX · BETA VERSION<div class="creator-credit">Created by Pooya Khodabkhsh</div></div></div></footer>
 <div class="modal-backdrop" id="serverModal"><div class="modal"><button class="modal-close" id="modalClose">✕</button><div id="modalContent"></div></div></div>
 <script>
 "use strict";
 
-/* Supabase: Discord Client ID and Secret are configured in the Supabase dashboard.
-   Never put the Discord Client Secret in this public website. */
+/* Discord Client ID and Secret stay in Supabase settings, never in this public file. */
 const SUPABASE_URL="https://szgokowkhwwowofqzikd.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_b71kBMxEp9eFMwadMe3WoA_Tp2tn1CB";
 const SITE_URL="https://resurect63.github.io/minedex/";
-const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{
+ auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:"pkce"}
+});
 
 const API_URL="https://mctracker.ir/api/servers";
 const DETAIL_URL="https://mctracker.ir/api/server/";
@@ -319,38 +321,79 @@ function feedback(msg){
  document.body.appendChild(b);setTimeout(()=>b.remove(),2400)
 }
 
-/* Discord authentication. The Supabase auth trigger creates the profiles row. */
+/* Discord OAuth and session restoration. */
+function getDiscordAvatar(user){
+ const meta=user?.user_metadata||{};
+ if(meta.avatar_url||meta.picture)return meta.avatar_url||meta.picture;
+ const avatarHash=meta.avatar;
+ const discordId=user?.identities?.find(x=>x.provider==="discord")?.identity_data?.sub||user?.identities?.find(x=>x.provider==="discord")?.id||user?.id;
+ if(avatarHash&&discordId)return `https://cdn.discordapp.com/avatars/${encodeURIComponent(discordId)}/${encodeURIComponent(avatarHash)}.png?size=128`;
+ return DEFAULT_AVATAR;
+}
+function getDiscordName(user){
+ const meta=user?.user_metadata||{};
+ return meta.global_name||meta.name||meta.full_name||meta.preferred_username||meta.username||"Player";
+}
+function profileFallback(user=currentUser){
+ return {username:getDiscordName(user),avatar_url:getDiscordAvatar(user)};
+}
 async function loginWithDiscord(){
- const{error}=await supabaseClient.auth.signInWithOAuth({provider:"discord",options:{redirectTo:SITE_URL,scopes:"identify email"}});
- if(error){console.error(error);feedback(t("loginError"))}
+ try{
+  const{error}=await supabaseClient.auth.signInWithOAuth({
+   provider:"discord",
+   options:{redirectTo:SITE_URL,scopes:"identify email",queryParams:{prompt:"consent"}}
+  });
+  if(error){console.error("Discord OAuth error:",error);feedback(t("loginError"))}
+ }catch(error){console.error("Discord login error:",error);feedback(t("loginError"))}
 }
 async function logout(){
- const{error}=await supabaseClient.auth.signOut();if(error){console.error(error);feedback(t("loginError"));return}
- currentUser=null;currentProfile=null;updateAuthUI()
-}
-function profileFallback(){
- const m=currentUser?.user_metadata||{};
- return{username:m.global_name||m.name||m.full_name||m.preferred_username||"Player",avatar_url:m.avatar_url||m.picture||null}
+ const{error}=await supabaseClient.auth.signOut();
+ if(error){console.error(error);feedback(t("loginError"));return}
+ currentUser=null;currentProfile=null;updateAuthUI();
 }
 async function loadProfile(){
  if(!currentUser)return;
  const userId=currentUser.id;
+ const fallback=profileFallback(currentUser);
  const{data,error}=await supabaseClient.from("profiles").select("id,username,avatar_url").eq("id",userId).maybeSingle();
  if(error)console.warn("Profile lookup failed:",error);
  if(currentUser?.id!==userId)return;
- currentProfile=data||profileFallback();updateAuthUI()
+ /* Prefer the actual Discord avatar; use the profile username if one exists. */
+ currentProfile={
+  username:data?.username||fallback.username,
+  avatar_url:fallback.avatar_url||data?.avatar_url||DEFAULT_AVATAR
+ };
+ updateAuthUI();
 }
 function updateAuthUI(){
- const logged=!!currentUser;$("loginButton").style.display=logged?"none":"inline-block";$("userChip").style.display=logged?"flex":"none";
- if(logged){const p=currentProfile||profileFallback();$("userName").textContent=p.username||"Player";$("userAvatar").src=p.avatar_url||DEFAULT_AVATAR}
+ const logged=!!currentUser;
+ $("loginButton").style.display=logged?"none":"inline-block";
+ $("userChip").style.display=logged?"flex":"none";
+ if(logged){
+  const p=currentProfile||profileFallback(currentUser);
+  $("userName").textContent=p.username||"Player";
+  $("userAvatar").onerror=()=>{$("userAvatar").onerror=null;$("userAvatar").src=DEFAULT_AVATAR};
+  $("userAvatar").src=p.avatar_url||getDiscordAvatar(currentUser)||DEFAULT_AVATAR;
+  $("userAvatar").alt=(p.username||"Discord")+" avatar";
+ }
 }
-async function initializeAuth(){
- const{data:{session},error}=await supabaseClient.auth.getSession();if(error)console.warn(error);
- currentUser=session?.user||null;currentProfile=currentUser?profileFallback():null;updateAuthUI();if(currentUser)loadProfile();
- supabaseClient.auth.onAuthStateChange((_event,newSession)=>{
-  currentUser=newSession?.user||null;currentProfile=currentUser?profileFallback():null;updateAuthUI();
+function initializeAuth(){
+ /* Subscribe first so a session event during callback processing is not missed. */
+ supabaseClient.auth.onAuthStateChange((event,newSession)=>{
+  currentUser=newSession?.user||null;
+  currentProfile=currentUser?profileFallback(currentUser):null;
+  updateAuthUI();
   if(currentUser)setTimeout(()=>loadProfile(),0);
+  if(event==="SIGNED_OUT"){currentProfile=null;updateAuthUI()}
  });
+ /* getSession also restores an existing session on normal page loads. */
+ supabaseClient.auth.getSession().then(({data,error})=>{
+  if(error)console.warn("Session restore failed:",error);
+  currentUser=data?.session?.user||currentUser||null;
+  currentProfile=currentUser?profileFallback(currentUser):null;
+  updateAuthUI();
+  if(currentUser)loadProfile();
+ }).catch(error=>console.error("Could not restore Supabase session:",error));
 }
 
 /* Community: comments are created through the post_comment RPC; votes are unique per user/server. */
